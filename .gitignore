@@ -1,0 +1,6 @@
+# Local environments and generated previews
+.venv/
+__pycache__/
+*.py[cod]
+/mechanical/build/
+*.zip
