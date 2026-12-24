@@ -1,0 +1,948 @@
+{
+  "model": "frontUpper left-front leg link",
+  "method": "Q4 plane-stress linear FEA + SIMP compliance minimization",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa"
+  },
+  "material": {
+    "name": "7075-T6 aluminum",
+    "E_MPa": 71700.0,
+    "nu": 0.33,
+    "yield_MPa": 503.0,
+    "safety_factor": 2.0,
+    "allowable_MPa": 251.5
+  },
+  "geometry": {
+    "length_mm": 64.0,
+    "top_radius_mm": 19.0,
+    "bottom_radius_mm": 11.0,
+    "thickness_mm": 3.0,
+    "top_bearing_hole_radius_mm": 4.2,
+    "bottom_bearing_hole_radius_mm": 4.2
+  },
+  "load_assumption": {
+    "robot_mass_kg": 8.0,
+    "dynamic_factor": 2.5,
+    "leg_imbalance_factor": 1.5,
+    "design_wheel_load_N": 73.575
+  },
+  "mesh": {
+    "nx": 48,
+    "ny": 96,
+    "element_size_mm": [
+      1.0,
+      1.0
+    ],
+    "bounds_mm": [
+      -24.0,
+      -76.0,
+      24.0,
+      20.0
+    ],
+    "active_elements": 2586,
+    "total_elements": 4608
+  },
+  "optimization": {
+    "target_volume_fraction": 0.48,
+    "final_volume_fraction": 0.47158259361350513,
+    "iterations": 138,
+    "minimum_feature_radius_elements": 2.5
+  },
+  "baseline_cases": [
+    {
+      "case": "compression",
+      "compliance_Nmm": 0.061458165899882934,
+      "max_displacement_mm": 0.0009797921038504026,
+      "von_mises_p95_MPa": 1.1367219710886163,
+      "von_mises_max_MPa": 1.7533554624149132,
+      "allowable_MPa": 251.5,
+      "pass_p95": true
+    },
+    {
+      "case": "braking",
+      "compliance_Nmm": 0.6385858690631669,
+      "max_displacement_mm": 0.016286206672299068,
+      "von_mises_p95_MPa": 4.253763595020544,
+      "von_mises_max_MPa": 9.913634724322133,
+      "allowable_MPa": 251.5,
+      "pass_p95": true
+    },
+    {
+      "case": "side_load",
+      "compliance_Nmm": 0.22879105024897742,
+      "max_displacement_mm": 0.00882665563990553,
+      "von_mises_p95_MPa": 2.5022729150549345,
+      "von_mises_max_MPa": 5.924512178799055,
+      "allowable_MPa": 251.5,
+      "pass_p95": true
+    }
+  ],
+  "optimized_cases": [
+    {
+      "case": "compression",
+      "compliance_Nmm": 0.23028726185999213,
+      "max_displacement_mm": 0.0065303315904686994,
+      "von_mises_p95_MPa": 5.887186505492436,
+      "von_mises_max_MPa": 10.985979090752332,
+      "allowable_MPa": 251.5,
+      "pass_p95": true
+    },
+    {
+      "case": "braking",
+      "compliance_Nmm": 1.3923006625042615,
+      "max_displacement_mm": 0.0372094547894522,
+      "von_mises_p95_MPa": 9.56567995724325,
+      "von_mises_max_MPa": 17.791069848183046,
+      "allowable_MPa": 251.5,
+      "pass_p95": true
+    },
+    {
+      "case": "side_load",
+      "compliance_Nmm": 0.4812695335848391,
+      "max_displacement_mm": 0.017414772288644704,
+      "von_mises_p95_MPa": 5.681151382901693,
+      "von_mises_max_MPa": 10.911977277801068,
+      "allowable_MPa": 251.5,
+      "pass_p95": true
+    }
+  ],
+  "history": [
+    {
+      "iteration": 1,
+      "compliance_Nmm": 2.6345136923824044,
+      "volume_fraction": 0.4604497173634144,
+      "change": 0.2
+    },
+    {
+      "iteration": 2,
+      "compliance_Nmm": 1.5914884196338044,
+      "volume_fraction": 0.46297760256382264,
+      "change": 0.20000000000000007
+    },
+    {
+      "iteration": 3,
+      "compliance_Nmm": 1.1095496624411245,
+      "volume_fraction": 0.465902501184761,
+      "change": 0.20000000000000007
+    },
+    {
+      "iteration": 4,
+      "compliance_Nmm": 0.8964707937745989,
+      "volume_fraction": 0.4676155727211558,
+      "change": 0.2
+    },
+    {
+      "iteration": 5,
+      "compliance_Nmm": 0.8184465894717216,
+      "volume_fraction": 0.4684344146224064,
+      "change": 0.14913989054571875
+    },
+    {
+      "iteration": 6,
+      "compliance_Nmm": 0.7789733445486844,
+      "volume_fraction": 0.4689907549653934,
+      "change": 0.11770235443151322
+    },
+    {
+      "iteration": 7,
+      "compliance_Nmm": 0.7550618279677271,
+      "volume_fraction": 0.46937450758761756,
+      "change": 0.12498554332295209
+    },
+    {
+      "iteration": 8,
+      "compliance_Nmm": 0.7395743223537191,
+      "volume_fraction": 0.46961061687832023,
+      "change": 0.11698898372077715
+    },
+    {
+      "iteration": 9,
+      "compliance_Nmm": 0.728170131450039,
+      "volume_fraction": 0.46977785710313785,
+      "change": 0.12315098984288697
+    },
+    {
+      "iteration": 10,
+      "compliance_Nmm": 0.7195227378725189,
+      "volume_fraction": 0.46988480585665393,
+      "change": 0.11404026692510316
+    },
+    {
+      "iteration": 11,
+      "compliance_Nmm": 0.7125555193892638,
+      "volume_fraction": 0.46995787227406977,
+      "change": 0.10986686823467628
+    },
+    {
+      "iteration": 12,
+      "compliance_Nmm": 0.7068012268019028,
+      "volume_fraction": 0.4699961183759124,
+      "change": 0.11120269551882278
+    },
+    {
+      "iteration": 13,
+      "compliance_Nmm": 0.7014193279142128,
+      "volume_fraction": 0.4700375835285635,
+      "change": 0.10385368413500928
+    },
+    {
+      "iteration": 14,
+      "compliance_Nmm": 0.6961427592098892,
+      "volume_fraction": 0.47005187812693017,
+      "change": 0.1052302299728759
+    },
+    {
+      "iteration": 15,
+      "compliance_Nmm": 0.6905612351602418,
+      "volume_fraction": 0.47007759596986454,
+      "change": 0.09937946297746458
+    },
+    {
+      "iteration": 16,
+      "compliance_Nmm": 0.6848204325844895,
+      "volume_fraction": 0.47009348351627106,
+      "change": 0.08804363957660144
+    },
+    {
+      "iteration": 17,
+      "compliance_Nmm": 0.6792852953499995,
+      "volume_fraction": 0.4701223217041218,
+      "change": 0.08520225563734263
+    },
+    {
+      "iteration": 18,
+      "compliance_Nmm": 0.6744681259996518,
+      "volume_fraction": 0.47016386837956087,
+      "change": 0.07282544361514409
+    },
+    {
+      "iteration": 19,
+      "compliance_Nmm": 0.6704452095418243,
+      "volume_fraction": 0.4702206841175704,
+      "change": 0.06610689016195959
+    },
+    {
+      "iteration": 20,
+      "compliance_Nmm": 0.6671063378210831,
+      "volume_fraction": 0.4702753789920375,
+      "change": 0.05643870587418276
+    },
+    {
+      "iteration": 21,
+      "compliance_Nmm": 0.6642573726374145,
+      "volume_fraction": 0.4703333380527872,
+      "change": 0.051293713883381775
+    },
+    {
+      "iteration": 22,
+      "compliance_Nmm": 0.661815871080345,
+      "volume_fraction": 0.470396532517557,
+      "change": 0.043356450587774265
+    },
+    {
+      "iteration": 23,
+      "compliance_Nmm": 0.6596719243979733,
+      "volume_fraction": 0.4704706378545725,
+      "change": 0.040862381356087885
+    },
+    {
+      "iteration": 24,
+      "compliance_Nmm": 0.6578740510623936,
+      "volume_fraction": 0.47053074463946903,
+      "change": 0.039424252484270395
+    },
+    {
+      "iteration": 25,
+      "compliance_Nmm": 0.6562779540484557,
+      "volume_fraction": 0.47059583006529365,
+      "change": 0.03666665448686979
+    },
+    {
+      "iteration": 26,
+      "compliance_Nmm": 0.6548721156864727,
+      "volume_fraction": 0.4706586430940995,
+      "change": 0.033921078359272605
+    },
+    {
+      "iteration": 27,
+      "compliance_Nmm": 0.6536321350726387,
+      "volume_fraction": 0.4707179092781983,
+      "change": 0.03277832394997082
+    },
+    {
+      "iteration": 28,
+      "compliance_Nmm": 0.6525054218769423,
+      "volume_fraction": 0.47077982376564204,
+      "change": 0.030795919230184432
+    },
+    {
+      "iteration": 29,
+      "compliance_Nmm": 0.6515136126822177,
+      "volume_fraction": 0.4708286798371784,
+      "change": 0.028366516324556
+    },
+    {
+      "iteration": 30,
+      "compliance_Nmm": 0.650601969407002,
+      "volume_fraction": 0.4708760972842999,
+      "change": 0.026829624771548488
+    },
+    {
+      "iteration": 31,
+      "compliance_Nmm": 0.6497611200316856,
+      "volume_fraction": 0.47092702499653377,
+      "change": 0.026712599967921635
+    },
+    {
+      "iteration": 32,
+      "compliance_Nmm": 0.6490077451431265,
+      "volume_fraction": 0.47097131841999124,
+      "change": 0.025484466281262552
+    },
+    {
+      "iteration": 33,
+      "compliance_Nmm": 0.6483137759833775,
+      "volume_fraction": 0.4710133119571711,
+      "change": 0.02405615216325585
+    },
+    {
+      "iteration": 34,
+      "compliance_Nmm": 0.6477057291902484,
+      "volume_fraction": 0.4710425410659994,
+      "change": 0.022804871834102403
+    },
+    {
+      "iteration": 35,
+      "compliance_Nmm": 0.6471000896389477,
+      "volume_fraction": 0.47108515679672575,
+      "change": 0.022250312188532684
+    },
+    {
+      "iteration": 36,
+      "compliance_Nmm": 0.6465638665901922,
+      "volume_fraction": 0.4711184551824429,
+      "change": 0.022052606124922436
+    },
+    {
+      "iteration": 37,
+      "compliance_Nmm": 0.6460673795537517,
+      "volume_fraction": 0.4711493525171881,
+      "change": 0.021352569371231866
+    },
+    {
+      "iteration": 38,
+      "compliance_Nmm": 0.6456055226048281,
+      "volume_fraction": 0.4711762531133066,
+      "change": 0.02042981099940866
+    },
+    {
+      "iteration": 39,
+      "compliance_Nmm": 0.645177544125393,
+      "volume_fraction": 0.4711967794434556,
+      "change": 0.020016694479930708
+    },
+    {
+      "iteration": 40,
+      "compliance_Nmm": 0.6447350673068412,
+      "volume_fraction": 0.47122928122092866,
+      "change": 0.019362149798512363
+    },
+    {
+      "iteration": 41,
+      "compliance_Nmm": 0.6443591414595528,
+      "volume_fraction": 0.47124475170061797,
+      "change": 0.019117772675388278
+    },
+    {
+      "iteration": 42,
+      "compliance_Nmm": 0.6439681491173896,
+      "volume_fraction": 0.4712711680814179,
+      "change": 0.018910403748782167
+    },
+    {
+      "iteration": 43,
+      "compliance_Nmm": 0.6436308585948337,
+      "volume_fraction": 0.4712849537600307,
+      "change": 0.018341254386181838
+    },
+    {
+      "iteration": 44,
+      "compliance_Nmm": 0.6432868040804756,
+      "volume_fraction": 0.4713052917147038,
+      "change": 0.01803245555325983
+    },
+    {
+      "iteration": 45,
+      "compliance_Nmm": 0.6429504021979935,
+      "volume_fraction": 0.4713260645733035,
+      "change": 0.01764379989432041
+    },
+    {
+      "iteration": 46,
+      "compliance_Nmm": 0.6426179875759828,
+      "volume_fraction": 0.47134763713775524,
+      "change": 0.01730392659625657
+    },
+    {
+      "iteration": 47,
+      "compliance_Nmm": 0.6423139099113068,
+      "volume_fraction": 0.4713628305566284,
+      "change": 0.01724121072249074
+    },
+    {
+      "iteration": 48,
+      "compliance_Nmm": 0.6420178133467217,
+      "volume_fraction": 0.47137856298984687,
+      "change": 0.017425417323977177
+    },
+    {
+      "iteration": 49,
+      "compliance_Nmm": 0.6417529151092378,
+      "volume_fraction": 0.47138565547620914,
+      "change": 0.017170055056215494
+    },
+    {
+      "iteration": 50,
+      "compliance_Nmm": 0.6414705484599659,
+      "volume_fraction": 0.47140144157685687,
+      "change": 0.016601810501811975
+    },
+    {
+      "iteration": 51,
+      "compliance_Nmm": 0.6412010448104998,
+      "volume_fraction": 0.47141598704996684,
+      "change": 0.016701567724209054
+    },
+    {
+      "iteration": 52,
+      "compliance_Nmm": 0.6409466337930427,
+      "volume_fraction": 0.47142601831036207,
+      "change": 0.016551810292396052
+    },
+    {
+      "iteration": 53,
+      "compliance_Nmm": 0.6406805427181304,
+      "volume_fraction": 0.4714391954268272,
+      "change": 0.016372055218886294
+    },
+    {
+      "iteration": 54,
+      "compliance_Nmm": 0.640433682625818,
+      "volume_fraction": 0.4714459589790972,
+      "change": 0.016432693862569847
+    },
+    {
+      "iteration": 55,
+      "compliance_Nmm": 0.6401687789643047,
+      "volume_fraction": 0.4714627050036025,
+      "change": 0.01690198996432324
+    },
+    {
+      "iteration": 56,
+      "compliance_Nmm": 0.6399369922716913,
+      "volume_fraction": 0.4714689408499502,
+      "change": 0.016682082414082755
+    },
+    {
+      "iteration": 57,
+      "compliance_Nmm": 0.6396911421592302,
+      "volume_fraction": 0.4714799359088237,
+      "change": 0.016317239517003035
+    },
+    {
+      "iteration": 58,
+      "compliance_Nmm": 0.6394649496945649,
+      "volume_fraction": 0.47148517831261005,
+      "change": 0.016434328807340526
+    },
+    {
+      "iteration": 59,
+      "compliance_Nmm": 0.6392240323722619,
+      "volume_fraction": 0.4714959604986249,
+      "change": 0.016230165255369022
+    },
+    {
+      "iteration": 60,
+      "compliance_Nmm": 0.6389953725534162,
+      "volume_fraction": 0.47150336155503025,
+      "change": 0.015974556855960498
+    },
+    {
+      "iteration": 61,
+      "compliance_Nmm": 0.6387648586131128,
+      "volume_fraction": 0.47151197515060755,
+      "change": 0.015740788848481957
+    },
+    {
+      "iteration": 62,
+      "compliance_Nmm": 0.6385491026839786,
+      "volume_fraction": 0.4715172890862124,
+      "change": 0.016024164651041728
+    },
+    {
+      "iteration": 63,
+      "compliance_Nmm": 0.6383163319678825,
+      "volume_fraction": 0.47152947049976623,
+      "change": 0.015804738555946996
+    },
+    {
+      "iteration": 64,
+      "compliance_Nmm": 0.6381072918768312,
+      "volume_fraction": 0.471535537404054,
+      "change": 0.015386762328962966
+    },
+    {
+      "iteration": 65,
+      "compliance_Nmm": 0.637897698986833,
+      "volume_fraction": 0.47154381344754775,
+      "change": 0.015618134695249641
+    },
+    {
+      "iteration": 66,
+      "compliance_Nmm": 0.6377081480419343,
+      "volume_fraction": 0.4715460858349581,
+      "change": 0.01537494195059641
+    },
+    {
+      "iteration": 67,
+      "compliance_Nmm": 0.6375244337532556,
+      "volume_fraction": 0.47154756601115466,
+      "change": 0.014981296377605147
+    },
+    {
+      "iteration": 68,
+      "compliance_Nmm": 0.637333855731439,
+      "volume_fraction": 0.4715543635574475,
+      "change": 0.014510769390229994
+    },
+    {
+      "iteration": 69,
+      "compliance_Nmm": 0.6371640899344669,
+      "volume_fraction": 0.47155614883673413,
+      "change": 0.014136571686970911
+    },
+    {
+      "iteration": 70,
+      "compliance_Nmm": 0.6369703381597724,
+      "volume_fraction": 0.4715692822209761,
+      "change": 0.01409257587562962
+    },
+    {
+      "iteration": 71,
+      "compliance_Nmm": 0.6368159858312755,
+      "volume_fraction": 0.4715694475166772,
+      "change": 0.01391967660201665
+    },
+    {
+      "iteration": 72,
+      "compliance_Nmm": 0.6366558039008923,
+      "volume_fraction": 0.4715720996865972,
+      "change": 0.013580438339500844
+    },
+    {
+      "iteration": 73,
+      "compliance_Nmm": 0.636492395819358,
+      "volume_fraction": 0.4715783294916112,
+      "change": 0.01329117024098303
+    },
+    {
+      "iteration": 74,
+      "compliance_Nmm": 0.6363421090901643,
+      "volume_fraction": 0.4715811744716849,
+      "change": 0.013083047801479508
+    },
+    {
+      "iteration": 75,
+      "compliance_Nmm": 0.6361887469555609,
+      "volume_fraction": 0.47158595865536024,
+      "change": 0.012688388420198482
+    },
+    {
+      "iteration": 76,
+      "compliance_Nmm": 0.6360652860026283,
+      "volume_fraction": 0.4715807014041787,
+      "change": 0.012336847496599579
+    },
+    {
+      "iteration": 77,
+      "compliance_Nmm": 0.6359085417497894,
+      "volume_fraction": 0.4715878492746057,
+      "change": 0.01214110098458876
+    },
+    {
+      "iteration": 78,
+      "compliance_Nmm": 0.6357711237664091,
+      "volume_fraction": 0.4715899695839953,
+      "change": 0.011912789497093623
+    },
+    {
+      "iteration": 79,
+      "compliance_Nmm": 0.6356285503665072,
+      "volume_fraction": 0.47159542424435014,
+      "change": 0.011770673668082599
+    },
+    {
+      "iteration": 80,
+      "compliance_Nmm": 0.6355066150426731,
+      "volume_fraction": 0.4715941844960628,
+      "change": 0.011735433072872392
+    },
+    {
+      "iteration": 81,
+      "compliance_Nmm": 0.6353864311966004,
+      "volume_fraction": 0.4715931101237436,
+      "change": 0.011495952951714683
+    },
+    {
+      "iteration": 82,
+      "compliance_Nmm": 0.6352660358294635,
+      "volume_fraction": 0.47159298347849404,
+      "change": 0.011200683849184823
+    },
+    {
+      "iteration": 83,
+      "compliance_Nmm": 0.635144248981035,
+      "volume_fraction": 0.4715944155466765,
+      "change": 0.010874143744862286
+    },
+    {
+      "iteration": 84,
+      "compliance_Nmm": 0.6350180331309524,
+      "volume_fraction": 0.47159833075184615,
+      "change": 0.010651784849741941
+    },
+    {
+      "iteration": 85,
+      "compliance_Nmm": 0.6348857576089267,
+      "volume_fraction": 0.4716047876895726,
+      "change": 0.010417280473731472
+    },
+    {
+      "iteration": 86,
+      "compliance_Nmm": 0.634794082631073,
+      "volume_fraction": 0.4715976587406968,
+      "change": 0.010299176723138959
+    },
+    {
+      "iteration": 87,
+      "compliance_Nmm": 0.6346593419157137,
+      "volume_fraction": 0.4716061654640262,
+      "change": 0.010128718548532478
+    },
+    {
+      "iteration": 88,
+      "compliance_Nmm": 0.6345658509281631,
+      "volume_fraction": 0.47160081964482714,
+      "change": 0.009929510440888967
+    },
+    {
+      "iteration": 89,
+      "compliance_Nmm": 0.6344431136286122,
+      "volume_fraction": 0.4716069007413806,
+      "change": 0.009977529568229282
+    },
+    {
+      "iteration": 90,
+      "compliance_Nmm": 0.6343570281677994,
+      "volume_fraction": 0.471601207472756,
+      "change": 0.009840408127819833
+    },
+    {
+      "iteration": 91,
+      "compliance_Nmm": 0.6342279081920681,
+      "volume_fraction": 0.4716115038177546,
+      "change": 0.0095245427711379
+    },
+    {
+      "iteration": 92,
+      "compliance_Nmm": 0.6341418494829756,
+      "volume_fraction": 0.4716077654758528,
+      "change": 0.00915986001525626
+    },
+    {
+      "iteration": 93,
+      "compliance_Nmm": 0.634037124082538,
+      "volume_fraction": 0.4716108056102263,
+      "change": 0.009028194416466406
+    },
+    {
+      "iteration": 94,
+      "compliance_Nmm": 0.6339504451777516,
+      "volume_fraction": 0.47160861803731136,
+      "change": 0.00891455416863407
+    },
+    {
+      "iteration": 95,
+      "compliance_Nmm": 0.6338531973598741,
+      "volume_fraction": 0.4716107733811947,
+      "change": 0.0087367048479704
+    },
+    {
+      "iteration": 96,
+      "compliance_Nmm": 0.6337574926780669,
+      "volume_fraction": 0.47161317568605965,
+      "change": 0.008504667721500603
+    },
+    {
+      "iteration": 97,
+      "compliance_Nmm": 0.633684110310304,
+      "volume_fraction": 0.47160761619256847,
+      "change": 0.008394946509296619
+    },
+    {
+      "iteration": 98,
+      "compliance_Nmm": 0.6335962259294915,
+      "volume_fraction": 0.4716081419380618,
+      "change": 0.008286466142431004
+    },
+    {
+      "iteration": 99,
+      "compliance_Nmm": 0.6335112881340246,
+      "volume_fraction": 0.4716089214193315,
+      "change": 0.008296970222639977
+    },
+    {
+      "iteration": 100,
+      "compliance_Nmm": 0.6334184137814881,
+      "volume_fraction": 0.47161329234999483,
+      "change": 0.008112479550444363
+    },
+    {
+      "iteration": 101,
+      "compliance_Nmm": 0.6333657111794387,
+      "volume_fraction": 0.47160429156039846,
+      "change": 0.008119929562529049
+    },
+    {
+      "iteration": 102,
+      "compliance_Nmm": 0.6332757937088072,
+      "volume_fraction": 0.4716092002498806,
+      "change": 0.007996804974006344
+    },
+    {
+      "iteration": 103,
+      "compliance_Nmm": 0.6331922399383374,
+      "volume_fraction": 0.47161301890797214,
+      "change": 0.007757524598553278
+    },
+    {
+      "iteration": 104,
+      "compliance_Nmm": 0.6331304739446482,
+      "volume_fraction": 0.4716096305521097,
+      "change": 0.007491080153260166
+    },
+    {
+      "iteration": 105,
+      "compliance_Nmm": 0.6330682633280862,
+      "volume_fraction": 0.4716068491964875,
+      "change": 0.007196092555219469
+    },
+    {
+      "iteration": 106,
+      "compliance_Nmm": 0.6330096199906794,
+      "volume_fraction": 0.47160356127607084,
+      "change": 0.007085233764313803
+    },
+    {
+      "iteration": 107,
+      "compliance_Nmm": 0.6329188531243681,
+      "volume_fraction": 0.471612522524625,
+      "change": 0.006930544302347741
+    },
+    {
+      "iteration": 108,
+      "compliance_Nmm": 0.6328570126893003,
+      "volume_fraction": 0.4716116531249986,
+      "change": 0.006764768948387956
+    },
+    {
+      "iteration": 109,
+      "compliance_Nmm": 0.6328150298329096,
+      "volume_fraction": 0.47160310677577344,
+      "change": 0.006715296047181463
+    },
+    {
+      "iteration": 110,
+      "compliance_Nmm": 0.6327512884263619,
+      "volume_fraction": 0.47160217420612915,
+      "change": 0.006740047154576767
+    },
+    {
+      "iteration": 111,
+      "compliance_Nmm": 0.6326683431347662,
+      "volume_fraction": 0.47160894245959334,
+      "change": 0.0066643227850256
+    },
+    {
+      "iteration": 112,
+      "compliance_Nmm": 0.6326119797485935,
+      "volume_fraction": 0.47160668366122904,
+      "change": 0.006615691944491631
+    },
+    {
+      "iteration": 113,
+      "compliance_Nmm": 0.632546802284335,
+      "volume_fraction": 0.47160739215274583,
+      "change": 0.006529658556608586
+    },
+    {
+      "iteration": 114,
+      "compliance_Nmm": 0.6324984465450817,
+      "volume_fraction": 0.4716029902236223,
+      "change": 0.006613656898099007
+    },
+    {
+      "iteration": 115,
+      "compliance_Nmm": 0.6324441225433935,
+      "volume_fraction": 0.47160115362036564,
+      "change": 0.006623577587809959
+    },
+    {
+      "iteration": 116,
+      "compliance_Nmm": 0.6323690889586797,
+      "volume_fraction": 0.4716078343409185,
+      "change": 0.006522035162794482
+    },
+    {
+      "iteration": 117,
+      "compliance_Nmm": 0.63232466686412,
+      "volume_fraction": 0.47160445317022304,
+      "change": 0.006542204017972342
+    },
+    {
+      "iteration": 118,
+      "compliance_Nmm": 0.6322706144454315,
+      "volume_fraction": 0.4716044127545339,
+      "change": 0.0064801532886406
+    },
+    {
+      "iteration": 119,
+      "compliance_Nmm": 0.6322202331206854,
+      "volume_fraction": 0.4716029820547663,
+      "change": 0.006407651923884039
+    },
+    {
+      "iteration": 120,
+      "compliance_Nmm": 0.6321634820638392,
+      "volume_fraction": 0.47160338647054695,
+      "change": 0.006342526343456223
+    },
+    {
+      "iteration": 121,
+      "compliance_Nmm": 0.6321162516979879,
+      "volume_fraction": 0.4716006210998276,
+      "change": 0.006201916897178084
+    },
+    {
+      "iteration": 122,
+      "compliance_Nmm": 0.632063501792264,
+      "volume_fraction": 0.47159977968988415,
+      "change": 0.006146013218809254
+    },
+    {
+      "iteration": 123,
+      "compliance_Nmm": 0.6320146833299216,
+      "volume_fraction": 0.47159781519148125,
+      "change": 0.006070215130450918
+    },
+    {
+      "iteration": 124,
+      "compliance_Nmm": 0.6319654120196685,
+      "volume_fraction": 0.47159635702847147,
+      "change": 0.005985119510202863
+    },
+    {
+      "iteration": 125,
+      "compliance_Nmm": 0.6319143117814185,
+      "volume_fraction": 0.4715959267868448,
+      "change": 0.005901926050242423
+    },
+    {
+      "iteration": 126,
+      "compliance_Nmm": 0.6318599609344607,
+      "volume_fraction": 0.4715969370907853,
+      "change": 0.005822840990625688
+    },
+    {
+      "iteration": 127,
+      "compliance_Nmm": 0.6318045507161383,
+      "volume_fraction": 0.47159850965269623,
+      "change": 0.005710257985799938
+    },
+    {
+      "iteration": 128,
+      "compliance_Nmm": 0.6317777450965374,
+      "volume_fraction": 0.47158972198960664,
+      "change": 0.005705089034732991
+    },
+    {
+      "iteration": 129,
+      "compliance_Nmm": 0.6317229441559222,
+      "volume_fraction": 0.4715911866875945,
+      "change": 0.005663375307260798
+    },
+    {
+      "iteration": 130,
+      "compliance_Nmm": 0.631677579759093,
+      "volume_fraction": 0.47159020277704466,
+      "change": 0.005592589021332639
+    },
+    {
+      "iteration": 131,
+      "compliance_Nmm": 0.6316314873331039,
+      "volume_fraction": 0.4715904820262919,
+      "change": 0.005546737775207977
+    },
+    {
+      "iteration": 132,
+      "compliance_Nmm": 0.6315946301313105,
+      "volume_fraction": 0.4715888227619464,
+      "change": 0.0054854444289518245
+    },
+    {
+      "iteration": 133,
+      "compliance_Nmm": 0.6315520432812536,
+      "volume_fraction": 0.47159016296555556,
+      "change": 0.005595429736808266
+    },
+    {
+      "iteration": 134,
+      "compliance_Nmm": 0.6315132159553261,
+      "volume_fraction": 0.4715912453506045,
+      "change": 0.005402240884848308
+    },
+    {
+      "iteration": 135,
+      "compliance_Nmm": 0.631496160232689,
+      "volume_fraction": 0.4715847805993949,
+      "change": 0.005258272623353988
+    },
+    {
+      "iteration": 136,
+      "compliance_Nmm": 0.6314759226411165,
+      "volume_fraction": 0.47157939583345215,
+      "change": 0.005190244691645307
+    },
+    {
+      "iteration": 137,
+      "compliance_Nmm": 0.6314344287544765,
+      "volume_fraction": 0.4715823921352486,
+      "change": 0.00506368705126814
+    },
+    {
+      "iteration": 138,
+      "compliance_Nmm": 0.6313915533413829,
+      "volume_fraction": 0.4715866410850974,
+      "change": 0.004881914792294717
+    }
+  ],
+  "limitations": [
+    "二维平面应力模型，不包含轮端接触、螺栓预紧、轴承压溃和层间偏载。",
+    "上下孔环采用全环双向固支/全环分布载荷，较真实销轴接触更理想化。",
+    "孔边的理论峰值受载荷离散和尖角影响，采用 95th percentile 做趋势判定。",
+    "优化密度的灰度单元按实体材料恢复应力，数值用于趋势比较而非最终局部应力。",
+    "正式加工前仍需用实测质量、姿态、紧固件和 3D CAD 接触模型复核。"
+  ]
+}

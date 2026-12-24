@@ -2,16 +2,65 @@
   "servo": {
     "length": 23,
     "width": 20,
+    "bodyWidth": 13.3,
     "caseHeight": 27.5,
-    "span": 38,
+    "span": 38.37,
+    "faceOffset": 17.16,
+    "mainTip": 19.16,
+    "assistantTip": 19.21,
+    "bossD": 7,
+    "earOffset": 9.75,
+    "earThickness": 2,
+    "plateGap": 0.5,
+    "kneeReliefD": 14,
     "earPitch": [
       18,
       16
     ],
     "hornD": 13,
-    "axisOffset": 6,
-    "pilotD": 2,
-    "hornPCD": 10
+    "hornHoleD": 1.6,
+    "mainHornThickness": 2.16,
+    "assistantHornThickness": 3.01,
+    "cableLengthMm": 85,
+    "cableEnvelopeDiameterMm": 4.0,
+    "cableEnvelopeDiameterStatus": "placeholder; connector and jacket diameter not dimensioned",
+    "cableExitDirection": "local +Y placeholder; verify on received unit",
+    "axisOffset": 5.84,
+    "pilotD": 1.5,
+    "hornPCD": 10,
+    "hornPCDStatus": "STEP nominal, diagonal pattern, thread unverified",
+    "source": "HX-08LCM舵机.stp 2026-12-23, layout only, see hardware-measurement-gaps §1.2",
+    "drawingUrl": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/HX-08LCM-13-1.jpg?v=1793181369",
+    "bracket": {
+      "size": [36.3, 20, 18],
+      "thickness": 1.0,
+      "mountingHoleDiameter": 2.2,
+      "centerClearanceDiameter": 7.2,
+      "patternDimension": 10.0,
+      "drawingUrl": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/HX-08LCM-13-2-1.jpg?v=1793181432",
+      "small": {
+        "size": [23.8, 19.9, 8.8],
+        "thickness": 1.0,
+        "mountingHoleDiameter": 2.2,
+        "patternDimension": 16.0,
+        "drawingUrl": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/HX-08LCM-13-2-2.jpg?v=1793181432"
+      }
+    }
+  },
+  "fixture": {
+    "rollY": 53.5,
+    "minHipWheel": 54,
+    "hindPitchMax": 105,
+    "headMargin": 2,
+    "neckBase": [118, 0, 36],
+    "neckSpacing": 44,
+    "headExtension": 24.16,
+    "earSeat": 15.5,
+    "through": 2.2,
+    "headD": 3.6,
+    "headH": 1.3,
+    "relief": 7.2,
+    "status": "layout only, screw thread and engagement unverified"
   },
   "hipX": 83,
   "rollY": 42,
@@ -75,17 +124,17 @@
   "profiles": {
     "frontUpper": [
       19,
-      10,
+      11,
       7.5
     ],
     "rearUpper": [
       14,
-      9,
+      11,
       -5.5
     ],
     "frontShin": [
-      10.7,
-      7.6,
+      12,
+      11.5,
       -5.2
     ],
     "rearShin": [
@@ -93,5 +142,54 @@
       7.4,
       4
     ]
+  },
+  "manufacturing": {
+    "material": "7075-T6 aluminum",
+    "linkThickness": 3.0,
+    "edgeRadius": 0.42,
+    "minimumEdgeDistance": 6.0,
+    "pivotPinDiameter": 8.0,
+    "pivotHoleDiameter": 8.4,
+    "pivotBushingOutsideDiameter": 10.0,
+    "pivotClearance": 0.20,
+    "wheelAxleDiameter": 10.0,
+    "wheelAxleHoleDiameter": 10.4,
+    "servoFastener": "M2",
+    "structuralFastener": "M6 shoulder screw (8 mm shoulder)",
+    "wheelAxle": "M8 shoulder screw (10 mm shoulder)",
+    "wheelBearing": "6000-2RS"
+  },
+  "hardware": {
+    "clearance_mm": 5.0,
+    "sensorClearanceMm": 2.0,
+    "battery": {
+      "size": [70, 35, 21],
+      "position": [-38, 0, 2.5],
+      "massKg": 1.8
+    },
+    "controller": {
+      "size": [65, 36, 4],
+      "position": [40, 0, 1],
+      "massKg": 0.25
+    },
+    "wheelMotor": {
+      "size": [12, 32, 12],
+      "placement": "inboard, derived from shin stack and motor mount",
+      "massKg": 0.18
+    },
+    "camera": {
+      "size": [28, 24, 18],
+      "position": [44, 0, -3],
+      "fovDeg": 80,
+      "rangeMm": 400,
+      "massKg": 0.12
+    },
+    "tof8x8": {
+      "size": [14, 20, 8],
+      "position": [68, 0, 4],
+      "fovDeg": 60,
+      "rangeMm": 250,
+      "massKg": 0.08
+    }
   }
 }

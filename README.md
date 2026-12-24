@@ -1,23 +1,142 @@
 # 轮式四足机器人
 
-v0.1.0 收录首版机械设计，基于 V2 曲线连杆方案。四条腿各有三个关节和一个独立驱动轮，头部有三个转轴。共使用 15 个 HX-08LCM 舵机占位和 4 个轮端电机占位。
+这是一个以 `HX-08LCM` 舵机为核心约束的轮式四足机器人机械设计项目。当前工作流优先锁定舵机、电机、电池、主控、相机和 `8×8` 深度 ToF 的硬件包络，再进行运动学、总体布局和承力件优化。除非方案已经收敛，否则不将精细 STEP 作为首要迭代对象。
 
-[查看蓄势姿态 STEP](mechanical/cad/assemblies/prowl.step) · [浏览全部零件](mechanical/cad/parts/) · [生成可交互三维预览](mechanical/README.md)
+## 快速入口
+
+- [硬件包络网页预览](mechanical/README.md)
+- [蓄势姿态 STEP](mechanical/cad/assemblies/prowl.step)
+- [左前腿参考装配 STEP](mechanical/cad/assemblies/front-left.step)
+- [全部结构件 STEP](mechanical/cad/parts/)
+- [硬件包络与总体布局约束](docs/design/hardware-layout.md)
+- [硬件尺寸不确定项](docs/design/hardware-measurement-gaps.md)
+- [机械参数与姿态说明](docs/design/mechanical-design.md)
+- [左前腿有限元与加工细化](docs/design/left-front-leg-analysis.md)
+- [舵机、供电和实测清单](docs/design/hardware.md)
 
 ![同一三维模型的蓄势、低伏、抬腿姿态](docs/images/comparison.png)
 
-## 机械设计
+## 项目目录结构
 
-前肩采用 V 形肩胛板。四根连杆通过不同的腰部偏移和渐变圆孔，形成前肢粗壮、后肢轻巧的轮廓。关节中心距独立于外轮廓，调整腰部曲线可以保留原有运动学。
+**Table 1 — Project structure**
 
-![肩胛板与四种连杆的中剖面](docs/images/profiles.png)
+| Path | Purpose |
+|---|---|
+| `README.md` | 项目总览、入口和文件使用说明 |
+| `AGENTS.md` | Git 规范、硬件资料和不确定尺寸记录规则 |
+| `docs/design/` | 机械设计、硬件布局、尺寸假设和分析报告 |
+| `docs/images/` | 设计概念图、姿态对比图和结构剖面图 |
+| `docs/appearance-concepts/` | 外观概念网页和构建脚本 |
+| `docs/industrial-design/` | 工业设计参考资料和模型压缩包 |
+| `mechanical/src/` | 参数、运动学、包络布局、CAD 构建和检查脚本 |
+| `mechanical/analysis/` | FEA、拓扑优化脚本和分析输出 |
+| `mechanical/cad/assemblies/` | 当前源码生成的整机姿态装配 STEP |
+| `mechanical/cad/parts/` | 当前源码生成的单件结构 STEP |
+| `mechanical/cad/front-left-detail/` | 左前腿细化草案的零件和 manifest；不是当前总体布局迭代入口 |
+| `mechanical/fenrir/` | 保留的 Fenrir V2 离线网页、静态 STEP 和 V2 快照资源 |
+| `mechanical/viewer/` | 网页预览模板和 Three.js 依赖 |
+| `mechanical/build/` | 构建生成的网页、姿态 JSON 和剖面 SVG |
+| `mechanical/requirements.txt` | CadQuery 构建依赖 |
+| `mechanical/analysis/requirements.txt` | 分析脚本依赖 |
 
-- [机械参数与姿态说明](docs/design/mechanical-design.md)
-- [舵机、供电和实测清单](docs/design/hardware.md)
-- [原始造型参考图](docs/images/concept.png)
+## 当前 STEP 文件
 
-## 当前边界与后续工作
+当前建议优先查看 `mechanical/cad/` 下的 STEP。`mechanical/fenrir/` 是保留的 Fenrir V2 快照，里面的 STEP 用于回看 V2，不应与当前源码输出混用。
 
-当前模型用于查看比例、比较姿态和核对安装空间。尚未实测全部孔位、验证整机运动干涉、强度、热负载和支撑稳定性。请勿直接据此加工或向实机发送关节角。
+**Table 2 — Current CAD STEP files**
 
-先核对实物和线束空间，再制作单腿样机验证负载和温升。后续整机阶段再接入本体控制、工作站导航和失联停车。
+| File | Type | Description |
+|---|---|---|
+| `mechanical/cad/assemblies/prowl.step` | Assembly | 蓄势姿态整机 |
+| `mechanical/cad/assemblies/low.step` | Assembly | 低伏姿态整机 |
+| `mechanical/cad/assemblies/step.step` | Assembly | 抬腿姿态整机 |
+| `mechanical/cad/assemblies/drive.step` | Assembly | 轮行姿态整机 |
+| `mechanical/cad/assemblies/alert.step` | Assembly | 警觉姿态整机 |
+| `mechanical/cad/assemblies/front-left.step` | Assembly | 蓄势姿态的左前腿参考装配 |
+| `mechanical/cad/assemblies/front-left-detailed.step` | Assembly draft | 左前腿细化草案，包含硬件包络和装配检查结果 |
+| `mechanical/cad/parts/scapula.step` | Part | 前肩肩胛板 |
+| `mechanical/cad/parts/frontUpper.step` | Part | 前腿上连杆 |
+| `mechanical/cad/parts/frontShin.step` | Part | 前腿下连杆 |
+| `mechanical/cad/parts/rearUpper.step` | Part | 后腿上连杆 |
+| `mechanical/cad/parts/rearShin.step` | Part | 后腿下连杆 |
+
+保留的 V2 快照目录 `mechanical/fenrir/` 还包含 `prowl.step`、`low.step`、`step.step`、`drive.step`、`alert.step` 和 `front-left.step` 等静态文件，以及对应的 `Fenrir.html` 离线网页。新一轮总体布局修改应以 `mechanical/src/` 和 `mechanical/cad/` 为准。
+
+## 如何浏览网页版模型
+
+网页预览不需要 CAD 软件。先在仓库根目录执行：
+
+```bash
+PREVIEW=1 .venv/bin/python mechanical/src/build.py
+```
+
+然后用浏览器打开：
+
+```text
+mechanical/build/index.html
+```
+
+也可以启动本地静态服务器：
+
+```bash
+python3 -m http.server 4173 --directory mechanical/build
+```
+
+再访问 `http://127.0.0.1:4173/index.html`。
+
+网页支持：
+
+- 蓄势、低伏、抬腿、轮行、警觉五种姿态；
+- 鼠标拖动旋转；
+- 滚轮缩放；
+- 双击恢复视角；
+- 侧栏滑块调整姿态；
+- 显示/隐藏 HX-08LCM、轮端电机、电池、主控、相机、`8×8` 深度 ToF 和线束包络；
+- 查看布局约束检查结果；
+- `#compare` 查看多姿态对比：`mechanical/build/index.html#compare`。
+
+## 如何打开 STEP 文件
+
+### FreeCAD
+
+命令行打开：
+
+```bash
+freecad mechanical/cad/assemblies/prowl.step
+```
+
+或者在 FreeCAD 中选择 **File → Open**，再选择目标 `.step` / `.stp` 文件。整机姿态文件在 `mechanical/cad/assemblies/`，单件结构文件在 `mechanical/cad/parts/`。
+
+### 其他 CAD 软件
+
+STEP 是通用实体交换格式，可以使用 FreeCAD、Fusion、SolidWorks、Creo、Onshape 或其他支持 STEP 的 CAD 软件打开。打开装配文件后，建议先按 `Assembly` 方式浏览；打开 `parts/` 下的文件则按单件零件查看。
+
+如果软件询问单位，选择 `mm`。本项目的坐标约定为：机头朝 `+X`，左侧朝 `+Y`，上方朝 `+Z`。
+
+### 直接从文件管理器打开
+
+在桌面环境中可以双击 `.step` 文件，并选择 FreeCAD 或其他 CAD 软件。也可以右键选择 **Open With**。浏览器不能直接可靠地查看 STEP，因此网页预览应使用 `mechanical/build/index.html`。
+
+## 从源码重新生成
+
+安装依赖后，在仓库根目录执行：
+
+```bash
+.venv/bin/python -m pip install -r mechanical/requirements.txt -r mechanical/analysis/requirements.txt
+node mechanical/src/rig.js
+.venv/bin/python mechanical/src/layout_check.py
+PREVIEW=1 .venv/bin/python mechanical/src/build.py
+```
+
+`PREVIEW=1` 只生成网页和包络预览，不写入整机和单件 STEP。只有总体布局和硬件尺寸已经确认后，才运行完整构建：
+
+```bash
+.venv/bin/python mechanical/src/build.py
+.venv/bin/python mechanical/src/profiles.py
+```
+
+完整构建会覆盖 `mechanical/cad/assemblies/` 和 `mechanical/cad/parts/` 下的源码输出。分析脚本和左前腿精细草案保留为后续阶段工具，不是当前总体布局迭代的默认步骤。
+
+## 当前设计边界
+
+当前模型用于查看比例、硬件包络、姿态和空间约束，仍不能直接作为加工放行图纸。HX-08LCM 的输出轴偏置、舵盘 PCD、花键细节和线束连接器包络仍有待实物或官方工程图确认；这些项目统一记录在 [硬件尺寸不确定项](docs/design/hardware-measurement-gaps.md)。

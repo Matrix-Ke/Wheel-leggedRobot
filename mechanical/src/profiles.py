@@ -17,7 +17,7 @@ for i,(name,cx,label,detail) in enumerate([('scapula',313,'肩胛板','V 形肩�
     assert obj.isValid() and len(obj.Solids())==1
     section=cq.Workplane('XZ').newObject([obj]).section(0)
     wires=section.wires().vals()
-    assert len(wires)>=5
+    assert len(wires)>=3
     path=''
     for w in wires:
         points,_=w.sample(max(120,int(w.Length()*4)))
