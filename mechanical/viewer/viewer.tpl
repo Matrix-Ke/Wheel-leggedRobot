@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>轮式四足机器人 · HX-08LCM</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#182737;background:#f0f3f5}main{display:grid;grid-template-columns:1fr 330px;height:100dvh}section{position:relative;min-width:0;min-height:0}aside{background:white;padding:22px;overflow:auto}canvas{display:block;touch-action:none;cursor:grab}header,footer{position:absolute;left:4%;top:4%;pointer-events:none}footer{top:auto;bottom:4%;color:#526876}b{letter-spacing:2px;color:#bc490c}h1{font-size:32px;margin:4px 0}h2{font-size:16px;margin:8px 0 14px}button{border:0;border-radius:6px;padding:9px 8px;margin:0 5px 5px 0;background:#eef2f5;color:inherit;cursor:pointer}button.on,button:hover{background:#213448;color:white}label{display:block;margin:13px 0 0}output{float:right;font:600 14px monospace}input{width:100%;accent-color:#e86924}hr{border:0;border-bottom:1px solid #e0e7ec;margin:18px 0}pre{line-height:1.65;font-size:13px}small{color:#637787;line-height:1.6}#warn{color:#bc490c}@media(max-width:780px){main{grid-template-columns:1fr;grid-template-rows:48dvh 52dvh}h1{font-size:20px}header,footer{font-size:11px}aside{padding:12px 20px}}
-</style><main><section id="view"><header><b>机械布局 &nbsp; / &nbsp; HX-08LCM · STEP</b><h1>轮式四足机器人</h1>HX-08LCM × 15　/　硬件包络与姿态预览</header><footer>拖动旋转　·　滚轮缩放　·　双击复位视角</footer></section>
-<aside><h2>姿态预设</h2><div id="modes"></div><div id="sliders"></div><div id="warn"></div><hr><h2>观察方向</h2><div id="views"></div><hr><h2>硬件包络</h2><div id="hardware"></div><pre id="servoInfo"></pre><pre id="layoutStatus"></pre><small>橙色为电池，绿色为主控，青色为相机，紫色为 8×8 深度 ToF；半透明锥体为预留视场。包络用于总体布局约束，不代表最终安装件。</small><hr><h2>关节几何角度　°</h2><pre id="angles"></pre><small>高度以髋侧摆轴中心为基准。角度未经舵机零位映射。仅作运动学探索，未检查碰撞、稳定性或连续负载，不能下发实机。</small></aside></main>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#182737;background:#f0f3f5}main{display:grid;grid-template-columns:1fr 330px;height:100dvh}section{position:relative;min-width:0;min-height:0}aside{background:white;padding:22px;overflow:auto}canvas{display:block;touch-action:none;cursor:grab}header,footer{position:absolute;left:4%;top:4%;pointer-events:none}footer{top:auto;bottom:4%;color:#526876}b{letter-spacing:2px;color:#bc490c}h1{font-size:32px;margin:4px 0}h2{font-size:16px;margin:8px 0 14px}button{border:0;border-radius:6px;padding:9px 8px;margin:0 5px 5px 0;background:#eef2f5;color:inherit;cursor:pointer}button.on,button:hover{background:#213448;color:white}label{display:block;margin:13px 0 0}output{float:right;font:600 14px monospace}input{width:100%;accent-color:#e86924}hr{border:0;border-bottom:1px solid #e0e7ec;margin:18px 0}pre{line-height:1.65;font-size:13px}small{color:#637787;line-height:1.6}#warn{color:#bc490c}#callouts{position:absolute;inset:0;pointer-events:none}.callout{position:absolute;transform:translate(-50%,-50%);padding:5px 8px;border:1px solid #bc490c;border-radius:5px;background:rgba(255,255,255,.9);color:#182737;font:600 12px system-ui;white-space:nowrap;box-shadow:0 2px 8px #18273733}.callout::before{content:'';position:absolute;left:50%;top:100%;height:22px;border-left:1px solid #bc490c}@media(max-width:780px){main{grid-template-columns:1fr;grid-template-rows:48dvh 52dvh}h1{font-size:20px}header,footer{font-size:11px}aside{padding:12px 20px}}
+</style><main><section id="view"><header><b>机械布局 &nbsp; / &nbsp; HX-08LCM · STEP</b><h1>轮式四足机器人</h1>HX-08LCM × 15　/　硬件包络与姿态预览</header><div id="callouts"></div><footer>拖动旋转　·　滚轮缩放　·　双击复位视角</footer></section>
+<aside><h2>姿态预设</h2><div id="modes"></div><div id="sliders"></div><div id="warn"></div><hr><h2>观察方向</h2><div id="views"></div><hr><h2>硬件包络</h2><div id="hardware"></div><pre id="servoInfo"></pre><pre id="layoutStatus"></pre><small>橙色为电池，绿色为主控，青色为相机，紫色为 8×8 深度 ToF；半透明锥体为预留视场。包络用于总体布局约束，不代表最终安装件。</small><hr><h2>左前腿爆炸图</h2><div id="explosion"></div><pre id="explosionInfo"></pre><small>爆炸偏移只用于识别零件，不代表装配间隙。螺丝规格带“候选”字样时必须以实物螺纹和有效长度复核。</small><hr><h2>关节几何角度　°</h2><pre id="angles"></pre><small>高度以髋侧摆轴中心为基准。角度未经舵机零位映射。仅作运动学探索，未检查碰撞、稳定性或连续负载，不能下发实机。</small></aside></main>
 <script>@@LIB@@</script><script>
 @@RIG@@
 const P=@@PARAM@@, meshes=@@DATA@@, layout=@@LAYOUT@@, $=id=>document.getElementById(id)
@@ -42,7 +42,9 @@ for(const [id,n,col,vertices,idx,joint] of meshes){
  groups[id].add(m)
  if(n!=='tread')m.add(new THREE.LineSegments(joint?(originalEdges[vertices] ||= new THREE.EdgesGeometry(geo,48)):new THREE.EdgesGeometry(geo,36),new THREE.LineBasicMaterial({color:0x0f1a24,transparent:true,opacity:joint?.48:.84})))
 }
-let az,alt,zoom=1,leg=false,onlyServos=false,fixtures=false
+let az,alt,zoom=1,leg=false,onlyServos=false,fixtures=false,exploded=false
+const explosionOffsets={FLroll:[-24,0,18],FLupper:[0,0,42],FLlower:[0,0,-34],FLwheel:[30,0,-18]}
+const calloutDefs=[['FLroll','1  Hip / roll HX-08LCM'],['FLupper','2  Upper link + pitch HX-08LCM'],['FLlower','3  Shin link + knee interface'],['FLwheel','4  Wheel motor + wheel axle']]
 function draw(){
  const a=view.clientWidth/view.clientHeight;const half=zoom*Math.max(154,242/a)
  cam.left=-half*a;cam.right=half*a;cam.top=half;cam.bottom=-half;cam.updateProjectionMatrix()
@@ -55,6 +57,10 @@ function draw(){
   cam.position.add(target).sub(new THREE.Vector3(25,0,95));cam.lookAt(target)
  }else cam.lookAt(25,0,95)
  renderer.render(scene,cam)
+ const layer=$('callouts');layer.innerHTML=''
+ if(exploded){
+  for(const [id,text] of calloutDefs){const p=new THREE.Vector3().setFromMatrixPosition(groups[id].matrix).project(cam);const e=document.createElement('div');e.className='callout';e.textContent=text;e.style.left=((p.x+1)*50)+'%';e.style.top=((1-p.y)*50)+'%';layer.append(e)}
+ }
 }
 function reset(){az=leg?2.54:(P.oem?1.06:.955);alt=P.oem ? .27 : .066;zoom=leg?(onlyServos?.45:.74):(P.fitted?1.22:1);draw()}
 el.ondblclick=reset;el.onpointerdown=e=>el.setPointerCapture(e.pointerId)
@@ -66,7 +72,11 @@ function setPose(next){
  try{result=solve(P,next);$('warn').textContent=''}catch(e){$('warn').textContent=e.message+'，已保留上次姿态'}
  if(result){
   q=next
-  for(const [id,mat] of Object.entries(result.M)){groups[id].matrix.set(...mat);groups[id].matrixWorldNeedsUpdate=true}
+  for(const [id,mat] of Object.entries(result.M)){
+   groups[id].matrix.set(...mat)
+   if(exploded&&explosionOffsets[id])groups[id].matrix.premultiply(new THREE.Matrix4().makeTranslation(...explosionOffsets[id]))
+   groups[id].matrixWorldNeedsUpdate=true
+  }
   for(const [sh,id] of shadows){const m=result.M[id];sh.position.set(m[3],m[7],.25);sh.material.opacity=Math.exp(-(m[11]-P.radius)/15)}
   $('angles').textContent='        侧摆    髋俯仰    膝屈伸\n'+Object.values(result.angles).map((arr,i)=>['左前','右前','左后','右后'][i]+arr.map(x=>x.toFixed(1).padStart(8)).join('')).join('\n')
   draw()
@@ -93,10 +103,12 @@ if(P.oem){
  }
  $('modes').insertAdjacentHTML('beforebegin','<div id="scope"></div>')
  for(const [name,l,o,f] of [['整机',false,false],['左前腿',true,false],['仅舵机',false,true],['左前腿舵机',true,true],...(P.fitted?[['固定座',false,true,true],['左前腿固定座',true,true,true]]:[])]){
-  button('scope',name,()=>{leg=l;onlyServos=o;fixtures=!!f;reset();setHardware(hardwareVisible)
+  button('scope',name,()=>{exploded=false;leg=l;onlyServos=o;fixtures=!!f;reset();setHardware(hardwareVisible);setPose(q)
    for(const b of $('scope').children)b.classList.toggle('on',b.textContent===name)})
  }
+ button('explosion','进入左前腿爆炸图',()=>{exploded=true;leg=true;onlyServos=false;fixtures=false;reset();setHardware(hardwareVisible);setPose(q);$('explosionInfo').textContent=explosionSpec;for(const b of $('scope').children)b.classList.remove('on')})
 }
+const explosionSpec='1  髋/侧摆：HX-08LCM\n2  髋俯仰：HX-08LCM + 上连杆 3 mm\n3  膝接口：M6 肩螺钉，Ø8 肩（候选）\n4  小腿/轮端：M8 肩螺钉，Ø10 肩（候选）\n5  舵机耳片：M2×6 低头螺钉（候选）\n6  舵盘：M2×?，有效长度待复核\n7  轴承：6000-2RS，10×26×8 mm（布局包络）'
 button('hardware','显示 / 隐藏硬件包络',()=>setHardware(!hardwareVisible))
 const servo=P.servo, upper=servo.faceOffset+P.manufacturing.linkThickness/2
 $('servoInfo').textContent=`HX-08LCM · 布局参考 mm
@@ -117,6 +129,7 @@ reset();size();new ResizeObserver(size).observe(view);setPose(q)
 if(P.oem){
  setHardware(false)
  $('scope').children[({'#leg':1,'#servos':2,'#detail':3,'#seats':4,'#seat':5})[location.hash]||0].click()
+ if(location.hash==='#explode')$('explosion').querySelector('button').click()
 }
 if(Object.hasOwn(P.poses,location.hash.slice(1))) setPose(P.poses[location.hash.slice(1)].slice())
 if(location.hash==='#compare'){

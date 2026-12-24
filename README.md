@@ -11,6 +11,7 @@
 - [硬件包络与总体布局约束](docs/design/hardware-layout.md)
 - [硬件尺寸不确定项](docs/design/hardware-measurement-gaps.md)
 - [机械参数与姿态说明](docs/design/mechanical-design.md)
+- [左前腿爆炸图与紧固件标注](docs/design/left-front-leg-explosion.md)
 - [左前腿有限元与加工细化](docs/design/left-front-leg-analysis.md)
 - [舵机、供电和实测清单](docs/design/hardware.md)
 

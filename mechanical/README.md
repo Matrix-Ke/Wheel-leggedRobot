@@ -45,6 +45,65 @@ python3 -m http.server 4173 --directory mechanical/build
 
 网页支持五种姿态、旋转、缩放、姿态滑块、多姿态对比以及硬件包络显示/隐藏。硬件包络包括 HX-08LCM 舵机和支架、电池、主控、轮端电机、相机、`8×8` 深度 ToF、视场锥体和线束占位。
 
+## 网页入口如何区分
+
+所有网页都由构建脚本生成，`index.html` 文件名本身不代表同一个模型。按目录区分：
+
+**Table 3 — Generated web entry points**
+
+| Entry point | Model | How it is generated | Recommended use |
+|---|---|---|---|
+| `mechanical/build/index.html` | 粗布局模型、硬件包络和参数化舵机 | `PREVIEW=1 .venv/bin/python mechanical/src/build.py` | 默认总体布局迭代 |
+| `mechanical/build/hx-oem/index.html` | 原厂 HX-08LCM STEP 实体整机/左前腿 | 设置 `HX08_STEP` 后运行 `build.py` | 查看原厂舵机几何 |
+| `mechanical/build/hx-fit/index.html` | 原厂舵机 + 闭孔安装评审 + 行程限制 | `HX08_FIT=1` 并设置 `HX08_STEP` | 当前安装评审和左前腿爆炸图 |
+| `mechanical/fenrir/Fenrir.html` | Fenrir V2 离线快照 | 目录内已保留的静态文件 | 仅回看 V2，不是最新模型 |
+
+左前腿爆炸图入口是：
+
+```text
+mechanical/build/hx-fit/index.html#explode
+```
+
+## 是否每次都要运行 build.py
+
+**不需要每次打开网页都运行。**`build.py` 是生成器，不是网页服务器。只要以下文件没有变化，可以直接重复打开已经生成的 `index.html`：
+
+- `mechanical/src/params.json`；
+- `mechanical/src/rig.js`；
+- `mechanical/src/build.py`；
+- `mechanical/viewer/viewer.tpl`；
+- HX-08LCM 原厂 STEP 文件；
+- 参与网页生成的其他源码或布局检查脚本。
+
+需要重新运行的情况：
+
+- 修改了机械参数、姿态、硬件包络或布局约束；
+- 修改了网页模板、运动学或 CAD 构建脚本；
+- 更换了 HX-08LCM STEP 文件；
+- 之前删除了 `mechanical/build/` 输出；
+- 想让网页反映新的 STEP 或新的评审结构。
+
+普通布局预览：
+
+```bash
+PREVIEW=1 .venv/bin/python mechanical/src/build.py
+```
+
+原厂舵机安装评审和爆炸图：
+
+```bash
+export HX08_STEP="/home/kkmatrix/具身智能/WonderDuck/4 硬件资料/HX-08LCM双轴磁编码舵机/HX-08LCM双轴磁编码舵机/3 舵机通信协议手册及图纸/图纸/HX-08LCM舵机.stp"
+HX08_FIT=1 .venv/bin/python mechanical/src/build.py
+```
+
+生成完成后可以反复打开网页，不需要重复构建。若需要本地服务器：
+
+```bash
+python3 -m http.server 4173 --directory mechanical/build/hx-fit
+```
+
+访问 `http://127.0.0.1:4173/index.html#explode`。
+
 ## STEP 文件
 
 当前源码输出位于 `mechanical/cad/`。
@@ -105,4 +164,4 @@ PREVIEW=1 .venv/bin/python mechanical/src/build.py
 
 `front_left_detail.py` 和 `fea_topopt.py` 保留给后续承力件和左前腿细化阶段。当前阶段优先修改 `params.json`、包络模型和布局检查，不要过早固化精细零件。
 
-[项目总览](../README.md) · [硬件包络约束](../docs/design/hardware-layout.md) · [尺寸不确定项](../docs/design/hardware-measurement-gaps.md) · [机械参数](../docs/design/mechanical-design.md)
+[项目总览](../README.md) · [左前腿爆炸图](../docs/design/left-front-leg-explosion.md) · [硬件包络约束](../docs/design/hardware-layout.md) · [尺寸不确定项](../docs/design/hardware-measurement-gaps.md) · [机械参数](../docs/design/mechanical-design.md)
