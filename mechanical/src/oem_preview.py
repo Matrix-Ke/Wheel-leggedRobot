@@ -59,6 +59,10 @@ def generate(path, dest, mounts, parts, states, meshes):
         asm=cq.Assembly(name='FrontLeft' if leg else 'WheeledQuadruped')
         for i,(g,n,obj,c) in enumerate(parts):
             if n.endswith('_fov'): continue
+            # In OEM pages the original HX-08LCM B-reps replace the coarse
+            # servo/cap/horn placeholders; retain the robot structure and
+            # non-servo hardware envelopes only.
+            if n in ('HX08LCM','horn','HX08LCM_bracket_envelope','HX08LCM_cable_envelope'): continue
             if leg and not (g.startswith('FL') or n.startswith('fix_FL') or (n=='roll_mount' and obj.Center().x>0 and obj.Center().y>0)): continue
             add(asm,g,f'{g}_{n}_{i}',obj,c,cq.Location())
         for g,joint,label,obj,c,loc in instances:

@@ -96,7 +96,7 @@ function setHardware(show){
  draw()
 }
 if(P.oem){
- document.querySelector('header').innerHTML='<b>HX-08LCM　 /　 原厂 STEP 装配</b><h1>轮式四足机器人</h1>15 台舵机　 ·　 每台 28 个实体　 ·　 示意配色'
+ document.querySelector('header').innerHTML='<b>HX-08LCM　 /　 原厂舵机替换</b><h1>轮式四足机器人</h1>15 台原厂舵机　 ·　 Fenrir 当前结构　 ·　 示意配色'
  if(P.fitted){
   document.querySelector('header').innerHTML='<b>HX-08LCM　 /　 安装评审</b><h1>轮式四足机器人</h1>闭孔固定座　 ·　 15 轴　 ·　 试配尺寸'
   $('warn').insertAdjacentHTML('afterend','<small>已启用髋轮间距、后髋角和头部避让检查。超限时保留上一姿态。仅作布局评审。</small>')

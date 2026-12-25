@@ -29,10 +29,16 @@
 PREVIEW=1 .venv/bin/python mechanical/src/build.py
 ```
 
-打开：
+打开总入口：
 
 ```text
 mechanical/build/index.html
+```
+
+总入口会集中列出总体布局、原厂舵机、安装评审、左前腿爆炸图和 Fenrir V2 快照。粗布局模型本身位于：
+
+```text
+mechanical/build/layout.html
 ```
 
 若浏览器限制本地脚本，也可以启动静态服务器：
@@ -53,8 +59,9 @@ python3 -m http.server 4173 --directory mechanical/build
 
 | Entry point | Model | How it is generated | Recommended use |
 |---|---|---|---|
-| `mechanical/build/index.html` | 粗布局模型、硬件包络和参数化舵机 | `PREVIEW=1 .venv/bin/python mechanical/src/build.py` | 默认总体布局迭代 |
-| `mechanical/build/hx-oem/index.html` | 原厂 HX-08LCM STEP 实体整机/左前腿 | 设置 `HX08_STEP` 后运行 `build.py` | 查看原厂舵机几何 |
+| `mechanical/build/index.html` | 机械模型总入口，集中链接全部网页 | 任意构建命令都会刷新入口 | 默认打开此文件 |
+| `mechanical/build/layout.html` | 粗布局模型、硬件包络和参数化舵机 | `PREVIEW=1 .venv/bin/python mechanical/src/build.py` | 总体布局迭代 |
+| `mechanical/build/hx-oem/index.html` | 当前 Fenrir 结构 + 原厂 HX-08LCM 舵机替换 | 设置 `HX08_STEP` 后运行 `build.py` | 查看原厂舵机几何 |
 | `mechanical/build/hx-fit/index.html` | 原厂舵机 + 闭孔安装评审 + 行程限制 | `HX08_FIT=1` 并设置 `HX08_STEP` | 当前安装评审和左前腿爆炸图 |
 | `mechanical/fenrir/Fenrir.html` | Fenrir V2 离线快照 | 目录内已保留的静态文件 | 仅回看 V2，不是最新模型 |
 
@@ -137,7 +144,7 @@ freecad mechanical/cad/assemblies/prowl.step
 
 STEP 可以用 FreeCAD、Fusion、SolidWorks、Creo、Onshape 等支持 STEP 的软件打开。若软件询问单位，选择 `mm`。坐标约定为：机头 `+X`、左侧 `+Y`、上方 `+Z`。
 
-浏览器不能直接可靠地查看 STEP；需要网页查看时使用 `mechanical/build/index.html`。
+浏览器不能直接可靠地查看 STEP；需要网页查看时先打开总入口 `mechanical/build/index.html`，再从卡片进入对应模型。
 
 ## 构建与验证
 

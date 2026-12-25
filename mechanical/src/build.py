@@ -342,10 +342,19 @@ for pose in ([] if oem or os.getenv('PREVIEW') else states):
     model.export(str(ASSEMBLIES / (pose+'.step')))
     print(pose,flush=True)
 for g,n,obj,c in parts:
+    if oem and n in ('HX08LCM','horn','HX08LCM_bracket_envelope','HX08LCM_cable_envelope'):
+        continue
     points,tri=obj.tessellate(.12,.25)
     meshes.append([g,n,c,[round(x,3) for pt in points for x in pt.toTuple()],[i for t in tri for i in t]])
 html=(VIEWER / 'viewer.tpl').read_text()
 for key,data in [('LIB',(VIEWER / 'vendor' / 'three.min.js').read_text()),('RIG',(SRC / 'rig.js').read_text()),('DATA',json.dumps(meshes,separators=(',',':'))),('PARAM',json.dumps(P)),('LAYOUT',json.dumps(layout,separators=(',',':')))]:
     html=html.replace('@@'+key+'@@',data)
-(OUT / 'index.html').write_text(html)
+# The root output is a single navigation hub. Keep the coarse model as a
+# named page so every generated view has one discoverable entry point.
+if not oem:
+    (OUT / 'layout.html').write_text(html)
+else:
+    (OUT / 'index.html').write_text(html)
+portal=(VIEWER / 'portal.tpl').read_text()
+(ROOT / 'build' / 'index.html').write_text(portal)
 (OUT / 'poses.json').write_text(json.dumps(states,indent=2))
