@@ -57,8 +57,13 @@ def install(p,mounts,add):
         # Machined U saddle. Narrow integral pads touch only the metal inserts.
         wy=face if kind=='cross' else 10.5
         wz=face if kind=='long' else seat
-        end=28 if kind=='hip' else 22
+        end=28 if kind=='hip' else (24 if kind=='wheel' else 22)
         bridge=block((end-18,2*wy,2*wz),((end+18)/2,0,0))
+        if kind=='wheel':
+            # Integral mounting boss on +Z_servo (facing inboard shin plate at Z_servo=face+plateGap=17.66)
+            boss_h=face+s['plateGap']-seat  # 2.16 mm
+            boss=block((end-18,12.0,boss_h),((end+18)/2,0,seat+boss_h/2))
+            bridge=bridge.fuse(boss)
         for k in SIGNS:
             lip=block((18-x+2.5,21,seat-14),((18+x-2.5)/2,0,k*(seat+14)/2))
             for j in SIGNS:
@@ -69,7 +74,11 @@ def install(p,mounts,add):
             bridge=bridge.fuse(lip)
         for j in SIGNS:
             bridge=bridge.cut(rod(2,[x,j*y,0],-20,20,f['through']/2))
-        if kind!='base':
+        if kind=='wheel':
+            # 2x M2 blind tapped holes along X_servo=19.0 & 22.5 (Z=-37.0 & -33.5 in shin frame, X=0)
+            for bx in (19.0, 22.5):
+                bridge=bridge.cut(rod(2,[bx,0,0],seat-3.0,face+s['plateGap']+1.0,.8))
+        elif kind!='base':
             for j in SIGNS:
                 axis=2 if kind=='long' else 1
                 pt=[26 if kind=='hip' else 20,3*j,3*j]
@@ -80,7 +89,7 @@ def install(p,mounts,add):
                 bridge=bridge.cut(rod(0,[0,base_y,j*7],17,23,.8))
         out=bridge.clean()
         try:
-            # Deburr/chamfer outer straight edges where geometrically safe (C0.35).
+            # Deburr/chamfer outer straight edges where geometrically safe (C0.3).
             ch=cq.Workplane(obj=out).edges().chamfer(.3).val()
             if ch.isValid(): return ch
         except Exception:
@@ -114,8 +123,24 @@ def install(p,mounts,add):
             return faceplate
         return pattern(rod(1,[0]*3,-gap/2,gap/2,6.5),p,1)
 
-    for parent,pos,rot,child in mounts:
-        kind=next(k for k in ['roll','upper','lower','yaw','nod','head'] if child.endswith(k))
+    @lru_cache(None)
+    def wheel_coupler(side):
+        # Single-piece CNC Ø13.0 drive coupler bolted to inboard wheel HX-08LCM main horn (Y=-s*24.16),
+        # passing through inboard shin Ø14.0 relief bore (Y=-s*23.66..-s*20.66) into wheel hub (Y=-s*9.5).
+        # 4x Ø4.2 counterbores down to 3.0 mm flange give unobstructed straight hex-driver access for M2x5.
+        shin_sep = face + t / 2 + t + s['plateGap']  # 22.16
+        y_face = -side * (shin_sep + t / 2 + s['plateGap'])  # -s * 24.16 (servo main horn face)
+        y_seat = -side * (shin_sep + t / 2 + s['plateGap'] - 3.0)  # -s * 21.16 (3.0 mm bolt flange)
+        y_hub = -side * (p['tireWidth'] / 2 - 2.0)           # -s * 9.5 (engaged in wheel hub)
+        obj = rod(1, [0, 0, 0], *sorted((y_face, y_hub)), 6.5)
+        obj = pattern(obj, p, 1)
+        for pt in holes(p, 1):
+            obj = obj.cut(rod(1, pt, *sorted((y_seat, y_hub + side * 2.0)), 2.1))
+        return obj.clean()
+
+    for mnt in mounts:
+        parent,pos,rot,child = mnt[:4]
+        kind=next(k for k in ['roll','upper','lower','wheel','yaw','nod','head'] if child.endswith(k))
         prefix='fix_'+child+'_'
         def put(name,obj,col=AL,at=(0,0,0)):
             add(child,prefix+name,obj,col,at)
@@ -123,16 +148,32 @@ def install(p,mounts,add):
             add(parent,prefix+name,obj,col,pos,rot)
         # Lift both bolt axes 6 mm above the lower chassis tubes.
         base_y=(-6 if child[1]=='L' else 6) if kind=='roll' else 0
-        fixed('seat',cradle(dict(roll='base',yaw='base',lower='long',upper='hip').get(kind,'cross'),base_y))
+        fixed('seat',cradle(dict(roll='base',yaw='base',lower='long',upper='hip',wheel='wheel').get(kind,'cross'),base_y))
         for j,k in product(SIGNS,repeat=2):
             fixed('ear_pin',screw(f,2,[x,j*y,0],k,seat,6),STEEL)
+        if kind=='wheel':
+            side=1 if child[1]=='L' else -1
+            shin_sep=face+t/2+t+s['plateGap']  # 22.16
+            y_seat_abs=shin_sep+t/2+s['plateGap']-3.0  # 21.16
+            # 2x M2x5 bridge_pin screws inserted from wheel side through inboard shin plate into wheel cradle boss
+            for bx in (19.0, 22.5):
+                fixed('bridge_pin',screw(f,2,[bx,0,0],1,face+s['plateGap']+t-1.5,5.0),STEEL)
+            # Wheel drive coupler & 4x M2x5 horn_pin screws (2.0 mm engagement into 2.16 mm main horn)
+            put('coupler',wheel_coupler(side),COPPER)
+            for pt in holes(p,1):
+                put('horn_pin',screw(f,1,pt,side,-y_seat_abs,5.0),STEEL)
+            continue
         if kind in ('roll','yaw'):
             # Frame-side flange. Screw axes coincide with the saddle's base bores.
+            # Through-bolts seat on the inboard face of chassis_side_plate (X=31.0, M2x12 for roll)
+            # or rear face of neck_bulkhead (X=29.0, M2x10 for yaw) so heads are never trapped.
             support=block((3,21,23),(23.5,0,0))
+            bolt_seat=31.0 if kind=='roll' else 29.0
+            bolt_len=12.0 if kind=='roll' else 10.0
             for j in SIGNS:
                 pt=[0,base_y,j*7]
                 support=support.cut(rod(0,pt,21,26,1.1))
-                fixed('base_pin',screw(f,0,pt,1,25,6),STEEL)
+                fixed('base_pin',screw(f,0,pt,1,bolt_seat,bolt_len),STEEL)
             fixed('foot',support)
         if kind=='head':
             for side,z in product(SIGNS,(-3,3)):

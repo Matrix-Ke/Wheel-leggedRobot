@@ -38,10 +38,10 @@ assert.equal(summary.tested,5159)
 const staticRows=read('sweep.static.tsv').trim().split('\n')
 const flagged=staticRows.filter(line=>/envelope/.test(line)||(/rail/.test(line)&&/fix_|OEM/.test(line)))
 assert.deepEqual(flagged,[])
-for(const [file,count] of [['prowl.step',15],['front-left.step',3]]){
+for(const [file,count] of [['prowl.step',19],['front-left.step',4]]){
  const step=read(file)
  for(const key of ['case','insert','bolt','motor','board','socket','rear','bearing','output']){
-  const rx=new RegExp("NEXT_ASSEMBLY_USAGE_OCCURRENCE\\('\\d+','HX08LCM_\\w+_"+key+"'",'g')
+  const rx=new RegExp("NEXT_ASSEMBLY_USAGE_OCCURRENCE\\('\\d+',\\s*'HX08LCM_\\w+_"+key+"'",'g')
   assert.equal((step.match(rx)||[]).length,count,key)
  }
 }

@@ -39,7 +39,8 @@ def main():
         check("knee_clearance", servo["kneeReliefD"] > servo["hornD"] and servo["plateGap"] > 0
               and servo["bossD"] < P["manufacturing"]["pivotHoleDiameter"],
               "positive nominal clearance at the adapter, plate and hub"),
-        check("servo_count", 15 == 4 * 3 + 3, "4 legs × 3 joints + 3 neck axes"),
+        check("servo_count", 19 == 4 * 4 + 3, "4 legs × (3 joints + 1 closed-loop wheel HX-08LCM) + 3 neck axes"),
+        check("rear_shin_wheel_wall", P["profiles"]["rearShin"][1] - servo["kneeReliefD"] / 2 >= 3.0, "rearShin lower end preserves ≥ 3.0 mm radial wall around Ø14 wheel coupler bore"),
         check("battery_inside_body_tray", all(tray_bounds[i][0] <= battery[i][0] and battery[i][1] <= tray_bounds[i][1] for i in range(2)), "WonderDuck 7.4V 2200mAh LiPo XY envelope inside 154 × 40 mm body tray"),
         check("controller_inside_body_tray", all(tray_bounds[i][0] <= controller[i][0] and controller[i][1] <= tray_bounds[i][1] for i in range(2)), "WonderDuck RK3566+EXP stack XY envelope inside 154 × 40 mm body tray"),
         check("battery_controller_separation", separated(battery, controller, H["clearance_mm"]), f"minimum envelope clearance ≥ {H['clearance_mm']} mm"),

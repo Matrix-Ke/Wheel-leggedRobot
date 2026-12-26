@@ -81,13 +81,13 @@ cableEnvelope=cq.Compound.makeCompound([
 ])
 servoParts=[('HX08LCM',case,black),('HX08LCM_bracket_envelope',box(*bracketEnvelope),'9aa7b0'),('HX08LCM_cable_envelope',cableEnvelope,'23cee9')]
 servoParts.extend(('horn',disc,orange) for disc in discs)
-def servo(g,pos,rot,out):
+def servo(g,pos,rot,out,child_pos=(0,0,0)):
     if oem:
-        mounts.append((g,pos,rot,out))
+        mounts.append((g,pos,rot,out,child_pos))
         return
     for name,obj,c in servoParts:
         if name=='horn':
-            add(out,name,obj,c,(0,0,0),rot)
+            add(out,name,obj,c,child_pos,rot)
         else:
             add(g,name,obj,c,pos,rot)
 def rail(g,a,b,r,color):
@@ -122,7 +122,7 @@ def topology_window(work,length,center):
        .close().extrude(LINK_T+2))
     return work.cut(window)
 @lru_cache(None)
-def link(profile):
+def link(profile, inboard=False):
     # Tangent cubic shoulders and a swept waist. Radius at each end independent.
     big,small,bow=P['profiles'][profile]
     upper='Upper' in profile
@@ -143,7 +143,8 @@ def link(profile):
         path=topology_window(path,l,x)
     pivot_hole=(S['bossD']+.2)/2 if fit else MFG.get('pivotHoleDiameter',8.4)/2
     wheel_hole=MFG.get('wheelAxleHoleDiameter',10.4)/2
-    holes=[(0,0,pivot_hole),(0,-l,S['kneeReliefD']/2 if upper else (wheel_hole if fit or profile=='frontShin' else pivot_hole))]
+    lower_hole=S['kneeReliefD']/2 if (upper or (fit and inboard)) else (wheel_hole if fit or profile=='frontShin' else pivot_hole)
+    holes=[(0,0,pivot_hole),(0,-l,lower_hole)]
     # Rear links retain the visual service holes; the detailed front-left links
     # use only load-bearing pivot holes and a separate horn adapter.
     if upper and profile!='frontUpper':
@@ -151,8 +152,8 @@ def link(profile):
     elif not upper and profile!='frontShin':
         holes.extend([(x*.84,-l*.35,2.9),(x,-l*.55,2.35),(x*.58,-l*.73,1.9)])
     if fit:
-        if profile=='rearUpper':
-            holes.pop()  # preserve material around the recessed lower saddle bolts
+        if profile in ('rearUpper','rearShin'):
+            holes.pop()  # preserve material around the recessed lower saddle/wheel-cradle bolts
         from fixtures import pattern
         part=drill(path,holes)
         if upper:
@@ -160,6 +161,12 @@ def link(profile):
                 part=part.cut(cq.Solid.makeCylinder(1.1,8,(3*j,-4,20-U),(0,1,0)))
                 for side in (-1,1):
                     part=part.cut(cq.Solid.makeCylinder(2,1.5,(3*j,0,20-U),(0,side,0)))
+        elif inboard:
+            # 2x M2 through-holes + Ø4.0x1.5 countersinks for inboard wheel HX-08LCM cradle (Z=-37.0 & -33.5)
+            for bz in (19.0-V, 22.5-V):
+                part=part.cut(cq.Solid.makeCylinder(1.1,8,(0,-4,bz),(0,1,0)))
+                for side in (-1,1):
+                    part=part.cut(cq.Solid.makeCylinder(2,1.5,(0,0,bz),(0,side,0)))
         return pattern(part,P,1)
     return drill(path,holes)
 @lru_cache(None)
@@ -173,20 +180,27 @@ def blade():
        .bezier([(-27,2),(-47,19),(-62,28)],includeCurrent=True)
        .close().extrude(3))
     return drill(w,[(-58,33,2),(35,58,2),(-38,25,4.8),(-22,18,6.1),(12,23,6.8),(23,39,5.3),(0,0,8)])
-for s in (-1,1):
-    y=s*(24 if fit else 23)
-    pts=[(-X,y,10),(-44,y,27),(-9,y,31),(45,y,44),(100,y,22)]
-    beam('body',pts,3.6,black)
-    beam('body',[(x,y,z+3.6) for x,y,z in pts],1,orange)
-    beam('body',[(-X,y,0),(-35,y,-11),(48,y,-11),(X,y,0)],3.5,black)
-    for j,(x,z) in enumerate([(-44,27),(-9,31),(45,44)]):
-        rail('body',(x,y,z),(x-17,y,-8),2.1,silver)
-        pivot('body',x,y,z,4,s)
-    if not fit: rail('body',(45,y,44),(X+24,s*18,22),3.5,silver)
-for x,z in [(-X,4),(-44,27),(45,44),(X,4),(-35,-10),(48,-10)]:
-    end=24 if fit else 23
-    if fit and z==-10:z=-13
-    rail('body',(x,-end,z),(x,end,z),3,black)
+if fit:
+    # Manufacturable twin 3 mm flat side plates + 6x M3 hex cross-standoffs + bolted hip/neck mounts.
+    side_plate=wd_parts.chassis_side_plate(P)
+    yc=P['fixture'].get('chassisPlateCenterY',24.0)
+    for s in (-1,1):
+        add('body','chassis_side_plate',side_plate,black,(0,s*yc,0))
+    for pname,pshape,pcol,pat in wd_parts.chassis_hardware(P):
+        add('body',pname,pshape,pcol,pat)
+else:
+    for s in (-1,1):
+        y=s*23
+        pts=[(-X,y,10),(-44,y,27),(-9,y,31),(45,y,44),(100,y,22)]
+        beam('body',pts,3.6,black)
+        beam('body',[(x,y,z+3.6) for x,y,z in pts],1,orange)
+        beam('body',[(-X,y,0),(-35,y,-11),(48,y,-11),(X,y,0)],3.5,black)
+        for j,(x,z) in enumerate([(-44,27),(-9,31),(45,44)]):
+            rail('body',(x,y,z),(x-17,y,-8),2.1,silver)
+            pivot('body',x,y,z,4,s)
+        rail('body',(45,y,44),(X+24,s*18,22),3.5,silver)
+    for x,z in [(-X,4),(-44,27),(45,44),(X,4),(-35,-10),(48,-10)]:
+        rail('body',(x,-23,z),(x,23,z),3,black)
 battery=HARD.get('battery',{'size':[65.0,36.0,18.0],'position':[-39.0,0.0,2.0]})
 controller=HARD.get('controller',{'size':[69.5,35.0,22.0],'position':[36.0,0.0,4.0]})
 power_board=HARD.get('powerBoard',{'size':[61.4,50.5,23.1],'position':[-18.0,0.0,57.5]})
@@ -200,8 +214,9 @@ for x in (-58,-20):add('body','strap',box(5,battery['size'][1],1),orange,(x,0,st
 for pname,pshape,pcol,pat in wd_parts.controller_stack_parts(controller):
     add('body',pname,pshape,pcol,pat)
 deck_z=44
-for s in (-1,1):
-    for x in (-35,-1):rail('body',(x,20*s,24),(x,20*s,deck_z-1),2,black)
+if not fit:
+    for s in (-1,1):
+        for x in (-35,-1):rail('body',(x,20*s,24),(x,20*s,deck_z-1),2,black)
 add('body','pwr_base',wd_parts.pwr_deck_plate(deck_z),silver)
 for pname,pshape,pcol,pat in wd_parts.power_board_parts(power_board):
     add('body',pname,pshape,pcol,pat)
@@ -213,8 +228,6 @@ for f in (1,-1):
     if not fit: add('body','roll_mount',box(24,5,19),black,(f*X,s*(Y-L+S['axisOffset']-2.5),0))
     for j in (-1,1):
         if not fit: rail('body',(f*X+j*10,s*23,20),(f*X+j*10,s*25,4),2,black)
-    if fit:
-        rail('body',(f*X,s*24,4),(f*X,s*(Y-25),4),3,black)
     servo('body',(f*X,s*Y,0),[('z',-s*90),('y',90)],g)
     for k in (() if fit else (-1,1)):
         # Rise above the inboard hip plate before crossing its sweep.
@@ -255,8 +268,10 @@ for f in (1,-1):
         add(a,name,shape,silver,(0,0,-U))
     servo(a,(0,0,-U),[('x',-90),('y',-90)],b)
     for k in (-1,1):
-        add(b,'shin',link('frontShin' if f>0 else 'rearShin'),silver,(0,k*shin_sep,0))
-        disk(b,'carrier',7.2,1.8,orange,(0,k*(shin_sep+LINK_T/2+.9),-V),4.3 if fit else 3)
+        is_inboard=(k==-s)
+        add(b,'shin',link('frontShin' if f>0 else 'rearShin', inboard=is_inboard),silver,(0,k*shin_sep,0))
+        if not (fit and is_inboard):
+            disk(b,'carrier',7.2,1.8,orange,(0,k*(shin_sep+LINK_T/2+.9),-V),4.3 if fit else 3)
     for adapter in ([] if fit else adapters):
         add(b,'knee_adapter_envelope',hx08.leg_orientation(adapter),orange)
     if not fit: pivot(b,0,s*(shin_sep+LINK_T/2),0,9,s)
@@ -264,21 +279,28 @@ for f in (1,-1):
     pivot(b,0,s*(shin_sep+LINK_T/2+2.4),-V,7,s)
     if not fit: beam(a,[(0,s*14,-6),(12,s*14,-24),(11,s*14,-50),(0,s*14,-U)],1.4,orange)
     if not fit: rail(b,(0,-s*15,0),(0,-s*15,-V),1.7,orange)
-    motor=HARD.get('wheelMotor',{'size':[12,32,12]})
-    mount_start=shin_sep+LINK_T/2+1.8
-    motor_start=mount_start+5
-    motor_end=motor_start+motor['size'][1]
-    add(b,'wheelMotor_envelope',box(*motor['size']),black,(0,-s*(motor_start+motor_end)/2,-V))
     tire=cq.Workplane('XY').circle(R-1.5).circle(R-10).extrude(T).edges('%CIRCLE').fillet(1.5).val().translate((0,0,-T/2))
     add(w,'tire',tire,rubber,rot=[('x',90)])
-    disk(b,'motor_mount',9,5,silver,(0,-s*(mount_start+2.5),-V))
-    disk(b,'encoder',7,4,black,(0,-s*(motor_end+2),-V))
-    disk(b,'encoder_trim',5,1.5,'51555a',(0,-s*(motor_end+4.75),-V))
+    mount_start=shin_sep+LINK_T/2+1.8
+    if fit:
+        # 19-servo unified drive: inboard HX-08LCM in CLOSED_LOOP_MOTOR_MODE=1 driving wheel hub via Ø13 coupler.
+        wheel_servo_y=shin_sep+LINK_T/2+S['plateGap']+S['faceOffset']  # 41.32 mm
+        servo(b,(0,-s*wheel_servo_y,-V),[('x',-s*90),('y',-90)],w,(0,-s*wheel_servo_y,0))
+        # Outboard stub axle from hub (+s*9.5) to outboard shin plate (+s*24.5) for double-shear radial support.
+        add(w,'axle',cq.Solid.makeCylinder(4.0,mount_start-9.0,(0,s*9.0,0),(0,s,0)),black)
+    else:
+        motor=HARD.get('wheelMotor',{'size':[12,32,12]})
+        motor_start=mount_start+5
+        motor_end=motor_start+motor['size'][1]
+        add(b,'wheelMotor_envelope',box(*motor['size']),black,(0,-s*(motor_start+motor_end)/2,-V))
+        disk(b,'motor_mount',9,5,silver,(0,-s*(mount_start+2.5),-V))
+        disk(b,'encoder',7,4,black,(0,-s*(motor_end+2),-V))
+        disk(b,'encoder_trim',5,1.5,'51555a',(0,-s*(motor_end+4.75),-V))
+        disk(w,'axle',4,2*mount_start,black,(0,0,0))
     disk(w,'rim',R-10,T-1,silver,(0,0,0),R-13)
     disk(w,'hub',R-13,T-5,'626971',(0,0,0))
     disk(w,'lip',R-15,2.5,black,(0,s*(T/2-2),0),R-17)
     disk(w,'hubcap',R-17,3.5,silver,(0,s*(T/2-.6),0))
-    disk(w,'axle',4,2*mount_start,black,(0,0,0))
     for j in range(20):
         for side in (-1,1):
             add(w,'tread',cq.Solid.makeBox(6,T/2-.5,2.4,(-3,side*T/4-T/4+.25,R-2.4)),rubber,rot=[('y',18*j+side*2.6)])
@@ -303,9 +325,6 @@ for s in (-1,1):
         rail('nod',(0,s*18,0),(28,s*18,0),3.5,black)
         add('nod','horn_arm',cq.Workplane('XZ',origin=(0,1,0)).moveTo(0,5).lineTo(25,6.5).threePointArc((28.5,3),(25,-.5)).lineTo(0,-5).threePointArc((-5,0),(0,5)).close().extrude(2).val(),orange,(0,s*22,0))
         pivot('nod',0,s*22,0,3.8,s)
-    if fit:
-        rail('body',(59,s*24,38),(89,s*8,36),2.5,black)
-        rail('body',(89,s*8,36),(93,s*8,36),2.5,black)
     if not fit: rail('head',(17,0,0),(18,s*18,0),3,orange)
     jaw=cq.Workplane(obj=plate([(-4,9),(6,15),(48,12),(71,4),(70,1),(34,4),(21,-10),(67,-13),(67,-17),(5,-14),(-5,-4)],3,
         [(13,-5,3),(22,4,3.5),(34,8,1.7)])).edges('|Y').fillet(1.25).val()

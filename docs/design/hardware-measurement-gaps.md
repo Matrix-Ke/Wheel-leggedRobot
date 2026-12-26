@@ -84,8 +84,8 @@ Hiwonder 的 `wonderduck_hardware` 仓库公开了 45 个 WonderDuck 结构件 S
 | Camera | WonderDuck `IMX219` 800W 像素模组 + ~3.05 mm M12 镜头，`17.2 × 25.1 × 24.1 mm`（含 Ø14 镜头深 17.15 mm，4×Ø2.2 孔 `Y=±10.5, Z=-10/+4`），HFOV `62°`（标定 62.2°），MIPI-CSI 接口 | WonderDuck-confirmed（手册 §1.6 + `mediad/src/camera.rs` + `p_head_roll_02.obj`，2026-12-26 已替换为精细 B-rep + `head_sensor_mount`） | 复核过颈 MIPI-CSI 排线长度方案（机身主控 vs 头部主控） |
 | 8×8 depth ToF | `ST VL53L8CX / VL53L5CX` 8×8 ToF 模组，`3.0 × 20.0 × 11.0 mm`（2×Ø2.2 孔 `Y=±7.16 mm`），视场 `45° × 45°`，I2C4 接口，标称最远 `4000 mm`（预览锥体 `250 mm`） | WonderDuck-confirmed（手册 §1.6 + `tof/src/sensor.rs` + `kinematics/src/tof.rs` + `p_head_roll_03.obj`，2026-12-26 已替换为精细 B-rep + `head_sensor_mount`） | 复核保护窗/外壳开孔防串扰距离及 I2C4 过颈线束 |
 | Speaker (optional) | WonderDuck 腔体扬声器，`20.5 × 30.8 × 8.0 mm`，接 `Wonderduck-EXP` `PA_OUT+/PA_OUT-` | WonderDuck-confirmed（手册 §1.6 + `p_head_roll_12.obj`，2026-12-25） | 暂未在 Fenrir 整机占位中布放，需要音效时再指定机身或头部安装位 |
-| Wheel motor | `12 × 32 × 12 mm` envelope | Unconfirmed placeholder（WonderDuck 为双足，无轮电机） | Exact motor model, body dimensions, shaft diameter, shaft length and connector envelope |
-| Wheel hub / bearing stack | `6000-2RS` envelope（`10 × 26 × 8 mm`） | Unconfirmed placeholder（WonderDuck 无车轮） | Actual bearing model, wheel hub drawing and axle shoulder dimensions |
+| Wheel drive (`HX-08LCM` ×4) | 复用 4 台 `HX-08LCM`（`CLOSED_LOOP_MOTOR_MODE=1`），内侧 `Y=±41.32 mm` + `Ø13` 驱动轴套穿小腿 `Ø14` 孔直驱轮毂（2026-12-27 确认，整机统一 19 台舵机） | WonderDuck-confirmed（`HX_08LCM_Def.h` + `HX-08LCM.stp`，2026-12-27） | 实机验证 `REG_MODE=33` 写 `1` 连续旋转及 5 分钟轻载温升 |
+| Wheel hub / outboard support | 内侧直连 `Ø13` CNC 轮毂轴套（4×M2×5），外侧 `Ø8` 支撑短轴配小腿 `Ø10.4` 孔（双剪承重） | Pre-production review（2026-12-27） | 单腿试装确定外侧法兰衬套/微型轴承最终型号 |
 
 ## 3. 使用规则
 

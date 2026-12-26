@@ -45,6 +45,7 @@ def main() -> None:
         "docs/design/hardware-measurement-gaps.md",
         "docs/design/hardware-layout.md",
         "docs/design/manufacturing-and-assembly-spec.md",
+        "docs/design/manufacturing-roadmap-checklist.md",
     ]
     missing_docs = [p for p in required_docs if not (REPO / p).is_file()]
     expect("required_docs_exist", not missing_docs, "all hardware & agent docs present" if not missing_docs else f"missing: {missing_docs}")
@@ -133,17 +134,18 @@ def main() -> None:
         if not _close(f_spec[k], params[k]):
             f_diffs.append(f"params.{k}")
     for k in ("rollY", "minHipWheel", "hindPitchMax", "headMargin", "neckBase",
-              "neckSpacing", "headExtension", "earSeat", "through", "headD", "headH", "relief"):
+              "neckSpacing", "headExtension", "earSeat", "through", "headD", "headH", "relief",
+              "chassisPlateThickness", "chassisPlateCenterY"):
         if not _close(f_spec[k], params["fixture"][k]):
             f_diffs.append(f"fixture.{k}")
     expect("fixture_baseline_match", not f_diffs,
-           "all 16 fixture & kinematic baseline fields match params.json" if not f_diffs else f"mismatches: {f_diffs}")
+           "all 18 fixture, chassis & kinematic baseline fields match params.json" if not f_diffs else f"mismatches: {f_diffs}")
 
     # 6. Mass subtotal arithmetic check
     mb = spec["massBudgetKg"]["confirmedElectronicsAndServos"]
-    computed = round(mb["servos_15x"] + mb["battery"] + mb["controller_stack"] + mb["power_board"] + mb["camera"] + mb["tof8x8"], 6)
+    computed = round(mb["servos_19x"] + mb["battery"] + mb["controller_stack"] + mb["power_board"] + mb["camera"] + mb["tof8x8"], 6)
     expect("mass_budget_subtotal", _close(computed, mb["subtotalKg"]),
-           f"confirmed electronics + 15x servos = {computed} kg")
+           f"confirmed electronics + 19x servos = {computed} kg")
 
     failed = [c for c in checks if not c["pass"]]
     result = {

@@ -13,6 +13,7 @@
 - [机械参数与姿态说明](docs/design/mechanical-design.md)
 - [左前腿爆炸图与紧固件标注](docs/design/left-front-leg-explosion.md)
 - [左前腿有限元与加工细化](docs/design/left-front-leg-analysis.md)
+- [可制造推进路线与 Checklist](docs/design/manufacturing-roadmap-checklist.md)
 - [硬件规格与接口参考手册（使用者版）](docs/design/hardware.md)
 - [Agent 硬件规格与建模指南](docs/agent/hardware-modeling-guide.md)（结构化数据：[hardware-spec.json](docs/agent/hardware-spec.json)）
 - [工艺、公差与装配规范](docs/design/manufacturing-and-assembly-spec.md)

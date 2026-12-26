@@ -1,13 +1,40 @@
 {
   "releaseStatus": "PRE_PRODUCTION_REVIEW_ONLY — NOT FOR MACHINING RELEASE",
-  "date": "2026-12-26",
-  "basis": "HX-08LCM OEM STEP + WonderDuck verified peripherals; wheel motor/bearing & physical batch tolerances pending",
+  "date": "2026-12-27",
+  "basis": "19x HX-08LCM (15 joints + 4 closed-loop wheel drives) + twin flat-plate chassis + WonderDuck peripherals; physical batch check pending",
   "materialRecommendation": {
-    "linksAndForks": "7075-T6 aluminum, hard/clear anodize",
-    "cradlesTraysAndSensorMount": "6061-T6 aluminum, bead blast + anodize"
+    "phase1Prototype": "CNC 6061/7075 aluminum cradles & couplers + PA12-CF/PETG-CF 3D-printed side plates & links",
+    "phase2Production": "7075-T6 aluminum links/forks + 6061-T6 aluminum cradles, side plates, trays & sensor mount"
   },
   "generalTolerance": "ISO 2768-mK (edges C0.3–C0.5 deburr unless specified)",
   "parts": {
+    "chassis_side_plate": {
+      "file": "chassis_side_plate.step",
+      "bboxMm": [
+        182.49,
+        3.0,
+        63.44
+      ],
+      "volumeMm3": 17363.1
+    },
+    "neck_bulkhead": {
+      "file": "neck_bulkhead.step",
+      "bboxMm": [
+        2.4,
+        44.8,
+        22.0
+      ],
+      "volumeMm3": 2347.2
+    },
+    "roll_mount_spacer": {
+      "file": "roll_mount_spacer.step",
+      "bboxMm": [
+        16.0,
+        2.8,
+        21.0
+      ],
+      "volumeMm3": 917.1
+    },
     "body_tray_wonderduck": {
       "file": "body_tray_wonderduck.step",
       "bboxMm": [
@@ -71,6 +98,15 @@
       ],
       "volumeMm3": 3043.7
     },
+    "cradle_wheel": {
+      "file": "cradle_wheel.step",
+      "bboxMm": [
+        11.84,
+        21.0,
+        33.16
+      ],
+      "volumeMm3": 4496.6
+    },
     "faceplate_head_roll": {
       "file": "faceplate_head_roll.step",
       "bboxMm": [
@@ -124,6 +160,15 @@
         13.0
       ],
       "volumeMm3": 268.8
+    },
+    "wheel_drive_coupler": {
+      "file": "wheel_drive_coupler.step",
+      "bboxMm": [
+        13.0,
+        14.66,
+        13.0
+      ],
+      "volumeMm3": 780.9
     }
   }
 }

@@ -49,19 +49,20 @@
   "hardware": {
     "hx08lcm_servo": {
       "name": "Hiwonder HX-08LCM Dual-Shaft Magnetic-Encoder Bus Servo",
-      "quantity": 15,
+      "quantity": 19,
       "joints": [
-        "FLroll", "FLupper", "FLlower",
-        "FRroll", "FRupper", "FRlower",
-        "HLroll", "HLupper", "HLlower",
-        "HRroll", "HRupper", "HRlower",
+        "FLroll", "FLupper", "FLlower", "FLwheel",
+        "FRroll", "FRupper", "FRlower", "FRwheel",
+        "HLroll", "HLupper", "HLlower", "HLwheel",
+        "HRroll", "HRupper", "HRlower", "HRwheel",
         "yaw", "nod", "head"
       ],
       "status": "wonderduck-confirmed-nominal",
       "sources": [
         "mechanical/cad/vendor/HX-08LCM.stp",
         "WonderDuck/4 硬件资料/HX-08LCM双轴磁编码舵机/.../1.HX-08LCM磁编码总线舵机使用手册.pdf",
-        "WonderDuck/4 硬件资料/HX-08LCM双轴磁编码舵机/.../HX-08LCM基本参数.xlsx"
+        "WonderDuck/4 硬件资料/HX-08LCM双轴磁编码舵机/.../HX-08LCM基本参数.xlsx",
+        "WonderDuck/4 硬件资料/HX-08LCM双轴磁编码舵机/.../HX_08LCM_Def.h"
       ],
       "mechanical": {
         "length": 23.0,
@@ -95,7 +96,7 @@
         "gearType": "metal",
         "splineTeeth": 25,
         "unitMassKg": 0.02,
-        "totalMassKg": 0.3
+        "totalMassKg": 0.38
       },
       "fasteners": {
         "earThread": "M2",
@@ -106,6 +107,7 @@
           "earSeat": 6.0,
           "fork2mmHorn": 4.0,
           "upper3mmHorn": 5.0,
+          "wheelCoupler3mmHorn": 5.0,
           "lower6p5mmHorn": 8.0
         },
         "threadlocker": "Loctite 222 (low strength)",
@@ -349,39 +351,48 @@
       }
     },
     "wheel_motor": {
-      "name": "Wheel Drive Motor (TBD Placeholder)",
+      "name": "Hiwonder HX-08LCM Inboard Wheel Drive (CLOSED_LOOP_MOTOR_MODE=1)",
       "quantity": 4,
-      "status": "placeholder-unconfirmed",
+      "status": "wonderduck-confirmed-nominal",
       "sources": [
-        "docs/design/hardware-measurement-gaps.md §2"
+        "mechanical/cad/vendor/HX-08LCM.stp",
+        "WonderDuck/.../HX_08LCM_Def.h (REG_MODE=33, CLOSED_LOOP_MOTOR_MODE=1)",
+        "docs/design/manufacturing-roadmap-checklist.md"
       ],
       "mechanical": {
-        "size": [12.0, 32.0, 12.0],
-        "placement": "inboard of shin plates at wheel axle",
-        "unitMassKg": 0.18,
-        "totalMassKg": 0.72
+        "size": [23.0, 38.37, 20.0],
+        "placement": "inboard of shin plate at Y=±41.32 mm, direct horn drive via Ø13 wheel_drive_coupler through Ø14 inboard shin bore",
+        "servoOffsetY": 41.32,
+        "couplerOuterDiameter": 13.0,
+        "shinReliefDiameter": 14.0,
+        "unitMassKg": 0.02,
+        "totalMassKg": 0.08
+      },
+      "performance": {
+        "maxSpeedRpm": 166,
+        "maxLinearSpeedMps": 0.54,
+        "continuousTotalThrustKgf": 3.9
       },
       "knownConflictsAndGaps": [
-        "WonderDuck is bipedal and has NO wheel motors; exact motor model, shaft diameter/length, mounting pattern, encoder and connector must be confirmed before machining release"
+        "Verify REG_MODE=33 (CLOSED_LOOP_MOTOR_MODE=1) continuous rotation & 5-minute thermal rise on received HX-08LCM batch"
       ]
     },
     "wheel_bearing_hub": {
-      "name": "Wheel Bearing & Hub Stack (6000-2RS Placeholder)",
-      "quantity": 8,
-      "status": "placeholder-unconfirmed",
+      "name": "Wheel Hub + Outboard Double-Shear Stub Support",
+      "quantity": 4,
+      "status": "pre-production-review",
       "sources": [
-        "docs/design/hardware-measurement-gaps.md §2",
+        "mechanical/src/fixtures.py",
         "mechanical/src/params.json"
       ],
       "mechanical": {
-        "bearingModel": "6000-2RS",
-        "bearingDimensionsMm": [10.0, 26.0, 8.0],
-        "axleSpec": "M8 shoulder screw (10 mm shoulder), Ø10.4 mm shin hole",
+        "inboardDrive": "CNC Ø13.0 wheel_drive_coupler bolted directly to HX-08LCM main horn (4x M2x5 via Ø4.2 counterbores)",
+        "outboardSupport": "Ø8.0 mm stub axle supported in Ø10.4 mm outboard shin bore (flanged bushing/bearing)",
         "tireRadiusMm": 31.0,
         "tireWidthMm": 23.0
       },
       "knownConflictsAndGaps": [
-        "Placeholder dependent on final wheel motor and torque-transfer hub selection"
+        "Finalize outboard flanged bushing/bearing part number (e.g. Ø8xØ10.4 bronze bushing or MF106ZZ/688ZZ) during single-leg prototype test"
       ]
     }
   },
@@ -401,20 +412,21 @@
     "through": 2.2,
     "headD": 3.6,
     "headH": 1.3,
-    "relief": 7.2
+    "relief": 7.2,
+    "chassisPlateThickness": 3.0,
+    "chassisPlateCenterY": 24.0
   },
   "massBudgetKg": {
     "confirmedElectronicsAndServos": {
-      "servos_15x": 0.3,
+      "servos_19x": 0.38,
       "battery": 0.11,
       "controller_stack": 0.055,
       "power_board": 0.045,
       "camera": 0.015,
       "tof8x8": 0.005,
-      "subtotalKg": 0.53
+      "subtotalKg": 0.61
     },
-    "placeholderWheelMotors_4x": 0.72,
-    "note": "Excludes CNC aluminum chassis/links/fixtures, tires, hubs, bearings and wiring harness"
+    "note": "All 19 servos (15 joints + 4 wheel drives) and WonderDuck electronics totaled (0.61 kg); excludes structural plates/cradles/tires/harness (~0.4-0.6 kg -> target robot mass 1.0-1.2 kg)"
   },
   "powerTree": {
     "source": "7.4V 2200mAh 10C 2S LiPo (6.0-8.4V) -> XT30UPB-M -> SW1 -> VBAT rail",

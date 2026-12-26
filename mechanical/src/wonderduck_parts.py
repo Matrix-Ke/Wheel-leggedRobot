@@ -267,3 +267,110 @@ def head_sensor_bracket(camera: dict, tof: dict) -> cq.Shape:
         arm = _box(arm_len, 2.2, 5.0, at=(arm_cx, sy_i * 15.1, tof_z))
         shape = shape.fuse(arm)
     return shape.clean()
+
+
+def chassis_side_plate(P: dict) -> cq.Shape:
+    """Manufacturable 3.0 mm flat side-frame plate (PA12-CF 3D print in Phase 1, CNC Al/CF in Phase 2).
+
+    Replaces the conceptual intersecting cylinder beams in hx-fit with a true 2.5D plate carrying
+    all M3 cross-standoff holes, body-tray mounts, hip-roll mounts, upper-deck post holes, and
+    front neck-bulkhead mounts. Centered in Y at local Y=0 (placed at Y=±24.0 mm in body frame).
+    """
+    t = P["fixture"].get("chassisPlateThickness", 3.0)
+    X = P["hipX"]  # 83.0
+
+    # Athletic Fenrir outer profile in XZ plane
+    outer = [
+        (-90.0, 5.0),
+        (-83.0, 14.0),
+        (-44.0, 31.0),
+        (-9.0, 35.0),
+        (45.0, 48.0),
+        (93.0, 38.0),
+        (93.0, 18.0),
+        (83.0, -7.0),
+        (48.0, -15.5),
+        (-35.0, -15.5),
+        (-83.0, -7.0),
+    ]
+    w = cq.Workplane("XZ", origin=(0, t / 2, 0)).polyline(outer).close().extrude(t)
+    w = w.edges("|Y").fillet(2.5)
+
+    # Three weight-reduction truss windows preserving >= 7 mm perimeter flanges & >= 6 mm ribs
+    windows = [
+        [(-70.0, 3.0), (-49.0, 19.0), (-57.0, -4.0)],
+        [(-37.0, 21.0), (-15.0, 24.0), (-26.0, -5.0), (-45.0, -5.0)],
+        [(0.0, 26.0), (35.0, 36.0), (28.0, -5.0), (-10.0, -5.0)],
+        [(52.0, 34.0), (77.0, 28.0), (72.0, 6.0), (45.0, 1.0)],
+    ]
+    for poly in windows:
+        cut = cq.Workplane("XZ", origin=(0, t / 2 + 1, 0)).polyline(poly).close().extrude(t + 2)
+        cut = cut.edges("|Y").fillet(2.0)
+        w = w.cut(cut)
+
+    # Mounting holes (x, z, radius):
+    holes = [
+        # 6x M3 cross-standoff holes (Ø3.2 mm)
+        (-X, 4.0, 1.6), (-44.0, 27.0, 1.6), (45.0, 44.0, 1.6),
+        (X, 4.0, 1.6), (-35.0, -11.5, 1.6), (48.0, -11.5, 1.6),
+        # 2x M3 body-tray side bracket holes (Ø3.2 mm)
+        (-55.0, -9.0, 1.6), (55.0, -9.0, 1.6),
+        # 4x M2 hip-roll mount spacer holes (Ø2.2 mm, straddling ±X hip roll foot Z=4±7)
+        (-X, 11.0, 1.1), (-X, -3.0, 1.1), (X, 11.0, 1.1), (X, -3.0, 1.1),
+        # 2x M3 front neck bulkhead mounting holes (Ø3.2 mm)
+        (89.0, 33.0, 1.6), (89.0, 23.0, 1.6),
+    ]
+    for hx, hz, hr in holes:
+        w = w.cut(cq.Solid.makeCylinder(hr, t + 4, (hx, -t / 2 - 2, hz), (0, 1, 0)))
+
+    return w.val()
+
+
+def chassis_hardware(P: dict) -> list[tuple[str, cq.Shape, str, tuple[float, float, float]]]:
+    """Bolted chassis standoffs, hip-roll spacers, neck bulkhead, and upper-deck posts.
+
+    All parts mate cleanly with chassis_side_plate (Y_inner=±22.5, Y_outer=±25.5) with
+    0.15 mm nominal assembly clearance so zero static FCL overlap is produced.
+    """
+    t = P["fixture"].get("chassisPlateThickness", 3.0)
+    yc = P["fixture"].get("chassisPlateCenterY", 24.0)
+    y_in = yc - t / 2  # 22.5
+    y_out = yc + t / 2  # 25.5
+    X = P["hipX"]  # 83.0
+    roll_y = P["fixture"]["rollY"]  # 53.5
+    items: list[tuple[str, cq.Shape, str, tuple[float, float, float]]] = []
+
+    # 1. 6x M3 x 45 mm aluminum hex cross-standoffs between the two side plates (Y=-22.4..+22.4)
+    standoff_coords = [(-X, 4.0), (-44.0, 27.0), (45.0, 44.0), (X, 4.0), (-35.0, -11.5), (48.0, -11.5)]
+    for i, (sx, sz) in enumerate(standoff_coords):
+        st = (cq.Workplane("XZ", origin=(sx, y_in - 0.1, sz))
+              .polygon(6, 6.2).extrude(2 * (y_in - 0.1)))
+        st = st.cut(cq.Solid.makeCylinder(1.25, 2 * y_in + 2, (sx, -y_in - 1, sz), (0, 1, 0)))
+        items.append((f"chassis_standoff_{i}", st.val(), "b5c0c8", (0, 0, 0)))
+
+    # 2. 4x CNC hip-roll mounting spacers bridging side plate outer face (Y=±25.5) to roll foot (Y=±28.5)
+    # Foot sits at Y = roll_y - 25.0 = 28.5 -> spacer spans Y = 25.6..28.4 (2.8 mm thick, 0.1 mm gap each side)
+    sp_len = (roll_y - 25.0) - y_out - 0.2  # 2.8 mm
+    sp_y = y_out + 0.1 + sp_len / 2  # 27.0
+    for f_s in (1, -1):
+        for s_s in (1, -1):
+            sp = cq.Workplane("XZ", origin=(f_s * X, s_s * sp_y + sp_len / 2, 4.0)).rect(16.0, 21.0).extrude(sp_len)
+            sp = sp.edges("|Y").fillet(1.0)
+            for dz in (-7.0, 7.0):
+                sp = sp.cut(cq.Solid.makeCylinder(1.1, sp_len + 2, (f_s * X, s_s * sp_y - sp_len / 2 - 1, 4.0 + dz), (0, 1, 0)))
+            items.append(("roll_mount_spacer", sp.val(), "495763", (0, 0, 0)))
+
+    # 3. Front neck bulkhead plate bridging side plates (Y=-22.4..+22.4) to fix_yaw_foot (X=93.0, Z=36.0)
+    # Bulkhead spans X in [89.0, 91.4] (2.4 mm thick, clears foot rear face X=91.5 by 0.1 mm), Z in [22.0, 44.0]
+    nb = cq.Workplane("YZ", origin=(89.0, 0.0, 33.0)).rect(2 * (y_in - 0.1), 22.0).extrude(2.4)
+    for sy_i in (-1, 1):
+        nb = nb.cut(cq.Solid.makeCylinder(1.1, 6.0, (87.5, sy_i * 7.0, 36.0), (1, 0, 0)))
+    items.append(("neck_bulkhead", nb.val(), "b5c0c8", (0, 0, 0)))
+
+    # 4. 4x M3 vertical hex standoffs supporting pwr_deck_plate (Z=43.0) from side-plate inner tabs (Z=24.0..42.9)
+    for s_s in (-1, 1):
+        for px in (-35.0, -1.0):
+            post = cq.Workplane("XY", origin=(px, s_s * 19.5, 24.5)).polygon(6, 5.5).extrude(18.4)
+            items.append(("pwr_deck_post", post.val(), "495763", (0, 0, 0)))
+
+    return items

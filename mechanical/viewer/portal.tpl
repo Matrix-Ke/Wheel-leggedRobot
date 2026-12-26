@@ -11,7 +11,7 @@
 <section class="grid">
 <article class="card primary"><span class="tag">01 / DEFAULT LAYOUT</span><h2>总体布局与硬件包络</h2><p>参数化舵机、电池、主控、轮端电机、相机、8×8 深度 ToF 和五种姿态。</p><a class="open" href="layout.html">打开总体布局</a></article>
 <article class="card"><span class="tag">02 / OEM SERVO REPLACEMENT</span><h2>原厂 HX-08LCM 舵机替换</h2><p>仅将当前结构中的简化舵机替换为用户提供的原厂 HX-08LCM STEP，机身和轮腿仍是 Fenrir 当前结构。</p><a class="open" href="hx-oem/index.html">打开原厂舵机替换模型</a></article>
-<article class="card primary"><span class="tag">03 / INSTALLATION REVIEW</span><h2>HX-08LCM 安装评审</h2><p>原厂舵机、闭孔固定座、行程限制和当前 Fenrir 结构的安装评审。</p><a class="open" href="hx-fit/index.html">打开安装评审</a></article>
+<article class="card primary"><span class="tag">03 / INSTALLATION REVIEW</span><h2>HX-08LCM 19 轴可制造安装评审</h2><p>19 台原厂舵机（15 关节 + 4 轮驱）、双侧平板车架、闭孔固定座、WonderDuck 精细外设与行程限制。</p><a class="open" href="hx-fit/index.html">打开安装评审</a></article>
 <article class="card primary"><span class="tag">04 / EXPLODED VIEW</span><h2>左前腿爆炸图</h2><p>单独展开左前腿，查看舵机、连杆、膝接口、轮端和候选螺丝规格。</p><a class="open" href="hx-fit/index.html#explode">打开左前腿爆炸图</a></article>
 <article class="card"><span class="tag">05 / ARCHIVE</span><h2>Fenrir V2 快照</h2><p>保留的旧版离线网页和静态模型，仅用于回看 V2，不代表当前布局。</p><a class="open" href="../fenrir/Fenrir.html">打开 V2 快照</a></article>
 </section>

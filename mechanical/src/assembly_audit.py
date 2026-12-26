@@ -111,16 +111,19 @@ def run_fcl_audit() -> None:
         m[:3, 3] = p
         return m
 
-    X, O, U = P["hipX"], P["offset"], P["thigh"]
+    X, O, U, V = P["hipX"], P["offset"], P["thigh"], P["shin"]
     Y = f_cfg["rollY"]
+    shin_sep = face + t_link / 2 + t_link + s_cfg["plateGap"]  # 22.16
+    wheel_servo_y = shin_sep + t_link / 2 + s_cfg["plateGap"] + face  # 41.32
     mounts = []
     for f_s in (1, -1):
         for s_s in (1, -1):
             n = ("F" if f_s > 0 else "H") + ("L" if s_s > 0 else "R")
-            g, a_g, b_g = n + "roll", n + "upper", n + "lower"
+            g, a_g, b_g, w_g = n + "roll", n + "upper", n + "lower", n + "wheel"
             mounts.append(("body", (f_s * X, s_s * Y, 0), [("z", -s_s * 90), ("y", 90)], g))
             mounts.append((g, (0, s_s * O, 0), [("x", -90), ("y", -90)], a_g))
             mounts.append((a_g, (0, 0, -U), [("x", -90), ("y", -90)], b_g))
+            mounts.append((b_g, (0, -s_s * wheel_servo_y, -V), [("x", -s_s * 90), ("y", -90)], w_g))
     mounts.append(("body", tuple(f_cfg["neckBase"]), [("z", 180)], "yaw"))
     mounts.append(("yaw", (pitch, 0, 0), [("z", 180), ("x", -90)], "nod"))
     mounts.append(("nod", (pitch, 0, 0), [("z", 180), ("y", 90)], "head"))
@@ -137,7 +140,7 @@ def run_fcl_audit() -> None:
 
     screws = []  # (group, child, kind, pin_type, origin_w, axis_w)
     for parent, pos, rot, child in mounts:
-        kind = next(k for k in ["roll", "upper", "lower", "yaw", "nod", "head"] if child.endswith(k))
+        kind = next(k for k in ["roll", "upper", "lower", "wheel", "yaw", "nod", "head"] if child.endswith(k))
         M_fixed = M_prowl[parent] @ trans_mat(pos) @ rot_mat(rot)
         M_child = M_prowl[child]
         base_y = (-6 if child[1] == "L" else 6) if kind == "roll" else 0
@@ -147,10 +150,26 @@ def run_fcl_audit() -> None:
                 p_loc = np.array([x_ear, j * y_ear, k * (seat + f_cfg["headH"]), 1.0])
                 d_loc = np.array([0.0, 0.0, float(k)])
                 screws.append((parent, child, kind, "ear_pin", (M_fixed @ p_loc)[:3], M_fixed[:3, :3] @ d_loc))
-        # 2) base_pin (2 per roll/yaw)
+        if kind == "wheel":
+            side = 1 if child[1] == "L" else -1
+            # 2x bridge_pin from wheel-side through inboard shin plate into wheel cradle boss
+            for bx in (19.0, 22.5):
+                p_loc = np.array([bx, 0.0, face + s_cfg["plateGap"] + t_link - 1.5 + f_cfg["headH"], 1.0])
+                d_loc = np.array([0.0, 0.0, 1.0])
+                screws.append((parent, child, kind, "bridge_pin", (M_fixed @ p_loc)[:3], M_fixed[:3, :3] @ d_loc))
+            # 4x horn_pin down through Ø4.2 counterbores of wheel_coupler into main horn (before wheel tire/hub)
+            y_seat_abs = shin_sep + t_link / 2 + s_cfg["plateGap"] - 3.0  # 21.16
+            for a_s in (-1, 1):
+                for b_s in (-1, 1):
+                    p_loc = np.array([a_s * u_horn, -side * (y_seat_abs - f_cfg["headH"]), b_s * u_horn, 1.0])
+                    d_loc = np.array([0.0, float(side), 0.0])
+                    screws.append((child, child, kind, "horn_pin", (M_child @ p_loc)[:3], M_child[:3, :3] @ d_loc))
+            continue
+        # 2) base_pin (2 per roll/yaw: seated on inboard face of chassis_side_plate or rear of neck_bulkhead)
         if kind in ("roll", "yaw"):
+            bolt_seat = 31.0 if kind == "roll" else 29.0
             for j in (-1, 1):
-                p_loc = np.array([25.0 + f_cfg["headH"], base_y, j * 7.0, 1.0])
+                p_loc = np.array([bolt_seat + f_cfg["headH"], base_y, j * 7.0, 1.0])
                 d_loc = np.array([1.0, 0.0, 0.0])
                 screws.append((parent, child, kind, "base_pin", (M_fixed @ p_loc)[:3], M_fixed[:3, :3] @ d_loc))
         # 3) jaw_pin (4 on head)
@@ -212,15 +231,29 @@ def run_fcl_audit() -> None:
                     if it["group"] == grp and (it["name"] == f"fix_{child}_seat" or it["joint"] == child):
                         blockers_staged.append(label)
                 elif ptype == "base_pin":
-                    # Seat + foot + chassis rails are present during Stage 1
-                    if it["group"] == grp and not it["name"].startswith(("wd_", "strap", "ctrl_")):
+                    # Stage 1: roll base_pins are tightened on each side plate BEFORE bolting the opposite
+                    # side plate & standoffs; yaw base_pins are tightened from empty nose bay before electronics.
+                    if it["group"] == grp and not it["name"].startswith(("wd_", "strap", "ctrl_", "chassis_standoff_", "pwr_deck_post")):
+                        if kind == "roll" and it["name"] in ("chassis_side_plate", "tray", "pwr_base", "neck_bulkhead"):
+                            continue
                         blockers_staged.append(label)
                 elif ptype == "bridge_pin":
-                    # Same group link/fork + next cradle (already mounted in same group), before downstream child link
+                    # Same group link/fork + next cradle (already mounted in same group), before downstream child link/wheel
                     if it["group"] == grp:
+                        if kind == "wheel" and it["name"] == "shin" and abs(it["verts_local"][:, 1].mean()) > 15:
+                            # Outboard shin plate is installed after bolting wheel cradle to inboard shin plate
+                            side_sign = 1 if child[1] == "L" else -1
+                            if it["verts_local"][:, 1].mean() * side_sign > 0:
+                                continue
                         blockers_staged.append(label)
                 else:
                     # horn_pin / jaw_pin:
+                    # - Wheel coupler horn_pins: tightened onto wheel servo before sliding wheel tire/hub/outboard shin on.
+                    if ptype == "horn_pin" and kind == "wheel":
+                        if it["group"] == child and it["name"] in ("tire", "rim", "hub", "lip", "hubcap", "axle", f"fix_{child}_coupler"):
+                            continue
+                        if it["group"].endswith("lower") and it["name"] in ("shin", "carrier", "race"):
+                            continue
                     # - Leg subassembly (upper.horn_pin): tightened OFF chassis before bolting roll fork
                     #   onto body roll servo and before installing outer scapula/collar/pivot trim and shin.
                     if ptype == "horn_pin" and kind == "upper":
@@ -267,13 +300,18 @@ def export_review_steps() -> None:
     P["fitted"] = True
     REVIEW_OUT.mkdir(parents=True, exist_ok=True)
 
-    # Export WonderDuck mounting brackets
+    # Export WonderDuck mounting brackets & manufacturable flat-plate chassis parts
     tray, _ = wd_parts.body_tray_mount(P["hardware"]["battery"], P["hardware"]["controller"])
     pwr_deck = wd_parts.pwr_deck_plate(44.0)
     head_mount = wd_parts.head_sensor_bracket(P["hardware"]["camera"], P["hardware"]["tof8x8"])
+    side_plate = wd_parts.chassis_side_plate(P)
+    chassis_hw = dict((n, s) for n, s, _, _ in wd_parts.chassis_hardware(P))
 
     exported = {}
     for name, shape in [
+        ("chassis_side_plate", side_plate),
+        ("neck_bulkhead", chassis_hw["neck_bulkhead"]),
+        ("roll_mount_spacer", chassis_hw["roll_mount_spacer"]),
         ("body_tray_wonderduck", tray),
         ("pwr_deck_plate", pwr_deck),
         ("head_sensor_mount", head_mount),
@@ -287,7 +325,7 @@ def export_review_steps() -> None:
             "volumeMm3": round(shape.Volume(), 1),
         }
 
-    # Export representative hx-fit machined fixtures (cradles, forks, spacer, foot)
+    # Export representative hx-fit machined fixtures (cradles, forks, spacer, foot, wheel drive)
     captured = {}
 
     def capture_add(group, name, shape, color, at=(0, 0, 0), rot=()):
@@ -304,6 +342,10 @@ def export_review_steps() -> None:
             captured["cradle_knee_long"] = shape
         elif name.startswith("fix_FLlower_spacer"):
             captured["knee_horn_spacer"] = shape
+        elif name.startswith("fix_FLwheel_seat"):
+            captured["cradle_wheel"] = shape
+        elif name.startswith("fix_FLwheel_coupler"):
+            captured["wheel_drive_coupler"] = shape
         elif name.startswith("fix_yaw_fork"):
             captured["fork_neck_yaw"] = shape
         elif name.startswith("fix_nod_seat"):
@@ -313,13 +355,18 @@ def export_review_steps() -> None:
         elif name.startswith("fix_head_fork"):
             captured["faceplate_head_roll"] = shape
 
-    X, O, U = P["hipX"], P["offset"], P["thigh"]
+    X, O, U, V = P["hipX"], P["offset"], P["thigh"], P["shin"]
     Y = P["fixture"]["rollY"]
     pitch = P["fixture"]["neckSpacing"]
+    s_cfg = P["servo"]
+    t_link = P["manufacturing"]["linkThickness"]
+    shin_sep = s_cfg["faceOffset"] + t_link / 2 + t_link + s_cfg["plateGap"]
+    wheel_servo_y = shin_sep + t_link / 2 + s_cfg["plateGap"] + s_cfg["faceOffset"]
     mounts = [
         ("body", (X, Y, 0), [("z", -90), ("y", 90)], "FLroll"),
         ("FLroll", (0, O, 0), [("x", -90), ("y", -90)], "FLupper"),
         ("FLupper", (0, 0, -U), [("x", -90), ("y", -90)], "FLlower"),
+        ("FLlower", (0, -wheel_servo_y, -V), [("x", -90), ("y", -90)], "FLwheel"),
         ("body", tuple(P["fixture"]["neckBase"]), [("z", 180)], "yaw"),
         ("yaw", (pitch, 0, 0), [("z", 180), ("x", -90)], "nod"),
         ("nod", (pitch, 0, 0), [("z", 180), ("y", 90)], "head"),
@@ -337,11 +384,11 @@ def export_review_steps() -> None:
 
     manifest = {
         "releaseStatus": "PRE_PRODUCTION_REVIEW_ONLY — NOT FOR MACHINING RELEASE",
-        "date": "2026-12-26",
-        "basis": "HX-08LCM OEM STEP + WonderDuck verified peripherals; wheel motor/bearing & physical batch tolerances pending",
+        "date": "2026-12-27",
+        "basis": "19x HX-08LCM (15 joints + 4 closed-loop wheel drives) + twin flat-plate chassis + WonderDuck peripherals; physical batch check pending",
         "materialRecommendation": {
-            "linksAndForks": "7075-T6 aluminum, hard/clear anodize",
-            "cradlesTraysAndSensorMount": "6061-T6 aluminum, bead blast + anodize",
+            "phase1Prototype": "CNC 6061/7075 aluminum cradles & couplers + PA12-CF/PETG-CF 3D-printed side plates & links",
+            "phase2Production": "7075-T6 aluminum links/forks + 6061-T6 aluminum cradles, side plates, trays & sensor mount",
         },
         "generalTolerance": "ISO 2768-mK (edges C0.3–C0.5 deburr unless specified)",
         "parts": exported,

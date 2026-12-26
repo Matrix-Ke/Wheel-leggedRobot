@@ -53,7 +53,7 @@ def generate(path, dest, mounts, parts, states, meshes):
     if digest != '5316d73fc874acca399bdc2ac98f18ce36c7543775c663183b97381596be50d7':
         raise ValueError('Check STEP revision, datum and solid order before substitution')
     solids = _import_step(source).val().Solids()
-    assert len(solids) == 28 and len(mounts) == 15
+    assert len(solids) == 28 and len(mounts) in (15, 19)
     # Use the original assembly coordinates without baking transforms into its surfaces.
     a, b = [solids[i].BoundingBox() for i in (25,27)]
     assert abs(a.center.x-b.center.x)<1e-5 and abs(a.center.y-b.center.y)<1e-5
@@ -70,22 +70,25 @@ def generate(path, dest, mounts, parts, states, meshes):
         shape = cq.Compound.makeCompound([solids[i] for i in ids])
         points,tri = shape.tessellate(.06,.29)
         geometry[label] = [[round(x,4) for p in points for x in p.toTuple()], [i for t in tri for i in t]]
-        for parent,pos,rotation,child in mounts:
+        for mnt in mounts:
+            parent,pos,rotation,child = mnt[:4]
+            child_pos = mnt[4] if len(mnt) > 4 else (0,0,0)
             moving = label in ('output','rear')
             group = child if moving else parent
             loc = origin
             for axis,deg in rotation:
                 loc = cq.Location(cq.Vector(), cq.Vector(*{'x':(1,0,0),'y':(0,1,0),'z':(0,0,1)}[axis]),deg)*loc
-            if not moving:
-                loc = cq.Location(cq.Vector(*pos))*loc
+            loc = cq.Location(cq.Vector(*(child_pos if moving else pos)))*loc
             instances.append((group,child,label,shape,color,loc))
             meshes.append([group,'OEM_'+label,color,label,matrix(loc),child])
     for pose in states.values():
-        for parent,pos,rotation,child in mounts:
+        for mnt in mounts:
+            parent,pos,rotation,child = mnt[:4]
+            child_pos = mnt[4] if len(mnt) > 4 else (0,0,0)
             def world(g,xyz):
                 m=pose['M'][g]
                 return cq.Vector(*[sum(m[i+j]*v for j,v in enumerate((*xyz,1))) for i in (0,4,8)])
-            assert (world(parent,pos)-world(child,(0,0,0))).Length < 1e-6
+            assert (world(parent,pos)-world(child,child_pos)).Length < 1e-6
     def add(asm,group,name,obj,color,loc):
         tr=gp_Trsf()
         tr.SetValues(*states['prowl']['M'][group][:12])

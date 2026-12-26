@@ -98,8 +98,8 @@ function setHardware(show){
 if(P.oem){
  document.querySelector('header').innerHTML='<b>HX-08LCM　 /　 原厂舵机替换</b><h1>轮式四足机器人</h1>15 台原厂舵机　 ·　 Fenrir 当前结构　 ·　 示意配色'
  if(P.fitted){
-  document.querySelector('header').innerHTML='<b>HX-08LCM　 /　 安装评审</b><h1>轮式四足机器人</h1>闭孔固定座　 ·　 15 轴　 ·　 试配尺寸'
-  $('warn').insertAdjacentHTML('afterend','<small>已启用髋轮间距、后髋角和头部避让检查。超限时保留上一姿态。仅作布局评审。</small>')
+  document.querySelector('header').innerHTML='<b>HX-08LCM　 /　 19 轴可制造安装评审</b><h1>轮式四足机器人</h1>15 关节 + 4 闭环轮驱　 ·　 双侧平板车架　 ·　 闭孔固定座'
+  $('warn').insertAdjacentHTML('afterend','<small>已启用髋轮间距、后髋角和头部避让检查。超限时保留上一姿态。仅作试产评审。</small>')
  }
  $('modes').insertAdjacentHTML('beforebegin','<div id="scope"></div>')
  for(const [name,l,o,f] of [['整机',false,false],['左前腿',true,false],['仅舵机',false,true],['左前腿舵机',true,true],...(P.fitted?[['固定座',false,true,true],['左前腿固定座',true,true,true]]:[])]){
@@ -108,7 +108,7 @@ if(P.oem){
  }
  button('explosion','进入左前腿爆炸图',()=>{exploded=true;leg=true;onlyServos=false;fixtures=false;reset();setHardware(hardwareVisible);setPose(q);$('explosionInfo').textContent=explosionSpec;for(const b of $('scope').children)b.classList.remove('on')})
 }
-const explosionSpec='1  髋/侧摆：HX-08LCM（双侧 ±Y MX1.25 3P）\n2  髋俯仰：HX-08LCM + 上连杆 3 mm\n3  膝接口：M6 肩螺钉，Ø8 肩（候选）\n4  小腿/轮端：M8 肩螺钉，Ø10 肩（候选）\n5  舵机耳片：M2×6 低头螺钉（M2 已确认，旋入 1.25 mm）\n6  舵盘：M2×4 叉板 / M2×5 上臂 / M2×8 小腿+隔环（中心 M2.3×4）\n7  轴承：6000-2RS，10×26×8 mm（占位包络，非 WonderDuck 部件）'
+const explosionSpec='1  髋/侧摆：HX-08LCM（双侧 ±Y MX1.25 3P）\n2  髋俯仰：HX-08LCM + 上连杆 3 mm\n3  膝轴：HX-08LCM + 3.5 mm 隔环 + 小腿 3 mm\n4  轮端：HX-08LCM（闭环速度模式）+ Ø13 轮毂驱动轴套 + 外侧支撑轴\n5  舵机耳片：M2×6 低头螺钉（M2 已确认，旋入 1.25 mm）\n6  舵盘：M2×4 叉板 / M2×5 上臂与轮轴套 / M2×8 小腿+隔环（中心 M2.3×4）\n7  车架：双侧 3 mm 平板 + 6× M3×45 铝六角柱'
 button('hardware','显示 / 隐藏外设与包络',()=>setHardware(!hardwareVisible))
 const servo=P.servo, upper=servo.faceOffset+P.manufacturing.linkThickness/2
 $('servoInfo').textContent=`HX-08LCM · WonderDuck 实核参考 mm
