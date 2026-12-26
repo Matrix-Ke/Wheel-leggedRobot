@@ -13,7 +13,7 @@ import cadquery as cq
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
-PARAMS = json.loads((SRC / "params.json").read_text())
+PARAMS = json.loads((SRC / "params.json").read_text(encoding="utf-8"))
 MFG = PARAMS["manufacturing"]
 OUT_PARTS = ROOT / "cad" / "front-left-detail"
 OUT_ASM = ROOT / "cad" / "assemblies"
@@ -188,7 +188,7 @@ def main() -> None:
         "interference_check": "passed; no positive-volume pair overlap in the local assembly",
         "status": "layout only; verify measured servo and bearing dimensions before release",
     }
-    (OUT_PARTS / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+    (OUT_PARTS / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"assembly": str(OUT_ASM / "front-left-detailed.step"),
                       "parts": len(parts), "manifest": str(OUT_PARTS / "manifest.json")}, ensure_ascii=False, indent=2))
 

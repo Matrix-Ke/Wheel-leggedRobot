@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
-P = json.loads((SRC / "params.json").read_text())
+P = json.loads((SRC / "params.json").read_text(encoding="utf-8"))
 H = P["hardware"]
 
 
@@ -61,6 +62,8 @@ def main():
             "note": "This is a placement and clearance screen, not a final mounting drawing.",
         },
     }
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
     raise SystemExit(1 if hard_failures else 0)
 

@@ -71,5 +71,5 @@ def generate(path, dest, mounts, parts, states, meshes):
         asm.export(str(dest/(file+'.step')))
         print(file, len(asm.objects), flush=True)
     (dest/'source.json').write_text(json.dumps(dict(sha256=digest,source=source.name,
-        datum=[a.center.x,a.center.y,z],joints=[m[3] for m in mounts],groups=palette),ensure_ascii=False,indent=2))
+        datum=[a.center.x,a.center.y,z],joints=[m[3] for m in mounts],groups=palette),ensure_ascii=False,indent=2),encoding='utf-8')
     return geometry

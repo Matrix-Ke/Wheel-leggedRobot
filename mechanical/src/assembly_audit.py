@@ -28,10 +28,10 @@ def run_fcl_audit() -> None:
     import fcl
     import numpy as np
 
-    html = (HX_FIT / "index.html").read_text()
+    html = (HX_FIT / "index.html").read_text(encoding="utf-8")
     P = json.JSONDecoder().raw_decode(html.rsplit("const P=", 1)[1])[0]
     data = json.JSONDecoder().raw_decode(html.split(", meshes=", 1)[1])[0]
-    poses = json.loads((HX_FIT / "poses.json").read_text())
+    poses = json.loads((HX_FIT / "poses.json").read_text(encoding="utf-8"))
     M_prowl = {k: np.asarray(v).reshape(4, 4) for k, v in poses["prowl"]["M"].items()}
 
     # Build FCL objects for every mesh in prowl pose
@@ -249,7 +249,9 @@ def run_fcl_audit() -> None:
         "stagedAssemblyBlockedDetails": {f"{k[0]}.{k[1]}": v[:4] for k, v in sorted(staged_blocked.items())},
     }
     out_path = HX_FIT / "assembly-audit.json"
-    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if wd_hits:
         raise SystemExit(f"FAIL: peripheral static collisions: {wd_hits}")
@@ -261,7 +263,7 @@ def export_review_steps() -> None:
     import wonderduck_parts as wd_parts
     from fixtures import install
 
-    P = json.loads((SRC / "params.json").read_text())
+    P = json.loads((SRC / "params.json").read_text(encoding="utf-8"))
     P["fitted"] = True
     REVIEW_OUT.mkdir(parents=True, exist_ok=True)
 
@@ -344,7 +346,7 @@ def export_review_steps() -> None:
         "generalTolerance": "ISO 2768-mK (edges C0.3–C0.5 deburr unless specified)",
         "parts": exported,
     }
-    (REVIEW_OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+    (REVIEW_OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Exported {len(exported)} review-only STEP parts to {REVIEW_OUT}")
 
 

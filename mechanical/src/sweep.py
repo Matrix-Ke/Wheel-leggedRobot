@@ -7,7 +7,7 @@ import numpy as np
 
 src=Path(__file__).resolve().parent
 folder=Path(sys.argv[1])
-html=(folder/'index.html').read_text()
+html=(folder/'index.html').read_text(encoding='utf-8')
 params=json.JSONDecoder().raw_decode(html.rsplit('const P=',1)[1])[0]
 data=json.JSONDecoder().raw_decode(html.split(', meshes=',1)[1])[0]
 frames=json.loads(subprocess.check_output(['node',str(src/'travel.js'),*sys.argv[2:],*(['--fit'] if params.get('fitted') else [])]))
@@ -96,7 +96,7 @@ for k,frame in enumerate(frames):
     del frame['M']
     if k%200==0:print(k,len(cache),flush=True)
 out=folder/('axes' if '--axes' in sys.argv else ('presets' if '--presets' in sys.argv else 'sweep'))
-out.with_suffix('.static.tsv').write_text(''.join(f'{i}\t{j}\n' for i,j in static))
-out.with_suffix('.json').write_text(json.dumps(frames,separators=(',',':')))
-out.with_suffix('.tsv').write_text(''.join(f'{n}\t{i}\t{j}\n' for (i,j),n in hits.most_common()))
+out.with_suffix('.static.tsv').write_text(''.join(f'{i}\t{j}\n' for i,j in static),encoding='utf-8')
+out.with_suffix('.json').write_text(json.dumps(frames,separators=(',',':')),encoding='utf-8')
+out.with_suffix('.tsv').write_text(''.join(f'{n}\t{i}\t{j}\n' for (i,j),n in hits.most_common()),encoding='utf-8')
 print('contacts',len(hits))

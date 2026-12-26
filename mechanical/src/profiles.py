@@ -27,4 +27,4 @@ for i,(name,cx,label,detail) in enumerate([('scapula',313,'肩胛板','V 形肩�
     out.append(f'<path transform="translate({x} {y}) scale(4.45)" fill-rule="evenodd" stroke="#82909b" stroke-width=".15" fill="url(#metal)" d="{path}"/>')
     out.append(f'<text x="{cx}" y="581" text-anchor="middle" font-size="21">{label}</text><text x="{cx}" y="618" text-anchor="middle" font-size="18" fill="#ff8d49">{detail}</text>')
     print(name,len(wires))
-(OUT / 'profiles.svg').write_text(''.join(out)+'</g></svg>')
+(OUT / 'profiles.svg').write_text(''.join(out)+'</g></svg>',encoding='utf-8')

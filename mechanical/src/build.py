@@ -22,11 +22,11 @@ ASSEMBLIES = ROOT / 'cad' / 'assemblies'
 for directory in (OUT, PARTS, ASSEMBLIES):
     directory.mkdir(parents=True, exist_ok=True)
 
-P=json.loads((SRC / 'params.json').read_text())
+P=json.loads((SRC / 'params.json').read_text(encoding='utf-8'))
 S=P['servo']
 P['fitted']=fit
 states=json.loads(subprocess.check_output(['node',str(SRC / 'rig.js')]))
-layout=json.loads(subprocess.check_output([sys.executable,str(SRC / 'layout_check.py')]))
+layout=json.loads(subprocess.check_output([sys.executable,'-X','utf8',str(SRC / 'layout_check.py')]))
 silver='d8d5cf'; black='30323a'; orange='ff7628'; rubber='35373b'; cyan='23cee9'
 parts=[]; meshes=[]
 def box(x,y,z):
@@ -359,16 +359,16 @@ for g,n,obj,c in parts:
         continue
     points,tri=obj.tessellate(.12,.25)
     meshes.append([g,n,c,[round(x,3) for pt in points for x in pt.toTuple()],[i for t in tri for i in t]])
-html=(VIEWER / 'viewer.tpl').read_text()
+html=(VIEWER / 'viewer.tpl').read_text(encoding='utf-8')
 hubLink='../index.html' if oem else 'index.html'
-for key,data in [('LIB',(VIEWER / 'vendor' / 'three.min.js').read_text()),('RIG',(SRC / 'rig.js').read_text()),('DATA',json.dumps(meshes,separators=(',',':'))),('PARAM',json.dumps(P)),('LAYOUT',json.dumps(layout,separators=(',',':'))),('HUB',hubLink)]:
+for key,data in [('LIB',(VIEWER / 'vendor' / 'three.min.js').read_text(encoding='utf-8')),('RIG',(SRC / 'rig.js').read_text(encoding='utf-8')),('DATA',json.dumps(meshes,separators=(',',':'))),('PARAM',json.dumps(P)),('LAYOUT',json.dumps(layout,separators=(',',':'))),('HUB',hubLink)]:
     html=html.replace('@@'+key+'@@',data)
 # The root output is a single navigation hub. Keep the coarse model as a
 # named page so every generated view has one discoverable entry point.
 if not oem:
-    (OUT / 'layout.html').write_text(html)
+    (OUT / 'layout.html').write_text(html,encoding='utf-8')
 else:
-    (OUT / 'index.html').write_text(html)
-portal=(VIEWER / 'portal.tpl').read_text()
-(ROOT / 'build' / 'index.html').write_text(portal)
-(OUT / 'poses.json').write_text(json.dumps(states,indent=2))
+    (OUT / 'index.html').write_text(html,encoding='utf-8')
+portal=(VIEWER / 'portal.tpl').read_text(encoding='utf-8')
+(ROOT / 'build' / 'index.html').write_text(portal,encoding='utf-8')
+(OUT / 'poses.json').write_text(json.dumps(states,indent=2),encoding='utf-8')
