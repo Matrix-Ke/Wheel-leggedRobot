@@ -1,0 +1,62 @@
+{
+  "assembly": "front-left-detailed.step",
+  "datum": {
+    "hip_axis": [
+      0,
+      0,
+      0
+    ],
+    "knee_axis": [
+      0,
+      0,
+      -64.0
+    ],
+    "wheel_axis": [
+      0,
+      0,
+      -120.0
+    ]
+  },
+  "plate": {
+    "material": "7075-T6 aluminum",
+    "thickness_mm": 3.0,
+    "edge_radius_mm": 0.42,
+    "lightening_window": "frontUpper only"
+  },
+  "hardware": {
+    "structural_fastener": "M6 shoulder screw (8 mm shoulder)",
+    "wheel_axle": "M8 shoulder screw (10 mm shoulder)",
+    "bearing": "6000-2RS"
+  },
+  "parts": [
+    "FL_frontUpper_left",
+    "FL_frontUpper_right",
+    "FL_frontShin_left",
+    "FL_frontShin_right",
+    "FL_pitch_servo_envelope",
+    "FL_pitch_servo_horn",
+    "FL_pitch_servo_output_shaft",
+    "FL_horn_M2_1",
+    "FL_horn_M2_2",
+    "FL_horn_M2_3",
+    "FL_horn_M2_4",
+    "FL_wheel_motor_mount",
+    "FL_wheel_motor_envelope",
+    "FL_hip_shoulder_screw",
+    "FL_hip_left_washer",
+    "FL_hip_right_washer",
+    "FL_hip_spacer",
+    "FL_knee_left_washer",
+    "FL_knee_right_washer",
+    "FL_wheel_shoulder_screw",
+    "FL_wheel_left_washer",
+    "FL_wheel_right_washer",
+    "FL_wheel_hub",
+    "FL_6000_2RS_bearing_left",
+    "FL_6000_2RS_bearing_right",
+    "FL_wheel_rim",
+    "FL_tire"
+  ],
+  "interference_check": "passed; no positive-volume pair overlap in the local assembly",
+  "status": "manufacturing-detail draft; verify measured servo and bearing dimensions before release"
+}
