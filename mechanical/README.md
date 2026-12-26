@@ -26,8 +26,17 @@
 
 在仓库根目录执行：
 
+**Linux / macOS (Bash)：**
+
 ```bash
 PREVIEW=1 .venv/bin/python mechanical/src/build.py
+```
+
+**Windows (PowerShell)：**
+
+```powershell
+$env:PREVIEW = "1"
+.\.venv\Scripts\python.exe mechanical\src\build.py
 ```
 
 打开总入口：
@@ -46,9 +55,14 @@ mechanical/build/layout.html
 
 若浏览器限制本地脚本，也可以启动静态服务器：
 
-```bash
-python3 -m http.server 4173 --directory mechanical/build
-```
+- **Linux / macOS (Bash)：**
+  ```bash
+  python3 -m http.server 4173 --directory mechanical/build
+  ```
+- **Windows (PowerShell)：**
+  ```powershell
+  .\.venv\Scripts\python.exe -m http.server 4173 --directory mechanical\build
+  ```
 
 访问 `http://127.0.0.1:4173/index.html`。
 
@@ -95,22 +109,40 @@ mechanical/build/hx-fit/index.html#explode
 
 普通布局预览：
 
-```bash
-PREVIEW=1 .venv/bin/python mechanical/src/build.py
-```
+- **Linux / macOS (Bash)：**
+  ```bash
+  PREVIEW=1 .venv/bin/python mechanical/src/build.py
+  ```
+- **Windows (PowerShell)：**
+  ```powershell
+  $env:PREVIEW = "1"
+  .\.venv\Scripts\python.exe mechanical\src\build.py
+  ```
 
 原厂舵机安装评审和爆炸图：
 
-```bash
-export HX08_STEP="/home/kkmatrix/具身智能/WonderDuck/4 硬件资料/HX-08LCM双轴磁编码舵机/HX-08LCM双轴磁编码舵机/3 舵机通信协议手册及图纸/图纸/HX-08LCM舵机.stp"
-HX08_FIT=1 .venv/bin/python mechanical/src/build.py
-```
+- **Linux / macOS (Bash)：**
+  ```bash
+  export HX08_STEP="/home/kkmatrix/具身智能/WonderDuck/4 硬件资料/HX-08LCM双轴磁编码舵机/HX-08LCM双轴磁编码舵机/3 舵机通信协议手册及图纸/图纸/HX-08LCM舵机.stp"
+  HX08_FIT=1 .venv/bin/python mechanical/src/build.py
+  ```
+- **Windows (PowerShell)：**
+  ```powershell
+  $env:HX08_STEP = "C:\path\to\HX-08LCM舵机.stp"
+  $env:HX08_FIT = "1"
+  .\.venv\Scripts\python.exe mechanical\src\build.py
+  ```
 
 生成完成后可以反复打开网页，不需要重复构建。若需要本地服务器：
 
-```bash
-python3 -m http.server 4173 --directory mechanical/build/hx-fit
-```
+- **Linux / macOS (Bash)：**
+  ```bash
+  python3 -m http.server 4173 --directory mechanical/build/hx-fit
+  ```
+- **Windows (PowerShell)：**
+  ```powershell
+  .\.venv\Scripts\python.exe -m http.server 4173 --directory mechanical\build\hx-fit
+  ```
 
 访问 `http://127.0.0.1:4173/index.html#explode`。
 
@@ -151,9 +183,14 @@ STEP 可以用 FreeCAD、Fusion、SolidWorks、Creo、Onshape 等支持 STEP 的
 
 ## 构建与验证
 
+> 环境要求：Python `3.10` ~ `3.12`（`cadquery-ocp==7.8.1.1.post1` 暂不支持 `3.13+`）与 Node.js。
+
+### Linux / macOS (Bash)
+
 安装依赖：
 
 ```bash
+python3 -m venv .venv
 .venv/bin/python -m pip install -r mechanical/requirements.txt -r mechanical/analysis/requirements.txt
 ```
 
@@ -170,6 +207,32 @@ PREVIEW=1 .venv/bin/python mechanical/src/build.py
 ```bash
 .venv/bin/python mechanical/src/build.py
 .venv/bin/python mechanical/src/profiles.py
+```
+
+### Windows (PowerShell)
+
+安装依赖（若默认 Python 为 `3.13+`，可改用 `uv venv --python 3.12 --seed .venv` 创建虚拟环境）：
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r mechanical\requirements.txt -r mechanical\analysis\requirements.txt
+```
+
+默认的总体布局流程：
+
+```powershell
+node mechanical\src\rig.js
+.\.venv\Scripts\python.exe mechanical\src\layout_check.py
+$env:PREVIEW = "1"
+.\.venv\Scripts\python.exe mechanical\src\build.py
+```
+
+只有总体布局收敛后才生成 STEP（先清除当前会话中的 `PREVIEW` / `HX08_STEP` / `HX08_FIT`）：
+
+```powershell
+Remove-Item Env:PREVIEW, Env:HX08_STEP, Env:HX08_FIT -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe mechanical\src\build.py
+.\.venv\Scripts\python.exe mechanical\src\profiles.py
 ```
 
 `front_left_detail.py` 和 `fea_topopt.py` 保留给后续承力件和左前腿细化阶段。当前阶段优先修改 `params.json`、包络模型和布局检查，不要过早固化精细零件。

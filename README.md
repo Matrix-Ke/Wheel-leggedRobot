@@ -65,10 +65,19 @@
 
 ## 如何浏览网页版模型
 
-网页预览不需要 CAD 软件。先在仓库根目录执行：
+网页预览不需要 CAD 软件。先在仓库根目录执行预览构建（首次运行前请先按下方“从源码重新生成”完成 `.venv` 环境与依赖安装）：
+
+**Linux / macOS (Bash)：**
 
 ```bash
 PREVIEW=1 .venv/bin/python mechanical/src/build.py
+```
+
+**Windows (PowerShell)：**
+
+```powershell
+$env:PREVIEW = "1"
+.\.venv\Scripts\python.exe mechanical\src\build.py
 ```
 
 然后用浏览器打开：
@@ -79,9 +88,14 @@ mechanical/build/index.html
 
 也可以启动本地静态服务器：
 
-```bash
-python3 -m http.server 4173 --directory mechanical/build
-```
+- **Linux / macOS (Bash)：**
+  ```bash
+  python3 -m http.server 4173 --directory mechanical/build
+  ```
+- **Windows (PowerShell)：**
+  ```powershell
+  .\.venv\Scripts\python.exe -m http.server 4173 --directory mechanical\build
+  ```
 
 再访问 `http://127.0.0.1:4173/index.html`。
 
@@ -120,9 +134,17 @@ STEP 是通用实体交换格式，可以使用 FreeCAD、Fusion、SolidWorks、
 
 ## 从源码重新生成
 
-安装依赖后，在仓库根目录执行：
+### 环境要求
+
+- **Python `3.10` ~ `3.12`**（`cadquery-ocp==7.8.1.1.post1` 暂不支持 Python `3.13+`；若本机默认 Python 版本过高，推荐使用 `uv` 或 `conda` 指定 `3.12` 创建虚拟环境）。
+- **Node.js**（`build.py` 会调用 `node` 运行 `mechanical/src/rig.js`；若系统未安装 Node.js，也可在虚拟环境中安装 `nodejs-wheel-binaries`）。
+
+### Linux / macOS (Bash)
+
+在仓库根目录创建 `.venv`、安装依赖并运行预览构建：
 
 ```bash
+python3 -m venv .venv
 .venv/bin/python -m pip install -r mechanical/requirements.txt -r mechanical/analysis/requirements.txt
 node mechanical/src/rig.js
 .venv/bin/python mechanical/src/layout_check.py
@@ -134,6 +156,37 @@ PREVIEW=1 .venv/bin/python mechanical/src/build.py
 ```bash
 .venv/bin/python mechanical/src/build.py
 .venv/bin/python mechanical/src/profiles.py
+```
+
+### Windows (PowerShell)
+
+Windows 下的虚拟环境 Python 路径为 `.\.venv\Scripts\python.exe`，且 PowerShell 需通过 `$env:VAR = "value"` 设置环境变量（不能使用 Bash 风格的 `PREVIEW=1 ...`）。
+
+在仓库根目录执行：
+
+```powershell
+# 1. 创建 Python 3.12 虚拟环境（二选一）
+python -m venv .venv                          # 当本机 python 为 3.10~3.12 时
+# uv venv --python 3.12 --seed .venv          # 当默认 python 为 3.13+/3.14 时推荐
+
+# 2. 安装构建与分析依赖
+.\.venv\Scripts\python.exe -m pip install -r mechanical\requirements.txt -r mechanical\analysis\requirements.txt
+
+# 3. 验证运动学与布局约束，并生成网页预览
+node mechanical\src\rig.js
+.\.venv\Scripts\python.exe mechanical\src\layout_check.py
+$env:PREVIEW = "1"
+.\.venv\Scripts\python.exe mechanical\src\build.py
+```
+
+> 若系统未安装全局 Node.js，可在 `.venv` 中安装 `nodejs-wheel-binaries` 并将 `.\.venv\Lib\site-packages\nodejs_wheel\node.exe` 复制到 `.\.venv\Scripts\node.exe` 后激活环境（`.\.venv\Scripts\Activate.ps1`）使用。
+
+只有总体布局和硬件尺寸已经确认后，才运行完整构建；若在同一个 PowerShell 会话中曾设置过 `PREVIEW`，需先清除环境变量：
+
+```powershell
+Remove-Item Env:PREVIEW -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe mechanical\src\build.py
+.\.venv\Scripts\python.exe mechanical\src\profiles.py
 ```
 
 完整构建会覆盖 `mechanical/cad/assemblies/` 和 `mechanical/cad/parts/` 下的源码输出。分析脚本和左前腿精细草案保留为后续阶段工具，不是当前总体布局迭代的默认步骤。
