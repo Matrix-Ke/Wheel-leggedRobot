@@ -33,6 +33,8 @@
 | `mechanical/analysis/` | FEA、拓扑优化脚本和分析输出 |
 | `mechanical/cad/assemblies/` | 当前源码生成的整机姿态装配 STEP |
 | `mechanical/cad/parts/` | 当前源码生成的单件结构 STEP |
+| `mechanical/cad/review-parts/` | 试产准备/评审版 CNC 单件 STEP 及 `manifest.json` |
+| `mechanical/cad/vendor/` | 内置原厂外购件 STEP（`HX-08LCM.stp`，克隆后可直接构建，无需外部文件） |
 | `mechanical/cad/front-left-detail/` | 左前腿细化草案的零件和 manifest；不是当前总体布局迭代入口 |
 | `mechanical/fenrir/` | 保留的 Fenrir V2 离线网页、静态 STEP 和 V2 快照资源 |
 | `mechanical/viewer/` | 网页预览模板和 Three.js 依赖 |
@@ -176,6 +178,15 @@ python -m venv .venv                          # 当本机 python 为 3.10~3.12 �
 node mechanical\src\rig.js
 .\.venv\Scripts\python.exe mechanical\src\layout_check.py
 $env:PREVIEW = "1"
+.\.venv\Scripts\python.exe mechanical\src\build.py
+
+# 4. 生成原厂 HX-08LCM 舵机替换（hx-oem）与安装评审/左前腿爆炸图（hx-fit）
+# 项目已内置 mechanical\cad\vendor\HX-08LCM.stp，无需设置 HX08_STEP
+Remove-Item Env:PREVIEW -ErrorAction SilentlyContinue
+$env:HX08_OEM = "1"
+.\.venv\Scripts\python.exe mechanical\src\build.py
+Remove-Item Env:HX08_OEM -ErrorAction SilentlyContinue
+$env:HX08_FIT = "1"
 .\.venv\Scripts\python.exe mechanical\src\build.py
 ```
 

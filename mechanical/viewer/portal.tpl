@@ -15,7 +15,7 @@
 <article class="card primary"><span class="tag">04 / EXPLODED VIEW</span><h2>左前腿爆炸图</h2><p>单独展开左前腿，查看舵机、连杆、膝接口、轮端和候选螺丝规格。</p><a class="open" href="hx-fit/index.html#explode">打开左前腿爆炸图</a></article>
 <article class="card"><span class="tag">05 / ARCHIVE</span><h2>Fenrir V2 快照</h2><p>保留的旧版离线网页和静态模型，仅用于回看 V2，不代表当前布局。</p><a class="open" href="../fenrir/Fenrir.html">打开 V2 快照</a></article>
 </section>
-<div class="meta"><strong>生成说明</strong><br>总体布局：<code>PREVIEW=1 .venv/bin/python mechanical/src/build.py</code><br>HX 评审：设置 <code>HX08_STEP</code> 后运行 <code>HX08_FIT=1 .venv/bin/python mechanical/src/build.py</code>。生成一次后可以反复打开这些网页。</div>
+<div class="meta"><strong>生成说明</strong>（项目已内置原厂舵机 STEP：<code>mechanical/cad/vendor/HX-08LCM.stp</code>，无需额外下载）<br>总体布局：<code>PREVIEW=1 .venv/bin/python mechanical/src/build.py</code><br>原厂舵机替换：<code>HX08_OEM=1 .venv/bin/python mechanical/src/build.py</code><br>HX 安装评审与爆炸图：<code>HX08_FIT=1 .venv/bin/python mechanical/src/build.py</code>（Windows PowerShell 使用 <code>$env:HX08_FIT="1"; .\.venv\Scripts\python.exe mechanical\src\build.py</code>）。生成一次后可以反复打开这些网页。</div>
 <small>网页是布局和结构评审工具，不是加工放行图纸；带 Candidate 的螺丝规格必须以实物螺纹、有效长度和装配试验复核。</small>
 </main>
 </html>

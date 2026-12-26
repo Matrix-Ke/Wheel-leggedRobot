@@ -21,18 +21,23 @@ mechanical/build/hx-fit/index.html#explode
 
 ## 生成
 
-用户提供的资料路径为：
+原厂舵机 STEP 已内置于项目仓库（SHA256 `5316d73fc874acca399bdc2ac98f18ce36c7543775c663183b97381596be50d7`），克隆后即可直接构建：
 
 ```text
-/home/kkmatrix/具身智能/WonderDuck/4 硬件资料/HX-08LCM双轴磁编码舵机/HX-08LCM双轴磁编码舵机/3 舵机通信协议手册及图纸/图纸/HX-08LCM舵机.stp
+mechanical/cad/vendor/HX-08LCM.stp
 ```
 
-在仓库根目录执行：
+在仓库根目录执行（无需额外设置 `HX08_STEP`）：
 
-```bash
-export HX08_STEP="/home/kkmatrix/具身智能/WonderDuck/4 硬件资料/HX-08LCM双轴磁编码舵机/HX-08LCM双轴磁编码舵机/3 舵机通信协议手册及图纸/图纸/HX-08LCM舵机.stp"
-HX08_FIT=1 .venv/bin/python mechanical/src/build.py
-```
+- **Linux / macOS (Bash)：**
+  ```bash
+  HX08_FIT=1 .venv/bin/python mechanical/src/build.py
+  ```
+- **Windows (PowerShell)：**
+  ```powershell
+  $env:HX08_FIT = "1"
+  .\.venv\Scripts\python.exe mechanical\src\build.py
+  ```
 
 ## 零件和紧固件清单
 

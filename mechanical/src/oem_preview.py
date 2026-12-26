@@ -1,9 +1,26 @@
 """Use the original HX-08LCM B-reps as shared STEP instances and viewer meshes."""
-import hashlib, os
+import hashlib, os, shutil, tempfile
 import json
 from pathlib import Path
 import cadquery as cq
 from OCP.gp import gp_Trsf
+
+
+def _import_step(source: Path):
+    """Import STEP robustly on Windows even when parent folders contain non-ASCII characters."""
+    try:
+        rel = os.path.relpath(source)
+        if rel.isascii() and Path(rel).is_file():
+            return cq.importers.importStep(rel)
+    except ValueError:
+        pass
+    path_str = str(source)
+    if path_str.isascii():
+        return cq.importers.importStep(path_str)
+    with tempfile.TemporaryDirectory(prefix='hx08_') as tmp:
+        tmp_step = Path(tmp) / 'HX-08LCM.stp'
+        shutil.copyfile(source, tmp_step)
+        return cq.importers.importStep(str(tmp_step))
 
 
 def matrix(loc):
@@ -11,12 +28,31 @@ def matrix(loc):
     return [t.Value(i,j) for i in range(1,4) for j in range(1,5)] + [0,0,0,1]
 
 
+def _export_step(asm, dest_path: Path):
+    """Export STEP robustly on Windows even when parent folders contain non-ASCII characters."""
+    try:
+        rel = os.path.relpath(dest_path)
+        if rel.isascii():
+            asm.export(rel)
+            return
+    except ValueError:
+        pass
+    path_str = str(dest_path)
+    if path_str.isascii():
+        asm.export(path_str)
+        return
+    with tempfile.TemporaryDirectory(prefix='hx08_out_') as tmp:
+        tmp_step = Path(tmp) / dest_path.name
+        asm.export(str(tmp_step))
+        shutil.copyfile(tmp_step, dest_path)
+
+
 def generate(path, dest, mounts, parts, states, meshes):
     source = Path(path)
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     if digest != '5316d73fc874acca399bdc2ac98f18ce36c7543775c663183b97381596be50d7':
         raise ValueError('Check STEP revision, datum and solid order before substitution')
-    solids = cq.importers.importStep(str(source)).val().Solids()
+    solids = _import_step(source).val().Solids()
     assert len(solids) == 28 and len(mounts) == 15
     # Use the original assembly coordinates without baking transforms into its surfaces.
     a, b = [solids[i].BoundingBox() for i in (25,27)]
@@ -68,7 +104,7 @@ def generate(path, dest, mounts, parts, states, meshes):
         for g,joint,label,obj,c,loc in instances:
             if leg and not joint.startswith('FL'): continue
             add(asm,g,f'HX08LCM_{joint}_{label}',obj,c,loc)
-        asm.export(str(dest/(file+'.step')))
+        _export_step(asm, dest/(file+'.step'))
         print(file, len(asm.objects), flush=True)
     (dest/'source.json').write_text(json.dumps(dict(sha256=digest,source=source.name,
         datum=[a.center.x,a.center.y,z],joints=[m[3] for m in mounts],groups=palette),ensure_ascii=False,indent=2),encoding='utf-8')

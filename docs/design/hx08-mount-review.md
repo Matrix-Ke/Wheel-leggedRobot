@@ -59,8 +59,8 @@
 在仓库根目录执行。建模环境使用 CadQuery 2.6.1 和 Node.js，扫描环境另需 NumPy 和 python-fcl 0.7.0.11。可用不同的 Python 环境运行两步。
 
 ```bash
-export HX08_STEP="$(find '../WonderDuck/4 硬件资料' -name 'HX-08LCM舵机.stp' -print -quit)"
-HX08_FIT=1 python3 mechanical/src/build.py
+# 默认自动使用项目内置的 mechanical/cad/vendor/HX-08LCM.stp（也可设 HX08_STEP 覆盖）
+HX08_FIT=1 .venv/bin/python mechanical/src/build.py
 python3 mechanical/src/sweep.py mechanical/build/hx-fit --mixed
 python3 mechanical/src/sweep.py mechanical/build/hx-fit --mixed --axes
 node mechanical/src/check_fit.js

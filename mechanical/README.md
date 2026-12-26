@@ -17,6 +17,7 @@
 | `cad/assemblies/` | 当前源码生成的整机姿态和腿部装配 |
 | `cad/parts/` | 当前源码生成的单件结构 |
 | `cad/review-parts/` | 试产准备/评审版 CNC 单件 STEP 及清单（非加工放行） |
+| `cad/vendor/` | 项目内置的原厂外购件 STEP（含 `HX-08LCM.stp`，开箱即用无需外部下载） |
 | `cad/front-left-detail/` | 左前腿精细草案的零件输出 |
 | `viewer/` | Three.js 网页模板和依赖 |
 | `build/` | 网页和其他生成文件 |
@@ -78,8 +79,8 @@ mechanical/build/layout.html
 |---|---|---|---|
 | `mechanical/build/index.html` | 机械模型总入口，集中链接全部网页 | 任意构建命令都会刷新入口 | 默认打开此文件 |
 | `mechanical/build/layout.html` | 粗布局模型、硬件包络和参数化舵机 | `PREVIEW=1 .venv/bin/python mechanical/src/build.py` | 总体布局迭代 |
-| `mechanical/build/hx-oem/index.html` | 当前 Fenrir 结构 + 原厂 HX-08LCM 舵机替换 | 设置 `HX08_STEP` 后运行 `build.py` | 查看原厂舵机几何 |
-| `mechanical/build/hx-fit/index.html` | 原厂舵机 + 闭孔安装评审 + 行程限制 | `HX08_FIT=1` 并设置 `HX08_STEP` | 当前安装评审和左前腿爆炸图 |
+| `mechanical/build/hx-oem/index.html` | 当前 Fenrir 结构 + 原厂 HX-08LCM 舵机替换 | `HX08_OEM=1`（默认使用内置 `cad/vendor/HX-08LCM.stp`） | 查看原厂舵机几何 |
+| `mechanical/build/hx-fit/index.html` | 原厂舵机 + 闭孔安装评审 + 行程限制 | `HX08_FIT=1`（默认使用内置 `cad/vendor/HX-08LCM.stp`） | 当前安装评审和左前腿爆炸图 |
 | `mechanical/fenrir/Fenrir.html` | Fenrir V2 离线快照 | 目录内已保留的静态文件 | 仅回看 V2，不是最新模型 |
 
 左前腿爆炸图入口是：
@@ -119,16 +120,28 @@ mechanical/build/hx-fit/index.html#explode
   .\.venv\Scripts\python.exe mechanical\src\build.py
   ```
 
-原厂舵机安装评审和爆炸图：
+原厂舵机替换模型（`hx-oem`，自动读取项目内置的 `mechanical/cad/vendor/HX-08LCM.stp`，无需手动设置 `HX08_STEP`）：
 
 - **Linux / macOS (Bash)：**
   ```bash
-  export HX08_STEP="/home/kkmatrix/具身智能/WonderDuck/4 硬件资料/HX-08LCM双轴磁编码舵机/HX-08LCM双轴磁编码舵机/3 舵机通信协议手册及图纸/图纸/HX-08LCM舵机.stp"
+  HX08_OEM=1 .venv/bin/python mechanical/src/build.py
+  ```
+- **Windows (PowerShell)：**
+  ```powershell
+  Remove-Item Env:PREVIEW, Env:HX08_FIT, Env:HX08_STEP -ErrorAction SilentlyContinue
+  $env:HX08_OEM = "1"
+  .\.venv\Scripts\python.exe mechanical\src\build.py
+  ```
+
+原厂舵机安装评审和左前腿爆炸图（`hx-fit`，同样默认使用内置 `mechanical/cad/vendor/HX-08LCM.stp`，如需覆盖可另设 `HX08_STEP`）：
+
+- **Linux / macOS (Bash)：**
+  ```bash
   HX08_FIT=1 .venv/bin/python mechanical/src/build.py
   ```
 - **Windows (PowerShell)：**
   ```powershell
-  $env:HX08_STEP = "C:\path\to\HX-08LCM舵机.stp"
+  Remove-Item Env:PREVIEW, Env:HX08_OEM, Env:HX08_STEP -ErrorAction SilentlyContinue
   $env:HX08_FIT = "1"
   .\.venv\Scripts\python.exe mechanical\src\build.py
   ```

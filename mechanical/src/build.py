@@ -10,10 +10,23 @@ SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
 VIEWER = ROOT / 'viewer'
 OUT = ROOT / 'build'
+DEFAULT_HX08_STEP = ROOT / 'cad' / 'vendor' / 'HX-08LCM.stp'
+fit = bool(os.getenv('HX08_FIT'))
+oem_flag = bool(os.getenv('HX08_OEM'))
 oem = os.getenv('HX08_STEP')
-fit = bool(os.getenv("HX08_FIT"))
-if fit and not oem:
-    raise ValueError("HX08_FIT requires HX08_STEP")
+if oem and oem.strip().lower() in ('1', 'true', 'auto'):
+    oem = None
+    oem_flag = True
+if (fit or oem_flag) and not oem:
+    if not DEFAULT_HX08_STEP.is_file():
+        raise FileNotFoundError(
+            f'Bundled HX-08LCM STEP not found at {DEFAULT_HX08_STEP}; set HX08_STEP to override'
+        )
+    oem = str(DEFAULT_HX08_STEP)
+elif oem and not Path(oem).is_file():
+    raise FileNotFoundError(
+        f'HX08_STEP not found: {oem} (bundled default: {DEFAULT_HX08_STEP})'
+    )
 mounts = []
 if oem:
     OUT = OUT / ('hx-fit' if fit else 'hx-oem')

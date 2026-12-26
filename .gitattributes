@@ -1,2 +1,2 @@
-*.step -text -diff -merge
-*.min.js -text -diff
+*.stp binary
+*.step binary
