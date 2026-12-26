@@ -46,8 +46,8 @@ HX08_FIT=1 .venv/bin/python mechanical/src/build.py
 | 4 | Knee interface | M6 shoulder screw with Ø8 shoulder | Candidate; verify thread and length |
 | 5 | Front shin links | 3 mm plate, twin side plates | Layout geometry |
 | 6 | Wheel axle | M8 shoulder screw with Ø10 shoulder | Candidate; verify hub and bearing stack |
-| 7 | Servo ear fasteners | M2×6 low-head screw | Candidate; verify insert thread and depth |
-| 8 | Horn fasteners | M2×? low-head screw | Length and thread engagement unconfirmed |
+| 7 | Servo ear fasteners | `M2×6` low-head screw（旋入 1.25 mm / 嵌件厚 2.0 mm） | M2 thread confirmed by HX-08LCM manual; verify pull-out & batch fit |
+| 8 | Horn fasteners | `M2×4`（2 mm 叉板）/ `M2×5`（3 mm 上臂）/ `M2×8`（6.5 mm 小腿+隔环）；中心锁紧 `M2.3×4` | M2 & M2.3×4 confirmed by HX-08LCM manual; verify spline 0° phase |
 | 9 | Wheel bearing | `6000-2RS`, 10 × 26 × 8 mm envelope | Layout envelope; verify actual bearing |
 | 10 | Wheel motor | Current parametric envelope | Motor model and connector unconfirmed |
 

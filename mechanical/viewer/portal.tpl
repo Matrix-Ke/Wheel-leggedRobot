@@ -9,11 +9,11 @@
 <main>
 <header><b>FENRIR / MECHANICAL MODEL HUB</b><h1>机械模型总入口</h1><p>从这里进入总体布局、原厂 HX-08LCM、安装评审、左前腿爆炸图和 Fenrir V2 快照。无需逐个打开子目录。</p></header>
 <section class="grid">
-<article class="card primary"><span class="tag">DEFAULT LAYOUT</span><h2>总体布局与硬件包络</h2><p>参数化舵机、电池、主控、轮端电机、相机、8×8 深度 ToF 和五种姿态。</p><a class="open" href="layout.html">打开总体布局</a></article>
-<article class="card"><span class="tag">OEM SERVO REPLACEMENT</span><h2>原厂 HX-08LCM 舵机替换</h2><p>仅将当前结构中的简化舵机替换为用户提供的原厂 HX-08LCM STEP，机身和轮腿仍是 Fenrir 当前结构。</p><a class="open" href="hx-oem/index.html">打开原厂舵机替换模型</a></article>
-<article class="card primary"><span class="tag">INSTALLATION REVIEW</span><h2>HX-08LCM 安装评审</h2><p>原厂舵机、闭孔固定座、行程限制和当前 Fenrir 结构的安装评审。</p><a class="open" href="hx-fit/index.html">打开安装评审</a></article>
-<article class="card primary"><span class="tag">EXPLODED VIEW</span><h2>左前腿爆炸图</h2><p>单独展开左前腿，查看舵机、连杆、膝接口、轮端和候选螺丝规格。</p><a class="open" href="hx-fit/index.html#explode">打开左前腿爆炸图</a></article>
-<article class="card"><span class="tag">ARCHIVE</span><h2>Fenrir V2 快照</h2><p>保留的旧版离线网页和静态模型，仅用于回看 V2，不代表当前布局。</p><a class="open" href="../fenrir/Fenrir.html">打开 V2 快照</a></article>
+<article class="card primary"><span class="tag">01 / DEFAULT LAYOUT</span><h2>总体布局与硬件包络</h2><p>参数化舵机、电池、主控、轮端电机、相机、8×8 深度 ToF 和五种姿态。</p><a class="open" href="layout.html">打开总体布局</a></article>
+<article class="card"><span class="tag">02 / OEM SERVO REPLACEMENT</span><h2>原厂 HX-08LCM 舵机替换</h2><p>仅将当前结构中的简化舵机替换为用户提供的原厂 HX-08LCM STEP，机身和轮腿仍是 Fenrir 当前结构。</p><a class="open" href="hx-oem/index.html">打开原厂舵机替换模型</a></article>
+<article class="card primary"><span class="tag">03 / INSTALLATION REVIEW</span><h2>HX-08LCM 安装评审</h2><p>原厂舵机、闭孔固定座、行程限制和当前 Fenrir 结构的安装评审。</p><a class="open" href="hx-fit/index.html">打开安装评审</a></article>
+<article class="card primary"><span class="tag">04 / EXPLODED VIEW</span><h2>左前腿爆炸图</h2><p>单独展开左前腿，查看舵机、连杆、膝接口、轮端和候选螺丝规格。</p><a class="open" href="hx-fit/index.html#explode">打开左前腿爆炸图</a></article>
+<article class="card"><span class="tag">05 / ARCHIVE</span><h2>Fenrir V2 快照</h2><p>保留的旧版离线网页和静态模型，仅用于回看 V2，不代表当前布局。</p><a class="open" href="../fenrir/Fenrir.html">打开 V2 快照</a></article>
 </section>
 <div class="meta"><strong>生成说明</strong><br>总体布局：<code>PREVIEW=1 .venv/bin/python mechanical/src/build.py</code><br>HX 评审：设置 <code>HX08_STEP</code> 后运行 <code>HX08_FIT=1 .venv/bin/python mechanical/src/build.py</code>。生成一次后可以反复打开这些网页。</div>
 <small>网页是布局和结构评审工具，不是加工放行图纸；带 Candidate 的螺丝规格必须以实物螺纹、有效长度和装配试验复核。</small>

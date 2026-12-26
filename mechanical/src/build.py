@@ -58,9 +58,13 @@ case,discs=hx08.envelope(S)
 upper_sep,shin_sep=hx08.stack(P)
 adapters=hx08.knee_adapters(P)
 bracketEnvelope=S.get('bracket',{}).get('size',[36.3,20,18])
-cableLength=S.get('cableLengthMm',85)
-cableRadius=S.get('cableEnvelopeDiameterMm',4.0)/2
-cableEnvelope=cq.Solid.makeCylinder(cableRadius,cableLength,cq.Vector(0,W/2,0),cq.Vector(0,1,0))
+conn=S.get('connector',{'ports':[[1.54,6.0,-6.9],[1.54,-6.0,-6.9]],'opening':[5.7,3.3],'plugBendProjectionMm':9.5})
+proj=conn.get('plugBendProjectionMm',9.5)
+ow,oh=conn.get('opening',[5.7,3.3])
+cableEnvelope=cq.Compound.makeCompound([
+    cq.Solid.makeBox(ow,proj,oh,cq.Vector(px-ow/2,py if py>0 else py-proj,pz-oh/2))
+    for px,py,pz in conn['ports']
+])
 servoParts=[('HX08LCM',case,black),('HX08LCM_bracket_envelope',box(*bracketEnvelope),'9aa7b0'),('HX08LCM_cable_envelope',cableEnvelope,'23cee9')]
 servoParts.extend(('horn',disc,orange) for disc in discs)
 def servo(g,pos,rot,out):
@@ -170,18 +174,18 @@ for x,z in [(-X,4),(-44,27),(45,44),(X,4),(-35,-10),(48,-10)]:
     if fit and z==-10:z=-13
     rail('body',(x,-end,z),(x,end,z),3,black)
 add('body','tray',box(154,40,2),silver,(0,0,-9))
-battery=HARD.get('battery',{'size':[70,35,21],'position':[-38,0,2.5]})
-controller=HARD.get('controller',{'size':[65,36,4],'position':[40,0,1]})
+battery=HARD.get('battery',{'size':[65.0,36.0,18.0],'position':[-39.0,0.0,2.0]})
+controller=HARD.get('controller',{'size':[69.5,35.0,22.0],'position':[36.0,0.0,4.0]})
+power_board=HARD.get('powerBoard',{'size':[61.4,50.5,23.1],'position':[-18.0,0.0,57.5]})
 add('body','battery_envelope',box(*battery['size']),black,battery['position'])
-for x in (-60,-16):add('body','strap',box(5,36,1),orange,(x,0,13.5))
+strap_z=battery['position'][2]+battery['size'][2]/2+0.6
+for x in (-58,-20):add('body','strap',box(5,battery['size'][1],1),orange,(x,0,strap_z))
 add('body','controller_envelope',box(*controller['size']),'176952',controller['position'])
-add('body','sink',box(28,26,7),black,(39,0,10.5))
-add('body','imu',box(13,12,3),'176952',(0,0,17))
+deck_z=44
 for s in (-1,1):
-    for x in (-35,-1):rail('body',(x,20*s,24),(x,20*s,43 if fit else 35),2,black)
-add('body','lidar_base',box(44,49,2),silver,(-18,0,44 if fit else 36))
-for r,h,z,c in [(19,8,31,black),(18,3,36.5,cyan),(19,22,49,rubber)]:
-    add('body','lidar',ring(r,h),c,(-18,0,z+(18 if fit else 10)))
+    for x in (-35,-1):rail('body',(x,20*s,24),(x,20*s,deck_z-1),2,black)
+add('body','pwr_base',box(62,51,2),silver,(-18,0,deck_z))
+add('body','powerBoard_envelope',box(*power_board['size']),'e09b2d',power_board['position'])
 # Front points +X. Roll servo bridges to pitch via two rotating side cheeks.
 for f in (1,-1):
   for s in (1,-1):
@@ -347,7 +351,8 @@ for g,n,obj,c in parts:
     points,tri=obj.tessellate(.12,.25)
     meshes.append([g,n,c,[round(x,3) for pt in points for x in pt.toTuple()],[i for t in tri for i in t]])
 html=(VIEWER / 'viewer.tpl').read_text()
-for key,data in [('LIB',(VIEWER / 'vendor' / 'three.min.js').read_text()),('RIG',(SRC / 'rig.js').read_text()),('DATA',json.dumps(meshes,separators=(',',':'))),('PARAM',json.dumps(P)),('LAYOUT',json.dumps(layout,separators=(',',':')))]:
+hubLink='../index.html' if oem else 'index.html'
+for key,data in [('LIB',(VIEWER / 'vendor' / 'three.min.js').read_text()),('RIG',(SRC / 'rig.js').read_text()),('DATA',json.dumps(meshes,separators=(',',':'))),('PARAM',json.dumps(P)),('LAYOUT',json.dumps(layout,separators=(',',':'))),('HUB',hubLink)]:
     html=html.replace('@@'+key+'@@',data)
 # The root output is a single navigation hub. Keep the coarse model as a
 # named page so every generated view has one discoverable entry point.

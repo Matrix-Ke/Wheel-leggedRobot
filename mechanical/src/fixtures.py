@@ -135,8 +135,11 @@ def install(p,mounts,add):
             side=1 if child[1]=='L' else -1
             thick=t if kind in ('upper','lower') else 2
             depth=thick+(gap if kind=='lower' else 0)
+            # Standard M2 lengths verified against OEM STEP horns (2.16 / 3.01 mm):
+            # M2x4 (2 mm fork), M2x5 (3 mm upper), M2x8 (6.5 mm shin+spacer).
+            engage=1.5 if kind=='lower' else 2.0
             for pt in holes(p,axis):
-                put('horn_pin',screw(f,axis,pt,k,face+depth,depth+1.5),STEEL)
+                put('horn_pin',screw(f,axis,pt,k,face+depth,depth+engage),STEEL)
             at=[0]*3
             at[axis]=k*(face+thick/2)
             if kind=='lower':

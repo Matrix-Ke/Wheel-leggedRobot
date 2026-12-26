@@ -8,16 +8,17 @@
 
 | Component | Envelope (mm) | Local position / rule | Status |
 |---|---:|---|---|
-| HX-08LCM servo | 壳体主要区段 23 × 13.3 × 27.5，耳宽 20，总跨 38.37 | 双侧盘面 ±17.16 | [STEP 名义值](hardware-measurement-gaps.md) |
+| HX-08LCM servo | 壳体主要区段 23 × 13.3 × 27.5，耳宽 20，总跨 38.37 | 双侧盘面 ±17.16，25T 金属齿，M2 耳/盘螺纹 | [WonderDuck STEP + 手册](hardware-measurement-gaps.md) |
 | HX-08LCM U-bracket | Large option 36.3 × 20 × 18; small option 23.8 × 19.9 × 8.8 | Optional mounting envelope shown with each servo | Reserved |
-| HX-08LCM servo cable | 85 mm length; 4 mm diameter is a temporary clearance placeholder | Cable length follows the official packing-list image; exit direction remains local `+Y` placeholder | Reserved |
-| Battery | 70 × 35 × 21 | Body tray, center `(-38, 0, 2.5)` | Reserved |
-| Main controller | 65 × 36 × 4 | Body tray, center `(40, 0, 1)` | Reserved |
-| Wheel motor | 12 × 32 × 12 | 每条小腿内侧，随板间距调整 | Reserved |
-| Main camera | 28 × 24 × 18 | Head, center `(44, 0, -3)`; FOV `80°` | Reserved |
-| 8×8 depth ToF | 14 × 20 × 8 | Head, center `(68, 0, 4)`; FOV `60°` | Reserved |
+| HX-08LCM servo cable | 双侧 `±Y` MX1.25 3P 母座，单侧 `5.7 × 9.5 × 3.3` 插头+弯折净空，原配线长 85 mm | 中心 `(1.54, ±6.00, -6.90)`，后髋侧摆走朝上口 | [WonderDuck 手册 + STEP](hardware-measurement-gaps.md) |
+| Battery (`7.4V 2200mAh 10C`) | `65.0 × 36.0 × 18.0`（~0.11 kg，XT30） | Body tray, center `(-39, 0, 2.0)` | WonderDuck-confirmed |
+| Main controller (`RK3566 + EXP`) | `69.5 × 35.0 × 22.0`（~0.055 kg，4×Ø3.2 孔距 `63.5 × 29.0`） | Body tray, center `(36, 0, 4.0)` | WonderDuck-confirmed |
+| Power board (`Wonderduck-PWR V1.0`) | `61.4 × 50.5 × 23.1`（~0.045 kg，AT32 + 背部 IMU + DC-DC 5V + 9 路舵机口） | Upper deck, center `(-18, 0, 57.5)` | WonderDuck-confirmed |
+| Wheel motor | `12 × 32 × 12` | 每条小腿内侧，随板间距调整 | Placeholder（WonderDuck 无轮电机） |
+| Main camera (`IMX219 8MP`) | `17.2 × 25.1 × 24.1` | Head, center `(48, 0, -1.0)`; HFOV `62°` | WonderDuck-confirmed |
+| 8×8 depth ToF (`VL53L8CX/L5CX`) | `3.0 × 20.0 × 11.0` | Head, center `(64, 0, 5.5)`; FOV `45° × 45°` | WonderDuck-confirmed |
 
-`layout_check.py` 当前检查以下项目：舵机总数、电池和主控是否落在车身托盘 XY 范围内、电池与主控间距、相机与 ToF 间距、ToF 是否位于相机前方，以及传感器量程是否为正值。
+`layout_check.py` 当前检查以下项目：舵机总数、电池和主控是否落在车身托盘 XY 范围内、电池与主控间距、上层电源板与下层电池/主控间距、相机与 ToF 间距、ToF 是否位于相机前方、传感器量程与视场，以及双侧 MX1.25 3P 线束参数。
 
 ## 舵机叠层调整（2026-12-23）
 

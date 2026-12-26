@@ -10,12 +10,13 @@
 
 | Parameter | Current assumption | Evidence status | Required confirmation |
 |---|---:|---|---|
-| 双端轴线、耳片、舵盘 | 见 1.2 | 已核对用户提供的 STEP | 待核对实物批次、螺纹、公差及装配方向 |
-| 中心接口及花键 | 凸台按 Ø7 包络 | 两侧内孔有不同台阶 | 实测花键、锁紧件及有效啮合长度 |
-| Connector envelope | Unknown | Official packing-list image confirms an 85 mm servo cable but not the plug dimensions | Measure plug length, width, height and minimum bend radius |
-| Servo cable length | 85 mm | Confirmed in official packing-list image | Confirm whether 85 mm is the supplied cable length for the purchased batch |
-| Cable exit direction | Unknown | Product images are insufficient for a clearance envelope | Provide cable exit side, connector orientation and bend direction |
-| Cable bend radius | Unknown | No cable/connector drawing found | Measure minimum bend radius under the intended routing constraint |
+| 双端轴线、耳片、舵盘 | 见 1.2 | WonderDuck-confirmed（STEP 名义值，2026-12-23） | 待核对实物批次公差及装配方向 |
+| 耳片嵌件与舵盘螺纹 | `M2` 机丝（官方配 `M2×3` 圆头×16）；中心锁紧 `M2.3×4` 圆头×1；25T 金属齿 | WonderDuck-confirmed（手册 §1.4 & §2，2026-12-25） | 实测嵌件抗拔与紧固力矩；手册 §1.3 0° 示意为 `+` 排布而 STEP 为 45° 对角，装机前核对花键相位 |
+| 中心接口及花键 | 25T 花键 + `M2.3×4` 中心锁紧螺钉；凸台按 Ø7 包络 | WonderDuck-confirmed（齿数与中心螺钉，2026-12-25） | 实测花键配合公差、副盘承载能力及有效啮合长度 |
+| Connector envelope | 双侧 **MX1.25 3P** 母座，开口 `5.70 × 3.30 mm`；单侧插头+弯折预留 `9.5 mm` | WonderDuck-confirmed（手册 §2 + STEP solids 17–24，2026-12-25） | 手册 §1.3 图示（`SIG/VIN/GND`）与下表（`GND/VIN/SIG`）左右相反，且 STEP 针距为 `1.50 mm`；上电与加工前须实测插头外壳及线序 |
+| Servo cable length | 85 mm（MX1.25 3P 对接线） | WonderDuck-confirmed（手册 §1.4 & §2，2026-12-25） | 85 mm 足够侧摆→髋俯仰及颈部串联；髋→膝（64 mm）接近上限，机身电源板→四髋（85–110 mm）需加长 MX1.25 3P 线束 |
+| Cable exit direction | 双侧 `±Y` 串联出线，中心 `(1.54, ±6.00, -6.90)` mm（壳体下段 `±Y` 凹槽内） | WonderDuck-confirmed（手册 §1.3 图 + STEP solids 17–24，2026-12-25） | FCL 复核 `HLroll` 朝下（`-Z`）口在警觉姿态靠近轮电机包络，后髋侧摆总线统一走朝上（`+Z`）口 |
+| Cable bend radius | 按插头外伸 `4.5 mm` + 弯折 `5.0 mm`（合计 `9.5 mm`）做净空筛选 | Layout assumption（待实物复核） | 实测 MX1.25 3P 线缆在 90° 走线下的最小弯折半径 |
 | Servo body corner radii | Placeholder | Public drawing does not specify all radii | Measure or provide CAD drawing before tight nesting |
 | Large U-shaped bracket envelope | 36.3 × 20 × 18 mm | Confirmed in official bracket drawing; sheet thickness is 1.0 mm | Confirm the bracket variant supplied with the purchased servo |
 | U-bracket mounting holes | Ø2.2 mm; one shown 10.0 mm pattern dimension | Confirmed in official bracket drawing, but full datum/tolerance is not shown | Confirm hole center coordinates and tolerance on the received bracket |
@@ -52,21 +53,39 @@ Hiwonder 的 `wonderduck_hardware` 仓库公开了 45 个 WonderDuck 结构件 S
 | 座与骨架 | 试排双侧紧固、连接桥和一体端座，候选 M2，通孔 Ø2.2 | 复核沉头或低头规格、装配工具路径、倒角、有效边距、防松和强度 |
 | 运动 | 按预览八个控制量和五姿态筛选 | 舵机实物零位、机械及固件限位、线缆弯曲与插拔包络、弹性挠度均待确认。未将 360° 编码范围当装机行程 |
 
+### 1.4 WonderDuck 整机硬件资料核对（2026-12-25）
+
+用户确认本机全部通用硬件均基于本地 WonderDuck 套件（`/home/kkmatrix/具身智能/WonderDuck/`）。本次核对了以下官方来源：
+
+- `1.教程资料/1 使用手册.pdf`（§1.6 硬件组成）与 `附录/头部SD卡更换教程.pdf`；
+- `4 硬件资料/SCH_Wonderduck-EXP_V1.0(1).pdf` 与 `Wonderduck-PWR_V.0.pdf`；
+- `4 硬件资料/HX-08LCM双轴磁编码舵机/.../1.HX-08LCM磁编码总线舵机使用手册.pdf`、`HX-08LCM基本参数.xlsx`、`HX-08LCM舵机.stp`；
+- `3 源码资料/wonderduck-main.zip`（`mediad/src/camera.rs`、`kinematics/src/tof.rs`、`tof/src/sensor.rs`、`robotd/assets/identified-robot.xml`）；
+- `2 软件工具/5 模型训练工程包/wonderduck_rl/.../wonderduck/meshes/`（`p_trunk_base_06/11.obj`、`p_head_roll_02/03/10/11/12.obj`）。
+
+核对结论：
+
+1. **HX-08LCM 紧固件**：官方清单配 `M2×3` 圆头机械螺丝 ×16（面向 1 mm 官方支架）及 `M2.3×4` 中心锁紧螺钉 ×1，确认耳片嵌件（厚 2.0 mm）与双侧金属舵盘（主盘 2.16 mm / 副盘 3.01 mm）均为 **M2 机丝**。按 Fenrir `hx-fit` 夹持厚度，调整为标准商业长度：耳座 `M2×6`（旋入 1.25 mm）、2 mm 叉板舵盘 `M2×4`（旋入 2.0 mm）、3 mm 上臂舵盘 `M2×5`（旋入 2.0 mm）、6.5 mm 小腿+隔环舵盘 `M2×8`（旋入 1.5 mm）；CadQuery 实体求交确认与原厂舵机壳体交叠体积均为 `0.000 mm³`。
+2. **HX-08LCM 接口与走线**：双侧 `±Y` 为 **MX1.25 3P** 串联母座，中心 `(1.54, ±6.00, -6.90)` mm，与 `hx-fit` 闭孔座（`X ≥ 12.16 mm`）净距 `7.77 mm`。按单侧 `9.5 mm` 插头+弯折净空复核五姿态，29/30 端口无碰撞，仅 `HLroll` 朝下（`-Z`）端口在警觉姿态靠近 `HLlower.wheelMotor_envelope`，故后髋侧摆总线统一走朝上（`+Z`）端口。
+3. **电子件与传感器**：电池、RK3566+EXP 主控叠层、Wonderduck-PWR 电源板、IMX219 8MP 相机（62° HFOV）和 VL53L8CX/L5CX 8×8 ToF（45°×45° FOV）均已由 WonderDuck 官方文档、原理图与 CAD 网格确认并同步至 `params.json` 和网页预览。
+4. **未包含在 WonderDuck 中的部件**：WonderDuck 为双足机器鸭，不含轮端驱动电机和车轮轴承；`wheelMotor`、`6000-2RS` 与轮毂叠层仍为占位包络，须待用户提供轮端电机与轮毂选型后再更新。
+
 ## 2. 其他硬件包络
 
-这些项目目前只是总体布局占位值；网络搜索没有得到足以用于加工的确定型号或尺寸。
+以下表格汇总 WonderDuck 核对后的已确认尺寸及剩余待实测/待选型项。
 
-**Table 2 — Other hardware measurement gaps**
+**Table 2 — Other hardware status and measurement gaps**
 
-| Component | Current placeholder | Required user input |
-|---|---|---|
-| Wheel motor | `12 × 32 × 12 mm` envelope | Exact motor model, body dimensions, shaft diameter, shaft length and connector envelope |
-| Wheel hub / bearing stack | `6000-2RS` envelope | Actual bearing model, wheel hub drawing and axle shoulder dimensions |
-| Main controller | `65 × 36 × 4 mm` envelope | Exact controller board model, connector positions and mounting-hole drawing |
-| Battery | `70 × 35 × 21 mm` envelope | Actual battery dimensions, cable exit and retention method |
-| Camera | `28 × 24 × 18 mm` envelope | Exact camera model, lens protrusion, connector and FOV |
-| 8×8 depth ToF | `14 × 20 × 8 mm` envelope | Exact module model, optical window, connector and FOV |
-| DC/DC and power protection | Not modelled | Module dimensions, heat dissipation and cable routing |
+| Component | Model & current envelope | Evidence status | Remaining confirmation |
+|---|---|---|---|
+| Battery | WonderDuck `7.4V 2200mAh 10C` 2S LiPo，`65.0 × 36.0 × 18.0 mm`，约 `0.11 kg`，XT30 接口 | WonderDuck-confirmed（手册 §1.6 + `p_trunk_base_06.obj` + `Wonderduck-PWR_V.0.pdf`，2026-12-25） | 复核出线端弯折空间及 8.4V 2A `DC5.5×2.5` 充电口操作空间 |
+| Main controller | `Hiwonder RK3566 Core_Board` + `Wonderduck-EXP V1.0` 叠层，双板各 `69.5 × 35.0 × 1.6 mm`，4×Ø3.2 安装孔距 `63.5 × 29.0 mm`，12.3 mm 尼龙柱叠高，总包络 `69.5 × 35.0 × 22.0 mm`，约 `0.055 kg` | WonderDuck-confirmed（手册 §1.6 + SD 卡教程 + `SCH_Wonderduck-EXP_V1.0` + `p_head_roll_10/11.obj`，2026-12-25） | 复核扩展板顶部插接后的实际高度，以及主控置于机身托盘时头部相机 MIPI-CSI 排线过颈长度（或改置于头部） |
+| Power / DC-DC / Servo board | `Wonderduck-PWR V1.0`（AT32 控制器 + 背部 SPI IMU + DC-DC 5V + XT30 + DC5.5×2.5 + SW1 + 9 路舵机口），总包络 `61.4 × 50.5 × 23.1 mm`（PCB 主体约 `57.5 × 50.5 mm`），约 `0.045 kg` | WonderDuck-confirmed（手册 §1.6 + `Wonderduck-PWR_V.0.pdf` + `p_trunk_base_11.obj`，2026-12-25） | 实测电源板 PCB 固定孔坐标并设计 Fenrir 上层支架板安装孔与开关/充电口开窗 |
+| Camera | WonderDuck `IMX219` 800W 像素模组 + ~3.05 mm M12 镜头，`17.2 × 25.1 × 24.1 mm`（含镜头深 17.15 mm），HFOV `62°`（标定 62.2°），MIPI-CSI 接口 | WonderDuck-confirmed（手册 §1.6 + `mediad/src/camera.rs` + `p_head_roll_02.obj`，2026-12-25） | 复核 PCB 固定孔坐标、镜头前伸遮挡及过颈 FFC 排线方案 |
+| 8×8 depth ToF | `ST VL53L8CX / VL53L5CX` 8×8 ToF 模组，`3.0 × 20.0 × 11.0 mm`（两孔距 `Y=±7.16 mm`），视场 `45° × 45°`，I2C4 接口，标称最远 `4000 mm`（预览锥体 `250 mm`） | WonderDuck-confirmed（手册 §1.6 + `tof/src/sensor.rs` + `kinematics/src/tof.rs` + `p_head_roll_03.obj`，2026-12-25） | 复核保护窗/外壳开孔防串扰距离及 I2C4 过颈线束 |
+| Speaker (optional) | WonderDuck 腔体扬声器，`20.5 × 30.8 × 8.0 mm`，接 `Wonderduck-EXP` `PA_OUT+/PA_OUT-` | WonderDuck-confirmed（手册 §1.6 + `p_head_roll_12.obj`，2026-12-25） | 暂未在 Fenrir 整机占位中布放，需要音效时再指定机身或头部安装位 |
+| Wheel motor | `12 × 32 × 12 mm` envelope | Unconfirmed placeholder（WonderDuck 为双足，无轮电机） | Exact motor model, body dimensions, shaft diameter, shaft length and connector envelope |
+| Wheel hub / bearing stack | `6000-2RS` envelope（`10 × 26 × 8 mm`） | Unconfirmed placeholder（WonderDuck 无车轮） | Actual bearing model, wheel hub drawing and axle shoulder dimensions |
 
 ## 3. 使用规则
 

@@ -35,6 +35,8 @@ PREVIEW=1 .venv/bin/python mechanical/src/build.py
 mechanical/build/index.html
 ```
 
+进入任意模型页面后，右上角的“返回机械模型总入口”可以回到这里。
+
 总入口会集中列出总体布局、原厂舵机、安装评审、左前腿爆炸图和 Fenrir V2 快照。粗布局模型本身位于：
 
 ```text

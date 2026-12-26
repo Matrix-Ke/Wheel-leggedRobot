@@ -27,9 +27,11 @@ def main():
     tray_bounds = box_bounds(tray["size"], tray["position"])
     battery = box_bounds(H["battery"]["size"], H["battery"]["position"])
     controller = box_bounds(H["controller"]["size"], H["controller"]["position"])
+    power_board = box_bounds(H["powerBoard"]["size"], H["powerBoard"]["position"])
     camera = box_bounds(H["camera"]["size"], H["camera"]["position"])
     tof = box_bounds(H["tof8x8"]["size"], H["tof8x8"]["position"])
     servo = P["servo"]
+    conn = servo.get("connector", {})
     checks = [
         check("horn_span", math.isclose(servo["mainTip"] + servo["assistantTip"], servo["span"]),
               "combined end projections match the full axial span"),
@@ -37,13 +39,15 @@ def main():
               and servo["bossD"] < P["manufacturing"]["pivotHoleDiameter"],
               "positive nominal clearance at the adapter, plate and hub"),
         check("servo_count", 15 == 4 * 3 + 3, "4 legs × 3 joints + 3 neck axes"),
-        check("battery_inside_body_tray", all(tray_bounds[i][0] <= battery[i][0] and battery[i][1] <= tray_bounds[i][1] for i in range(2)), "battery XY envelope inside 154 × 40 mm body tray"),
-        check("controller_inside_body_tray", all(tray_bounds[i][0] <= controller[i][0] and controller[i][1] <= tray_bounds[i][1] for i in range(2)), "controller XY envelope inside 154 × 40 mm body tray"),
+        check("battery_inside_body_tray", all(tray_bounds[i][0] <= battery[i][0] and battery[i][1] <= tray_bounds[i][1] for i in range(2)), "WonderDuck 7.4V 2200mAh LiPo XY envelope inside 154 × 40 mm body tray"),
+        check("controller_inside_body_tray", all(tray_bounds[i][0] <= controller[i][0] and controller[i][1] <= tray_bounds[i][1] for i in range(2)), "WonderDuck RK3566+EXP stack XY envelope inside 154 × 40 mm body tray"),
         check("battery_controller_separation", separated(battery, controller, H["clearance_mm"]), f"minimum envelope clearance ≥ {H['clearance_mm']} mm"),
-        check("camera_tof_separation", separated(camera, tof, H["sensorClearanceMm"]), f"camera and 8×8 ToF clearance ≥ {H['sensorClearanceMm']} mm"),
+        check("power_board_clears_lower_bay", separated(power_board, battery, H["clearance_mm"]) and separated(power_board, controller, H["clearance_mm"]), f"Wonderduck-PWR V1.0 clears battery and RK3566+EXP by ≥ {H['clearance_mm']} mm"),
+        check("camera_tof_separation", separated(camera, tof, H["sensorClearanceMm"]), f"IMX219 camera and VL53L8CX/L5CX ToF clearance ≥ {H['sensorClearanceMm']} mm"),
         check("tof_forward_of_camera", tof[0][0] >= camera[0][1] + H["sensorClearanceMm"], "8×8 ToF is forward of the camera with reserved clearance"),
         check("sensor_range_positive", H["camera"]["rangeMm"] > 0 and H["tof8x8"]["rangeMm"] > 0, "both sensor envelopes have positive range"),
-        check("servo_cable_length", P["servo"].get("cableLengthMm", 0) == 85, "official packing-list cable length is 85 mm"),
+        check("servo_cable_length", servo.get("cableLengthMm", 0) == 85, "official HX-08LCM manual cable length is 85 mm"),
+        check("servo_dual_mx125_ports", conn.get("model") == "MX1.25 3P" and len(conn.get("ports", [])) == 2, "dual ±Y MX1.25 3P daisy-chain sockets configured from HX-08LCM manual & STEP"),
     ]
     hard_failures = [item for item in checks if item["hard"] and not item["pass"]]
     result = {
