@@ -13,7 +13,9 @@
 - [机械参数与姿态说明](docs/design/mechanical-design.md)
 - [左前腿爆炸图与紧固件标注](docs/design/left-front-leg-explosion.md)
 - [左前腿有限元与加工细化](docs/design/left-front-leg-analysis.md)
-- [舵机、供电和实测清单](docs/design/hardware.md)
+- [硬件规格与接口参考手册（使用者版）](docs/design/hardware.md)
+- [Agent 硬件规格与建模指南](docs/agent/hardware-modeling-guide.md)（结构化数据：[hardware-spec.json](docs/agent/hardware-spec.json)）
+- [工艺、公差与装配规范](docs/design/manufacturing-and-assembly-spec.md)
 
 ![同一三维模型的蓄势、低伏、抬腿姿态](docs/images/comparison.png)
 
@@ -25,7 +27,8 @@
 |---|---|
 | `README.md` | 项目总览、入口和文件使用说明 |
 | `AGENTS.md` | Git 规范、硬件资料和不确定尺寸记录规则 |
-| `docs/design/` | 机械设计、硬件布局、尺寸假设和分析报告 |
+| `docs/design/` | 机械设计、硬件规格手册、硬件布局、尺寸假设和工艺规范 |
+| `docs/agent/` | 面向 AI Agent 的结构化硬件规格 JSON 与 CAD 建模核对指南 |
 | `docs/images/` | 设计概念图、姿态对比图和结构剖面图 |
 | `docs/appearance-concepts/` | 外观概念网页和构建脚本 |
 | `docs/industrial-design/` | 工业设计参考资料和模型压缩包 |

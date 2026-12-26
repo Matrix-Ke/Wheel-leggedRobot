@@ -250,4 +250,4 @@ Remove-Item Env:PREVIEW, Env:HX08_STEP, Env:HX08_FIT -ErrorAction SilentlyContin
 
 `front_left_detail.py` 和 `fea_topopt.py` 保留给后续承力件和左前腿细化阶段。当前阶段优先修改 `params.json`、包络模型和布局检查，不要过早固化精细零件。
 
-[项目总览](../README.md) · [工艺与装配规范](../docs/design/manufacturing-and-assembly-spec.md) · [左前腿爆炸图](../docs/design/left-front-leg-explosion.md) · [硬件包络约束](../docs/design/hardware-layout.md) · [尺寸不确定项](../docs/design/hardware-measurement-gaps.md) · [机械参数](../docs/design/mechanical-design.md)
+[项目总览](../README.md) · [硬件规格手册](../docs/design/hardware.md) · [Agent 建模指南](../docs/agent/hardware-modeling-guide.md) · [工艺与装配规范](../docs/design/manufacturing-and-assembly-spec.md) · [左前腿爆炸图](../docs/design/left-front-leg-explosion.md) · [硬件包络约束](../docs/design/hardware-layout.md) · [尺寸不确定项](../docs/design/hardware-measurement-gaps.md) · [机械参数](../docs/design/mechanical-design.md)
