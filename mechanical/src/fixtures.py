@@ -78,7 +78,14 @@ def install(p,mounts,add):
         else:
             for j in SIGNS:
                 bridge=bridge.cut(rod(0,[0,base_y,j*7],17,23,.8))
-        return bridge.clean()
+        out=bridge.clean()
+        try:
+            # Deburr/chamfer outer straight edges where geometrically safe (C0.35).
+            ch=cq.Workplane(obj=out).edges().chamfer(.3).val()
+            if ch.isValid(): return ch
+        except Exception:
+            pass
+        return out
 
     @lru_cache(None)
     def plate(kind,side):

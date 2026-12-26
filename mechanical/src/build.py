@@ -1,6 +1,7 @@
 """Run with CadQuery 2.6.1 and Node. All lengths mm."""
 import cadquery as cq
 import hx08
+import wonderduck_parts as wd_parts
 import json, subprocess, math, os, sys
 from pathlib import Path
 from OCP.gp import gp_Trsf
@@ -173,19 +174,24 @@ for x,z in [(-X,4),(-44,27),(45,44),(X,4),(-35,-10),(48,-10)]:
     end=24 if fit else 23
     if fit and z==-10:z=-13
     rail('body',(x,-end,z),(x,end,z),3,black)
-add('body','tray',box(154,40,2),silver,(0,0,-9))
 battery=HARD.get('battery',{'size':[65.0,36.0,18.0],'position':[-39.0,0.0,2.0]})
 controller=HARD.get('controller',{'size':[69.5,35.0,22.0],'position':[36.0,0.0,4.0]})
 power_board=HARD.get('powerBoard',{'size':[61.4,50.5,23.1],'position':[-18.0,0.0,57.5]})
-add('body','battery_envelope',box(*battery['size']),black,battery['position'])
+tray_solid,ctrl_standoffs=wd_parts.body_tray_mount(battery,controller)
+add('body','tray',tray_solid,silver)
+add('body','ctrl_standoffs',ctrl_standoffs,'e8e5dc')
+for pname,pshape,pcol,pat in wd_parts.battery_parts(battery):
+    add('body',pname,pshape,pcol,pat)
 strap_z=battery['position'][2]+battery['size'][2]/2+0.6
 for x in (-58,-20):add('body','strap',box(5,battery['size'][1],1),orange,(x,0,strap_z))
-add('body','controller_envelope',box(*controller['size']),'176952',controller['position'])
+for pname,pshape,pcol,pat in wd_parts.controller_stack_parts(controller):
+    add('body',pname,pshape,pcol,pat)
 deck_z=44
 for s in (-1,1):
     for x in (-35,-1):rail('body',(x,20*s,24),(x,20*s,deck_z-1),2,black)
-add('body','pwr_base',box(62,51,2),silver,(-18,0,deck_z))
-add('body','powerBoard_envelope',box(*power_board['size']),'e09b2d',power_board['position'])
+add('body','pwr_base',wd_parts.pwr_deck_plate(deck_z),silver)
+for pname,pshape,pcol,pat in wd_parts.power_board_parts(power_board):
+    add('body',pname,pshape,pcol,pat)
 # Front points +X. Roll servo bridges to pitch via two rotating side cheeks.
 for f in (1,-1):
   for s in (1,-1):
@@ -303,14 +309,17 @@ for s in (-1,1):
     rail('head',(15,s*19,1),(27,s*19,11),2.5,black)
     if not fit: beam('head',[(6,s*17,14),(-12,s*17,14),(-23,s*15,9)],1.2,orange)
 if not fit: rail('head',(36,-19,0),(36,19,0),3,black)
-camera=HARD.get('camera',{'size':[28,24,18],'position':[44,0,-3],'fovDeg':80,'rangeMm':400})
-tof=HARD.get('tof8x8',{'size':[14,20,8],'position':[68,0,4],'fovDeg':60,'rangeMm':250})
+camera=HARD.get('camera',{'size':[17.2,25.1,24.1],'position':[48.0,0.0,-1.0],'fovDeg':62,'rangeMm':400})
+tof=HARD.get('tof8x8',{'size':[3.0,20.0,11.0],'position':[64.0,0.0,5.5],'fovDeg':45,'rangeMm':250})
 def fov_cone(name,spec,color):
     length=spec['rangeMm']; radius=length*math.tan(math.radians(spec['fovDeg'])/2)
     add('head',name,cq.Solid.makeCone(0,radius,length,cq.Vector(0,0,0),cq.Vector(1,0,0)),color,spec['position'])
-add('head','camera_envelope',box(*camera['size']),'23cee9',camera['position'])
+add('head','head_sensor_mount',wd_parts.head_sensor_bracket(camera,tof),silver)
+for pname,pshape,pcol,pat in wd_parts.camera_parts(camera):
+    add('head',pname,pshape,pcol,pat)
 fov_cone('camera_fov',camera,'23cee9')
-add('head','tof8x8_envelope',box(*tof['size']),'a06cf2',tof['position'])
+for pname,pshape,pcol,pat in wd_parts.tof_parts(tof):
+    add('head',pname,pshape,pcol,pat)
 fov_cone('tof8x8_fov',tof,'a06cf2')
 def assembly(pose):
     asm=cq.Assembly(name='WheeledQuadruped')

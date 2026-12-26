@@ -33,9 +33,9 @@ for(const [id,n,col,vertices,idx,joint] of meshes){
   geo.setAttribute('position',new THREE.Float32BufferAttribute(points,3));geo.setIndex(faces);geo.computeVertexNormals()
   if(joint)originalGeometry[vertices]=geo
  }
- const isEnvelope=n.includes('_envelope'),isFov=n.endsWith('_fov')
+ const isEnvelope=n.includes('_envelope'),isFov=n.endsWith('_fov'),isWd=n.startsWith('wd_')
  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:'#'+col,roughness:.4,metalness:.10,transparent:isEnvelope||isFov,opacity:isFov?.13:.52,depthWrite:!isFov}))
- m.userData.partName=n;m.userData.hardware=isEnvelope||isFov
+ m.userData.partName=n;m.userData.hardware=isEnvelope||isFov||isWd
  if(joint){m.matrixAutoUpdate=false;m.matrix.set(...idx)}
  m.userData.joint=joint
  m.userData.frontLeft=n.startsWith('fix_FL')||(joint||id).startsWith('FL')||(n==='roll_mount' && vertices[0]>0 && vertices[1]>0)
@@ -109,7 +109,7 @@ if(P.oem){
  button('explosion','进入左前腿爆炸图',()=>{exploded=true;leg=true;onlyServos=false;fixtures=false;reset();setHardware(hardwareVisible);setPose(q);$('explosionInfo').textContent=explosionSpec;for(const b of $('scope').children)b.classList.remove('on')})
 }
 const explosionSpec='1  髋/侧摆：HX-08LCM（双侧 ±Y MX1.25 3P）\n2  髋俯仰：HX-08LCM + 上连杆 3 mm\n3  膝接口：M6 肩螺钉，Ø8 肩（候选）\n4  小腿/轮端：M8 肩螺钉，Ø10 肩（候选）\n5  舵机耳片：M2×6 低头螺钉（M2 已确认，旋入 1.25 mm）\n6  舵盘：M2×4 叉板 / M2×5 上臂 / M2×8 小腿+隔环（中心 M2.3×4）\n7  轴承：6000-2RS，10×26×8 mm（占位包络，非 WonderDuck 部件）'
-button('hardware','显示 / 隐藏硬件包络',()=>setHardware(!hardwareVisible))
+button('hardware','显示 / 隐藏外设与包络',()=>setHardware(!hardwareVisible))
 const servo=P.servo, upper=servo.faceOffset+P.manufacturing.linkThickness/2
 $('servoInfo').textContent=`HX-08LCM · WonderDuck 实核参考 mm
 轴偏距 ${servo.axisOffset}　总跨 ${servo.span}　25T

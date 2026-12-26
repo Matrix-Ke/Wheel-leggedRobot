@@ -15,8 +15,8 @@
 | Main controller (`RK3566 + EXP`) | `69.5 × 35.0 × 22.0`（~0.055 kg，4×Ø3.2 孔距 `63.5 × 29.0`） | Body tray, center `(36, 0, 4.0)` | WonderDuck-confirmed |
 | Power board (`Wonderduck-PWR V1.0`) | `61.4 × 50.5 × 23.1`（~0.045 kg，AT32 + 背部 IMU + DC-DC 5V + 9 路舵机口） | Upper deck, center `(-18, 0, 57.5)` | WonderDuck-confirmed |
 | Wheel motor | `12 × 32 × 12` | 每条小腿内侧，随板间距调整 | Placeholder（WonderDuck 无轮电机） |
-| Main camera (`IMX219 8MP`) | `17.2 × 25.1 × 24.1` | Head, center `(48, 0, -1.0)`; HFOV `62°` | WonderDuck-confirmed |
-| 8×8 depth ToF (`VL53L8CX/L5CX`) | `3.0 × 20.0 × 11.0` | Head, center `(64, 0, 5.5)`; FOV `45° × 45°` | WonderDuck-confirmed |
+| Main camera (`IMX219 8MP`) | `17.2 × 25.1 × 24.1`（4×Ø2.2 孔 `Y=±10.5, Z=-10/+4`） | Head, center `(50, 0, -1.0)` + CNC 传感器支架; HFOV `62°` | WonderDuck-confirmed（精细 B-rep） |
+| 8×8 depth ToF (`VL53L8CX/L5CX`) | `3.0 × 20.0 × 11.0`（2×Ø2.2 孔 `Y=±7.16`） | Head, center `(65, 0, 4.5)` + CNC 传感器支架; FOV `45° × 45°` | WonderDuck-confirmed（精细 B-rep） |
 
 `layout_check.py` 当前检查以下项目：舵机总数、电池和主控是否落在车身托盘 XY 范围内、电池与主控间距、上层电源板与下层电池/主控间距、相机与 ToF 间距、ToF 是否位于相机前方、传感器量程与视场，以及双侧 MX1.25 3P 线束参数。
 

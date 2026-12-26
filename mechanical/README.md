@@ -16,6 +16,7 @@
 | `analysis/` | FEA 和拓扑优化工具，不是总体布局默认流程 |
 | `cad/assemblies/` | 当前源码生成的整机姿态和腿部装配 |
 | `cad/parts/` | 当前源码生成的单件结构 |
+| `cad/review-parts/` | 试产准备/评审版 CNC 单件 STEP 及清单（非加工放行） |
 | `cad/front-left-detail/` | 左前腿精细草案的零件输出 |
 | `viewer/` | Three.js 网页模板和依赖 |
 | `build/` | 网页和其他生成文件 |
@@ -173,4 +174,4 @@ PREVIEW=1 .venv/bin/python mechanical/src/build.py
 
 `front_left_detail.py` 和 `fea_topopt.py` 保留给后续承力件和左前腿细化阶段。当前阶段优先修改 `params.json`、包络模型和布局检查，不要过早固化精细零件。
 
-[项目总览](../README.md) · [左前腿爆炸图](../docs/design/left-front-leg-explosion.md) · [硬件包络约束](../docs/design/hardware-layout.md) · [尺寸不确定项](../docs/design/hardware-measurement-gaps.md) · [机械参数](../docs/design/mechanical-design.md)
+[项目总览](../README.md) · [工艺与装配规范](../docs/design/manufacturing-and-assembly-spec.md) · [左前腿爆炸图](../docs/design/left-front-leg-explosion.md) · [硬件包络约束](../docs/design/hardware-layout.md) · [尺寸不确定项](../docs/design/hardware-measurement-gaps.md) · [机械参数](../docs/design/mechanical-design.md)

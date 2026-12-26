@@ -211,7 +211,10 @@
     "camera": {
       "model": "WonderDuck IMX219 8MP + 3.05 mm M12 Lens",
       "size": [17.2, 25.1, 24.1],
-      "position": [48.0, 0.0, -1.0],
+      "position": [50.0, 0.0, -1.0],
+      "mountingHolePitchY": 21.0,
+      "mountingHoleZ": [-10.0, 4.0],
+      "mountingHoleDiameter": 2.2,
       "fovDeg": 62,
       "rangeMm": 400,
       "massKg": 0.015,
@@ -220,7 +223,9 @@
     "tof8x8": {
       "model": "ST VL53L8CX / VL53L5CX 8x8 ToF",
       "size": [3.0, 20.0, 11.0],
-      "position": [64.0, 0.0, 5.5],
+      "position": [65.0, 0.0, 4.5],
+      "mountingHolePitchY": 14.32,
+      "mountingHoleDiameter": 2.2,
       "fovDeg": 45,
       "rangeMm": 250,
       "maxSpecRangeMm": 4000,
