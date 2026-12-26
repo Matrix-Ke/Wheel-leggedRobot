@@ -2,6 +2,7 @@
 import cadquery as cq
 import hx08
 import wonderduck_parts as wd_parts
+from previews import refresh_portal
 import json, subprocess, math, os, sys
 from pathlib import Path
 from OCP.gp import gp_Trsf
@@ -401,6 +402,5 @@ if not oem:
     (OUT / 'layout.html').write_text(html,encoding='utf-8')
 else:
     (OUT / 'index.html').write_text(html,encoding='utf-8')
-portal=(VIEWER / 'portal.tpl').read_text(encoding='utf-8')
-(ROOT / 'build' / 'index.html').write_text(portal,encoding='utf-8')
+refresh_portal()
 (OUT / 'poses.json').write_text(json.dumps(states,indent=2),encoding='utf-8')

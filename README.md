@@ -73,37 +73,16 @@
 
 网页预览不需要 CAD 软件。先在仓库根目录执行预览构建（首次运行前请先按下方“从源码重新生成”完成 `.venv` 环境与依赖安装）：
 
-**Linux / macOS (Bash)：**
+**Windows** 下双击 `mechanical\preview.cmd`，成功后会自动打开总入口。也可以在仓库根目录执行一条命令。
 
-```bash
-PREVIEW=1 .venv/bin/python mechanical/src/build.py
-```
+- Windows PowerShell 用 `.\.venv\Scripts\python.exe mechanical\src\previews.py`。
+- Linux / macOS 用 `.venv/bin/python mechanical/src/previews.py`。
 
-**Windows (PowerShell)：**
+一键构建使用内置原厂 STEP，依次生成总体布局、原厂舵机替换和安装评审（含左前腿爆炸图），不导出 STEP。完成后打开 `mechanical/build/index.html`。新克隆的仓库需先生成网页，因为 Git 忽略了 `mechanical/build/`。
 
-```powershell
-$env:PREVIEW = "1"
-.\.venv\Scripts\python.exe mechanical\src\build.py
-```
+每次构建都会检查入口文件，并将缺失或空文件的链接替换为提示。手动删除或移动文件后，在上述 Python 命令末尾加 `--check` 可只刷新入口，再重新加载页面。全部构建或检查发现缺页时返回非零退出码。V2 快照随仓库提供，若缺失请从 Git 恢复 `mechanical/fenrir/Fenrir.html`。
 
-然后用浏览器打开：
-
-```text
-mechanical/build/index.html
-```
-
-也可以启动本地静态服务器：
-
-- **Linux / macOS (Bash)：**
-  ```bash
-  python3 -m http.server 4173 --directory mechanical/build
-  ```
-- **Windows (PowerShell)：**
-  ```powershell
-  .\.venv\Scripts\python.exe -m http.server 4173 --directory mechanical\build
-  ```
-
-再访问 `http://127.0.0.1:4173/index.html`。
+如需通过 HTTP 浏览，在仓库根目录运行 `python -m http.server 4173 --bind 127.0.0.1 --directory mechanical`，再访问 `http://127.0.0.1:4173/build/index.html`。
 
 网页支持：
 
@@ -114,7 +93,7 @@ mechanical/build/index.html
 - 侧栏滑块调整姿态；
 - 显示/隐藏 HX-08LCM、轮端电机、电池、主控、相机、`8×8` 深度 ToF 和线束包络；
 - 查看布局约束检查结果；
-- `#compare` 查看多姿态对比：`mechanical/build/index.html#compare`。
+- `#compare` 查看多姿态对比：`mechanical/build/layout.html#compare`。
 
 ## 如何打开 STEP 文件
 
@@ -154,10 +133,10 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r mechanical/requirements.txt -r mechanical/analysis/requirements.txt
 node mechanical/src/rig.js
 .venv/bin/python mechanical/src/layout_check.py
-PREVIEW=1 .venv/bin/python mechanical/src/build.py
+.venv/bin/python mechanical/src/previews.py
 ```
 
-`PREVIEW=1` 只生成网页和包络预览，不写入整机和单件 STEP。只有总体布局和硬件尺寸已经确认后，才运行完整构建：
+只需总体布局时，可用 `PREVIEW=1 .venv/bin/python mechanical/src/build.py`。只有总体布局和硬件尺寸已经确认后，才运行完整构建：
 
 ```bash
 .venv/bin/python mechanical/src/build.py
@@ -181,17 +160,7 @@ python -m venv .venv                          # 当本机 python 为 3.10~3.12 �
 # 3. 验证运动学与布局约束，并生成网页预览
 node mechanical\src\rig.js
 .\.venv\Scripts\python.exe mechanical\src\layout_check.py
-$env:PREVIEW = "1"
-.\.venv\Scripts\python.exe mechanical\src\build.py
-
-# 4. 生成原厂 HX-08LCM 舵机替换（hx-oem）与安装评审/左前腿爆炸图（hx-fit）
-# 项目已内置 mechanical\cad\vendor\HX-08LCM.stp，无需设置 HX08_STEP
-Remove-Item Env:PREVIEW -ErrorAction SilentlyContinue
-$env:HX08_OEM = "1"
-.\.venv\Scripts\python.exe mechanical\src\build.py
-Remove-Item Env:HX08_OEM -ErrorAction SilentlyContinue
-$env:HX08_FIT = "1"
-.\.venv\Scripts\python.exe mechanical\src\build.py
+.\.venv\Scripts\python.exe mechanical\src\previews.py
 ```
 
 > 若系统未安装全局 Node.js，可在 `.venv` 中安装 `nodejs-wheel-binaries` 并将 `.\.venv\Lib\site-packages\nodejs_wheel\node.exe` 复制到 `.\.venv\Scripts\node.exe` 后激活环境（`.\.venv\Scripts\Activate.ps1`）使用。

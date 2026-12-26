@@ -25,47 +25,18 @@
 
 ## 直接查看网页版模型
 
-在仓库根目录执行：
+首次运行前请按下方“构建与验证”安装依赖。
 
-**Linux / macOS (Bash)：**
+**Windows** 下双击 `mechanical\preview.cmd`，成功后会自动打开总入口。也可以在仓库根目录执行一条命令。
 
-```bash
-PREVIEW=1 .venv/bin/python mechanical/src/build.py
-```
+- Windows PowerShell 用 `.\.venv\Scripts\python.exe mechanical\src\previews.py`。
+- Linux / macOS 用 `.venv/bin/python mechanical/src/previews.py`。
 
-**Windows (PowerShell)：**
+一键构建使用内置原厂 STEP，依次生成总体布局、原厂舵机替换和安装评审（含左前腿爆炸图），不导出 STEP。完成后打开 `mechanical/build/index.html`。新克隆的仓库需先生成网页，因为 Git 忽略了 `mechanical/build/`。
 
-```powershell
-$env:PREVIEW = "1"
-.\.venv\Scripts\python.exe mechanical\src\build.py
-```
+每次构建都会检查入口文件，并将缺失或空文件的链接替换为提示。手动删除或移动文件后，在上述 Python 命令末尾加 `--check` 可只刷新入口，再重新加载页面。全部构建或检查发现缺页时返回非零退出码。V2 快照随仓库提供，若缺失请从 Git 恢复 `mechanical/fenrir/Fenrir.html`。
 
-打开总入口：
-
-```text
-mechanical/build/index.html
-```
-
-进入任意模型页面后，右上角的“返回机械模型总入口”可以回到这里。
-
-总入口会集中列出总体布局、原厂舵机、安装评审、左前腿爆炸图和 Fenrir V2 快照。粗布局模型本身位于：
-
-```text
-mechanical/build/layout.html
-```
-
-若浏览器限制本地脚本，也可以启动静态服务器：
-
-- **Linux / macOS (Bash)：**
-  ```bash
-  python3 -m http.server 4173 --directory mechanical/build
-  ```
-- **Windows (PowerShell)：**
-  ```powershell
-  .\.venv\Scripts\python.exe -m http.server 4173 --directory mechanical\build
-  ```
-
-访问 `http://127.0.0.1:4173/index.html`。
+如需通过 HTTP 浏览，在仓库根目录运行 `python -m http.server 4173 --bind 127.0.0.1 --directory mechanical`，再访问 `http://127.0.0.1:4173/build/index.html`。
 
 网页支持五种姿态、旋转、缩放、姿态滑块、多姿态对比以及硬件包络显示/隐藏。硬件包络包括 HX-08LCM 舵机和支架、电池、主控、轮端电机、相机、`8×8` 深度 ToF、视场锥体和线束占位。
 
