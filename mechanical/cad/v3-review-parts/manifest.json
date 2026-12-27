@@ -1,0 +1,242 @@
+{
+  "releaseStatus": "PRE_PRODUCTION_REVIEW_ONLY",
+  "warning": "Contains nominal-to-measure peripherals (Orin, STM32, 6S, L1/L2, D435i, 7-inch tire). Complete Stage-2 caliper checks in docs/design/v3-hardware-measurement-gaps.md before releasing final CNC drawings.",
+  "uniqueCncParts": 15,
+  "totalCncPiecesFullRobot": 63,
+  "estimatedTotalCncAluminumMassKg": 6.903,
+  "estimatedSingleLegProtoCncMassKg": 1.59,
+  "fastenerAudit": [
+    {
+      "stage": "Stage 1: Leg Offline Subassembly",
+      "fasteners": "4x(8xM3 pitch + 6xM4 pitch-hub + 8xM3 knee + 6xM4 crank + 8xM3 wheel + 6xM4 rim + 6xM4 split-rim) = 192 bolts",
+      "blockedCount": 0
+    },
+    {
+      "stage": "Stage 2: Carbon Truss & Bulkheads",
+      "fasteners": "4x(8xM3 roll stator + 6xM4 roll yoke) + 16xM4 split-clamp + 8xM4 floor = 80 bolts",
+      "blockedCount": 0
+    },
+    {
+      "stage": "Stage 3: Single-Deck Electronics",
+      "fasteners": "4xM2.5 Orin + 4xM3 STM32 + 4xM3 PDB + E-stop nut = 13 fasteners",
+      "blockedCount": 0
+    },
+    {
+      "stage": "Stage 4: Parallel Neck & 2.5D Head",
+      "fasteners": "4xM6 neck pivots + 12xM4 head guard bars + 4xM3 L1/L2 + 2xM3 D435i = 22 fasteners",
+      "blockedCount": 0
+    }
+  ],
+  "parts": [
+    {
+      "part": "hip_bulkhead",
+      "stepFile": "mechanical/cad/v3-review-parts/hip_bulkhead.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D (1 setup)",
+      "bboxMm": [
+        8.0,
+        242.0,
+        108.0
+      ],
+      "unitMassG": 226.0,
+      "qtyFullRobot": 2,
+      "qtySingleLegProto": 1
+    },
+    {
+      "part": "split_clamp_node",
+      "stepFile": "mechanical/cad/v3-review-parts/split_clamp_node.step",
+      "material": "6061-T6",
+      "process": "3-axis 2.5D (2 setups)",
+      "bboxMm": [
+        24.0,
+        24.0,
+        26.0
+      ],
+      "unitMassG": 26.8,
+      "qtyFullRobot": 16,
+      "qtySingleLegProto": 0
+    },
+    {
+      "part": "main_floor_plate",
+      "stepFile": "mechanical/cad/v3-review-parts/main_floor_plate.step",
+      "material": "6061-T6",
+      "process": "3-axis 2.5D (1 setup)",
+      "bboxMm": [
+        396.0,
+        112.0,
+        3.0
+      ],
+      "unitMassG": 264.7,
+      "qtyFullRobot": 1,
+      "qtySingleLegProto": 0
+    },
+    {
+      "part": "roll_output_yoke",
+      "stepFile": "mechanical/cad/v3-review-parts/roll_output_yoke.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D (2 orthogonal setups)",
+      "bboxMm": [
+        103.0,
+        64.0,
+        102.0
+      ],
+      "unitMassG": 219.7,
+      "qtyFullRobot": 4,
+      "qtySingleLegProto": 1
+    },
+    {
+      "part": "hip_dual_housing",
+      "stepFile": "mechanical/cad/v3-review-parts/hip_dual_housing.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D (2 flip + side window)",
+      "bboxMm": [
+        99.0,
+        20.0,
+        99.0
+      ],
+      "unitMassG": 167.3,
+      "qtyFullRobot": 4,
+      "qtySingleLegProto": 1
+    },
+    {
+      "part": "thigh_plate_front",
+      "stepFile": "mechanical/cad/v3-review-parts/thigh_plate_front.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D (1 setup)",
+      "bboxMm": [
+        80.01,
+        4.5,
+        289.5
+      ],
+      "unitMassG": 160.3,
+      "qtyFullRobot": 4,
+      "qtySingleLegProto": 2
+    },
+    {
+      "part": "thigh_plate_rear",
+      "stepFile": "mechanical/cad/v3-review-parts/thigh_plate_rear.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D (1 setup)",
+      "bboxMm": [
+        80.01,
+        4.5,
+        289.5
+      ],
+      "unitMassG": 160.3,
+      "qtyFullRobot": 4,
+      "qtySingleLegProto": 0
+    },
+    {
+      "part": "shin_plate_front",
+      "stepFile": "mechanical/cad/v3-review-parts/shin_plate_front.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D (1 setup)",
+      "bboxMm": [
+        41.97,
+        4.5,
+        266.5
+      ],
+      "unitMassG": 91.5,
+      "qtyFullRobot": 4,
+      "qtySingleLegProto": 2
+    },
+    {
+      "part": "shin_plate_rear",
+      "stepFile": "mechanical/cad/v3-review-parts/shin_plate_rear.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D (1 setup)",
+      "bboxMm": [
+        41.97,
+        4.5,
+        266.5
+      ],
+      "unitMassG": 91.5,
+      "qtyFullRobot": 4,
+      "qtySingleLegProto": 0
+    },
+    {
+      "part": "wheel_stator_flange",
+      "stepFile": "mechanical/cad/v3-review-parts/wheel_stator_flange.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D (2 flip setups)",
+      "bboxMm": [
+        98.0,
+        18.0,
+        98.0
+      ],
+      "unitMassG": 145.6,
+      "qtyFullRobot": 4,
+      "qtySingleLegProto": 1
+    },
+    {
+      "part": "rim_inner_half",
+      "stepFile": "mechanical/cad/v3-review-parts/rim_inner_half.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D / CNC lathe (1 setup)",
+      "bboxMm": [
+        119.0,
+        23.0,
+        119.0
+      ],
+      "unitMassG": 115.5,
+      "qtyFullRobot": 4,
+      "qtySingleLegProto": 1
+    },
+    {
+      "part": "rim_outer_half",
+      "stepFile": "mechanical/cad/v3-review-parts/rim_outer_half.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D (2 flip setups)",
+      "bboxMm": [
+        116.0,
+        25.0,
+        116.0
+      ],
+      "unitMassG": 193.3,
+      "qtyFullRobot": 4,
+      "qtySingleLegProto": 1
+    },
+    {
+      "part": "rim_beadlock_ring",
+      "stepFile": "mechanical/cad/v3-review-parts/rim_beadlock_ring.step",
+      "material": "6061-T6 (Anodized Orange)",
+      "process": "3-axis 2.5D (1 setup)",
+      "bboxMm": [
+        118.8,
+        3.0,
+        118.8
+      ],
+      "unitMassG": 18.8,
+      "qtyFullRobot": 4,
+      "qtySingleLegProto": 1
+    },
+    {
+      "part": "neck_lower_arm",
+      "stepFile": "mechanical/cad/v3-review-parts/neck_lower_arm.step",
+      "material": "7075-T6",
+      "process": "3-axis 2.5D (1 setup)",
+      "bboxMm": [
+        33.67,
+        4.5,
+        201.87
+      ],
+      "unitMassG": 59.5,
+      "qtyFullRobot": 2,
+      "qtySingleLegProto": 0
+    },
+    {
+      "part": "head_side_plate",
+      "stepFile": "mechanical/cad/v3-review-parts/head_side_plate.step",
+      "material": "6061-T6",
+      "process": "3-axis 2.5D (1 setup)",
+      "bboxMm": [
+        98.0,
+        4.5,
+        100.0
+      ],
+      "unitMassG": 91.3,
+      "qtyFullRobot": 2,
+      "qtySingleLegProto": 0
+    }
+  ]
+}

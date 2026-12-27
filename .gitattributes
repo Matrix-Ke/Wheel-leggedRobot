@@ -1,3 +1,6 @@
 *.step -text -diff -merge
 *.stp -text -diff -merge
+*.dxf -text -diff -merge
+*.pdf -text -diff -merge
+*.png -text -diff -merge
 *.min.js -text -diff

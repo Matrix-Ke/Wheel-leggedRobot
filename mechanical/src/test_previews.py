@@ -28,15 +28,18 @@ class PortalTest(unittest.TestCase):
 
             html = check(1)
             self.assertIn('href="layout.html"', html)
-            self.assertEqual(html.count('class="missing"'), 4)
+            self.assertEqual(html.count('class="missing"'), 5)
             self.assertNotIn('href="hx-fit/', html)
             self.assertNotIn('href="hx-oem/', html)
+            self.assertNotIn('href="v3/', html)
             self.assertNotIn('href="../fenrir/', html)
 
             (out / "hx-fit").mkdir()
-            for page in ("hx-fit/index.html", "hx-oem/index.html", "../fenrir/Fenrir.html"):
+            (out / "v3").mkdir()
+            for page in ("hx-fit/index.html", "hx-oem/index.html", "v3/index.html", "../fenrir/Fenrir.html"):
                 (out / page).write_bytes(b"model")
             html = check(0)
-            self.assertEqual(html.count('class="open"'), 5)
+            self.assertEqual(html.count('class="open"'), 6)
             self.assertIn('href="hx-fit/index.html"', html)
             self.assertIn('href="hx-fit/index.html#explode"', html)
+            self.assertIn('href="v3/index.html"', html)

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.0.0",
+  "platform": "Fenrir-V3 (16-DOF QDD Wheel-Legged Robot · 3-Axis 2.5D CNC DFM)",
+  "status": "PRE_PRODUCTION_REVIEW_ONLY",
+  "updatedDate": "2026-12-28",
+  "units": { "length": "mm", "angle": "deg", "mass": "kg", "torque": "N*m" },
+  "coordinateSystem": {
+    "chassis": "+X forward, +Y left, +Z up; origin at geometric center of the 4 hip roll/pitch axes",
+    "goM8010Normalized": "Shift (-92.60, +188.00, -0.36) then rotate Y -90 deg; +Z faces Ø58 output flange, -Z faces rear stator cover with dual XT30(2+2) sockets"
+  },
+  "dfmPolicy": {
+    "machiningProcess": "100% 3-axis 2.5D CNC milling (plus simple 2-side flip ops for dual-motor hip housing & split rim) + commercial 3K carbon fiber tubes + off-the-shelf bearings & fasteners; ZERO 5-axis sculptures, ZERO welds",
+    "materials": {
+      "highLoad": "7075-T6 Aluminum (hip bulkheads, coaxial dual-motor housings, leg plates, wheel rim halves, wheel stator flange)",
+      "generalStruct": "6061-T6 Aluminum (truss split-clamp node blocks, main floor plate, head side frames, sensor brackets)",
+      "trussTubes": "3K pultruded/roll-wrapped Carbon Fiber round tubes (Ø14x12 main chords, Ø10x8 diagonal struts)",
+      "fasteners": "ISO 4762 / ISO 7380 12.9-grade alloy steel or A2-70 stainless (M3/M4) with Loctite 243"
+    },
+    "tolerances": {
+      "general": "ISO 2768-mK",
+      "bearingBores": "H7",
+      "motorSpigot": "H8/g7 slip fit",
+      "clearanceHoles": "M3 -> Ø3.3 mm, M4 -> Ø4.3 mm",
+      "internalCornerRadiusMinMm": 1.5,
+      "minWallThicknessMm": 2.2
+    }
+  },
+  "actuators": {
+    "goM8010_6": {
+      "model": "Unitree GO-M8010-6",
+      "evidenceStatus": "STEP-confirmed",
+      "quantity": 16,
+      "roles": ["4x hip_roll", "4x hip_pitch", "4x knee_coaxial", "4x wheel_hub"],
+      "stepPath": "asset/unitree-go-m8010-6/GO-M8010-6.stp",
+      "stepSha256": "36998e0c86a5ca95c983ed59f781e1f607aabfbac1cd32871d9211327f1d4bed",
+      "outerDiameter": 96.5,
+      "thickness": 42.3,
+      "zMin": -21.15,
+      "zMax": 21.15,
+      "outputFlangeDiameter": 58.0,
+      "outputInnerStepDiameter": 52.0,
+      "outputBolts": { "count": 6, "size": "M4", "pcd": 28.8, "note": "Verify effective thread depth on physical motor" },
+      "statorBolts": { "count": 8, "size": "M3", "pcd": 92.0, "angularSpacingDeg": 45.0, "note": "Verify effective thread depth on physical motor" },
+      "rearConnectors": {
+        "type": "Dual XT30(2+2) daisy-chain (Power + 4Mbps RS485)",
+        "face": "-Z rear cover",
+        "zRange": [-19.15, -13.87],
+        "socketCentersNormalized": [[16.75, 18.93, -16.5], [-15.51, -20.15, -16.5]],
+        "radialRadiusMm": 25.4,
+        "requiredRearPlugAndBendClearanceMm": 18.0
+      },
+      "electrical": { "bus": "RS485 4Mbps", "voltageRangeV": [12.0, 30.0], "recommendedBattery": "6S LiPo (22.2V nom / 25.2V max)" },
+      "performance": { "gearRatio": 6.33, "peakTorqueNm": 23.7, "maxSpeedRadS_24V": 30.0, "unitMassKg": 0.53 }
+    }
+  },
+  "hardware": {
+    "orinNano": {
+      "model": "NVIDIA Jetson Orin Nano 8GB Developer Kit",
+      "evidenceStatus": "nominal-to-measure",
+      "size": [79.0, 100.0, 38.0],
+      "mountingHoles": { "count": 4, "diameter": 2.75, "pattern": [58.0, 86.0], "fastener": "M2.5x10 + 6mm nylon standoff" },
+      "position": [154.0, 0.0, -24.0],
+      "unitMassKg": 0.22
+    },
+    "battery": {
+      "model": "6S LiPo 22.2V 6000mAh >=25C (XT90-S)",
+      "evidenceStatus": "nominal-to-measure",
+      "size": [162.0, 72.0, 50.0],
+      "position": [29.0, 0.0, -21.0],
+      "retention": "CNC floor plate 2x Velcro strap slots + twin 6061-T6 side fence rails",
+      "unitMassKg": 0.92
+    },
+    "stm32h7": {
+      "model": "STM32H7 Cerebellum + 4x 4Mbps RS485 + 1kHz SPI IMU",
+      "evidenceStatus": "nominal-to-measure",
+      "size": [65.0, 85.0, 22.0],
+      "mountingHoles": { "count": 4, "diameter": 3.2, "pattern": [57.0, 77.0], "fastener": "M3x10 + 6mm brass standoff" },
+      "position": [-90.0, 0.0, -32.0],
+      "unitMassKg": 0.085
+    },
+    "pdbDump": {
+      "model": "High-Current PDB + 28.0V Active Brake Dump + Dual DC-DC",
+      "evidenceStatus": "nominal-to-measure",
+      "size": [64.0, 82.0, 28.0],
+      "mountingHoles": { "count": 4, "diameter": 3.2, "pattern": [56.0, 74.0], "fastener": "M3x10 + 6mm brass standoff" },
+      "position": [-160.0, 0.0, -29.0],
+      "unitMassKg": 0.28
+    },
+    "estop": {
+      "model": "22mm Industrial NC Mushroom E-Stop",
+      "evidenceStatus": "nominal-to-measure",
+      "mountingHoleDiameter": 22.2,
+      "position": [-188.0, 0.0, 62.0],
+      "unitMassKg": 0.065
+    },
+    "lidar": {
+      "model": "Unitree L1 / L2 4D Wide-Angle LiDAR",
+      "evidenceStatus": "nominal-to-measure",
+      "diameter": 75.0,
+      "height": 65.0,
+      "mountingHoles": { "count": 4, "size": "M3", "pattern": [36.0, 36.0] },
+      "position": [448.0, 0.0, 24.0],
+      "tiltDeg": -15.0,
+      "unitMassKg": 0.23
+    },
+    "camera": {
+      "model": "Intel RealSense D435i Depth Camera + Twin LED Bars",
+      "evidenceStatus": "nominal-to-measure",
+      "size": [25.0, 90.0, 25.0],
+      "mountingHoles": { "count": 2, "size": "M3", "spacingY": 45.0, "face": "rear" },
+      "position": [468.0, 0.0, 74.0],
+      "fovDeg": 87.0,
+      "rangeMm": 340.0,
+      "unitMassKg": 0.072
+    },
+    "wheelTire": {
+      "model": "7-inch (200x50 / Ø178x50 nom.) Pneumatic Off-Road Tire + Split CNC 7075 Rim",
+      "evidenceStatus": "nominal-to-measure",
+      "diameter": 178.0,
+      "radius": 89.0,
+      "tireWidth": 50.0,
+      "rimOuterDiameter": 116.0,
+      "rimInnerDiameter": 99.0,
+      "splitBolts": { "count": 6, "size": "M4x16", "pcd": 107.0 },
+      "unitTotalMassKg": 0.85,
+      "quantity": 4
+    }
+  },
+  "standardParts": {
+    "carbonMainTube": { "od": 14.0, "id": 12.0, "material": "3K Carbon Fiber" },
+    "carbonStrutTube": { "od": 10.0, "id": 8.0, "material": "3K Carbon Fiber" },
+    "kneeBearing": { "model": "6804-2RS", "od": 32.0, "id": 20.0, "width": 7.0, "quantity": 8 },
+    "rodEndBearing": { "model": "SI6T/K M6 Female Rod-End", "bore": 6.0, "outerDiameter": 20.0, "ballWidth": 9.0, "quantity": 12 }
+  },
+  "kinematicsBaseline": {
+    "hipX": 290.0,
+    "rollY": 70.0,
+    "offset": 128.0,
+    "dualMotorRearTunnelGap": 20.0,
+    "thigh": 232.0,
+    "shin": 232.0,
+    "legThickness": 4.5,
+    "legHalfSpan": 12.0,
+    "wheelCenterYOffset": 54.0,
+    "fourBar": { "crankRadius": 38.0, "rodOffsetY": -17.4, "rodDiameter": 8.0 }
+  },
+  "massBudgetSummaryKg": {
+    "actuators16x": 8.48,
+    "tiresAndRims4xExtra": 1.28,
+    "electronicsAndSensors": 1.872,
+    "cncAluminumAndCarbonFrameEst": 4.45,
+    "fastenersBearingsHarnessEst": 0.72,
+    "totalEstimatedKg": 16.8
+  }
+}

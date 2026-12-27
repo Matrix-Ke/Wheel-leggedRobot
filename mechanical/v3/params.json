@@ -1,0 +1,127 @@
+{
+  "name": "Fenrir-V3 (16-DOF QDD · 3-Axis 2.5D CNC DFM)",
+  "status": "PRE_PRODUCTION_REVIEW_ONLY",
+  "units": { "length": "mm", "angle": "deg", "mass": "kg" },
+  "motor": {
+    "model": "Unitree GO-M8010-6",
+    "stepPath": "asset/unitree-go-m8010-6/GO-M8010-6.stp",
+    "stepSha256": "36998e0c86a5ca95c983ed59f781e1f607aabfbac1cd32871d9211327f1d4bed",
+    "outerDiameter": 96.5,
+    "thickness": 42.3,
+    "outputFlangeDiameter": 58.0,
+    "statorPCD": 92.0,
+    "statorBolts": 8,
+    "outputPCD": 28.8,
+    "outputBolts": 6,
+    "rearConnectorTunnelMinMm": 18.0,
+    "peakTorqueNm": 23.7,
+    "gearRatio": 6.33,
+    "unitMassKg": 0.53,
+    "quantity": 16
+  },
+  "wheel": {
+    "model": "7-inch Pneumatic Tire (Ø178×50) + Split 2-Piece CNC 7075 Rim + Embedded GO-M8010-6",
+    "diameter": 178.0,
+    "radius": 89.0,
+    "tireWidth": 50.0,
+    "rimOuterDiameter": 116.0,
+    "rimInnerDiameter": 99.0,
+    "splitBoltPCD": 107.0,
+    "splitBoltCount": 6,
+    "unitTotalMassKg": 0.85,
+    "quantity": 4
+  },
+  "hipX": 290.0,
+  "rollY": 70.0,
+  "offset": 128.0,
+  "dualMotorRearTunnelGap": 20.0,
+  "thigh": 232.0,
+  "shin": 232.0,
+  "legThickness": 4.5,
+  "legHalfSpan": 12.0,
+  "flangeThickness": 14.0,
+  "wheelCenterYOffset": 54.0,
+  "fourBar": {
+    "crankRadius": 38.0,
+    "rodOffsetY": -17.4,
+    "rodDiameter": 8.0
+  },
+  "chassis": {
+    "bayHalfWidth": 58.0,
+    "railHalfWidth": 64.0,
+    "mainTubeOD": 14.0,
+    "strutTubeOD": 10.0,
+    "halfLength": 310.0,
+    "bellyZ": -52.0,
+    "topZ": 60.0,
+    "floorZ": -49.0,
+    "headFrameX": [410.0, 502.0],
+    "headFrameHalfWidth": 52.0,
+    "noseTipX": 506.0
+  },
+  "profiles": {
+    "frontUpper": [40.0, 17.5, 11.5],
+    "rearUpper": [40.0, 17.5, -11.5],
+    "frontShin": [17.5, 17.0, -9.5],
+    "rearShin": [17.5, 17.0, 9.5]
+  },
+  "electronics": {
+    "orinNano": {
+      "model": "NVIDIA Jetson Orin Nano 8GB DevKit",
+      "status": "nominal-to-measure",
+      "size": [79.0, 100.0, 38.0],
+      "holePattern": [58.0, 86.0],
+      "position": [154.0, 0.0, -24.0]
+    },
+    "battery": {
+      "model": "6S LiPo 22.2V 6000mAh >=25C (XT90-S)",
+      "status": "nominal-to-measure",
+      "size": [162.0, 72.0, 50.0],
+      "position": [29.0, 0.0, -21.0]
+    },
+    "stm32h7": {
+      "model": "STM32H7 Cerebellum + 4x 4Mbps RS485 + 1kHz IMU",
+      "status": "nominal-to-measure",
+      "size": [65.0, 85.0, 22.0],
+      "holePattern": [57.0, 77.0],
+      "position": [-90.0, 0.0, -32.0]
+    },
+    "pdbDump": {
+      "model": "PDB + 28.0V Active Brake Dump + Dual DC-DC",
+      "status": "nominal-to-measure",
+      "size": [64.0, 82.0, 28.0],
+      "holePattern": [56.0, 74.0],
+      "position": [-160.0, 0.0, -29.0]
+    },
+    "estop": {
+      "model": "22mm Industrial NC Mushroom E-Stop",
+      "status": "nominal-to-measure",
+      "position": [-188.0, 0.0, 62.0]
+    },
+    "lidar": {
+      "model": "Unitree L1 / L2 4D Wide-Angle LiDAR",
+      "status": "nominal-to-measure",
+      "diameter": 75.0,
+      "height": 65.0,
+      "holePattern": [36.0, 36.0],
+      "position": [448.0, 0.0, 24.0],
+      "tiltDeg": -15.0
+    },
+    "camera": {
+      "model": "Intel RealSense D435i Depth Camera + Twin LEDs",
+      "status": "nominal-to-measure",
+      "size": [25.0, 90.0, 25.0],
+      "holeSpacingY": 45.0,
+      "position": [468.0, 0.0, 74.0],
+      "fovDeg": 87.0,
+      "rangeMm": 340.0
+    }
+  },
+  "poses": {
+    "prowl": [445, 0, 0, 0, 16],
+    "low":   [315, 0, 0, 0, 20],
+    "step":  [435, 4, 0, 145, 42],
+    "drive": [468, 0, 0, 0, 0],
+    "alert": [455, 7, 0, 0, 24]
+  }
+}

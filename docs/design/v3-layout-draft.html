@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3 16轴轮足平台（GO-M8010-6 + DDSM115）2D 工程布局草图</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e2e8f0;color:#0f172a;font:13px/1.4 system-ui,-apple-system,"Microsoft YaHei",sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;background:#0f172a;color:#f8fafc;border-bottom:1px solid #334155;z-index:10}
+header h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.4px}
+.sep{width:1px;height:20px;background:#334155}
+.layers{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.layers label{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:5px;background:#1e293b;cursor:pointer;user-select:none;font-size:12px;border:1px solid #334155}
+.layers label:hover{border-color:#38bdf8}
+.btns{margin-left:auto;display:flex;gap:6px}
+button{background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:5px;padding:5px 10px;cursor:pointer;font-size:12px}
+button:hover{background:#0e7490;border-color:#0e7490}
+#stage{flex:1;position:relative;overflow:hidden;cursor:grab;background:#cbd5e1}
+#stage.dragging{cursor:grabbing}
+#canvas{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 12px 36px rgba(15,23,42,.24)}
+#hint{position:absolute;left:14px;bottom:12px;padding:5px 10px;border-radius:6px;background:rgba(15,23,42,.82);color:#e2e8f0;font-size:12px;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>V3 工程布局草图审图器（GO-M8010-6 + DDSM115）</h1>
+  <div class="sep"></div>
+  <div class="layers">
+    <label><input type="checkbox" data-layer="layer-frame" checked>机身框架</label>
+    <label><input type="checkbox" data-layer="layer-legs" checked>碳纤腿与四连杆</label>
+    <label><input type="checkbox" data-layer="layer-actuators" checked>原厂 STEP 电机轮廓</label>
+    <label><input type="checkbox" data-layer="layer-electronics" checked>三段电子舱与感知</label>
+    <label><input type="checkbox" data-layer="layer-dims" checked>工程尺寸标注</label>
+    <label><input type="checkbox" data-layer="layer-grid" checked>工程网格</label>
+  </div>
+  <div class="btns">
+    <button id="zoomIn">放大 +</button>
+    <button id="zoomOut">缩小 -</button>
+    <button id="reset">适配窗口</button>
+  </div>
+</header>
+<div id="stage">
+  <div id="canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1880 1180" width="1880" height="1180">
+<defs>
+  <pattern id="engGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+  </pattern>
+  <pattern id="engGridBig" width="100" height="100" patternUnits="userSpaceOnUse">
+    <rect width="100" height="100" fill="url(#engGrid)"/>
+    <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+  </pattern>
+  <marker id="arrS" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill="#0e7490"/>
+  </marker>
+  <marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0e7490"/>
+  </marker>
+  <linearGradient id="fovGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<style>
+  text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
+  .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  .view-title { font-size: 14px; font-weight: 700; fill: #0f172a; letter-spacing: 0.6px; }
+  .view-sub { font-size: 11px; font-weight: 500; fill: #475569; }
+</style>
+<rect width="1880" height="1180" fill="#f8fafc"/>
+<g id="layer-grid"><rect x="18.0" y="18.0" width="1844.0" height="1144.0" fill="url(#engGridBig)" stroke="#334155" stroke-width="2.0"/>
+<line x1="175.4" y1="565.0" x2="914.6" y2="565.0" stroke="#334155" stroke-width="2.0" />
+<line x1="183.8" y1="565.0" x2="176.8" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="198.9" y1="565.0" x2="191.9" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="214.0" y1="565.0" x2="207.0" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="229.2" y1="565.0" x2="222.2" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="244.3" y1="565.0" x2="237.3" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="259.4" y1="565.0" x2="252.4" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="274.5" y1="565.0" x2="267.5" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="289.6" y1="565.0" x2="282.6" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="304.8" y1="565.0" x2="297.8" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="319.9" y1="565.0" x2="312.9" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="335.0" y1="565.0" x2="328.0" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="350.1" y1="565.0" x2="343.1" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="365.2" y1="565.0" x2="358.2" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="380.4" y1="565.0" x2="373.4" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="395.5" y1="565.0" x2="388.5" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="410.6" y1="565.0" x2="403.6" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="425.7" y1="565.0" x2="418.7" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="440.8" y1="565.0" x2="433.8" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="456.0" y1="565.0" x2="449.0" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="471.1" y1="565.0" x2="464.1" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="486.2" y1="565.0" x2="479.2" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="501.3" y1="565.0" x2="494.3" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="516.4" y1="565.0" x2="509.4" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="531.6" y1="565.0" x2="524.6" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="546.7" y1="565.0" x2="539.7" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="561.8" y1="565.0" x2="554.8" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="576.9" y1="565.0" x2="569.9" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="592.0" y1="565.0" x2="585.0" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="607.2" y1="565.0" x2="600.2" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="622.3" y1="565.0" x2="615.3" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="637.4" y1="565.0" x2="630.4" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="652.5" y1="565.0" x2="645.5" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="667.6" y1="565.0" x2="660.6" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="682.8" y1="565.0" x2="675.8" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="697.9" y1="565.0" x2="690.9" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="713.0" y1="565.0" x2="706.0" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="728.1" y1="565.0" x2="721.1" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="743.2" y1="565.0" x2="736.2" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="758.4" y1="565.0" x2="751.4" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="773.5" y1="565.0" x2="766.5" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="788.6" y1="565.0" x2="781.6" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="803.7" y1="565.0" x2="796.7" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="818.8" y1="565.0" x2="811.8" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="834.0" y1="565.0" x2="827.0" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="849.1" y1="565.0" x2="842.1" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="864.2" y1="565.0" x2="857.2" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="879.3" y1="565.0" x2="872.3" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="894.4" y1="565.0" x2="887.4" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="909.6" y1="565.0" x2="902.6" y2="573.0" stroke="#94a3b8" stroke-width="0.8" />
+<line x1="545.0" y1="174.4" x2="545.0" y2="573.4" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="8 4 2 4" />
+<line x1="217.4" y1="304.6" x2="872.6" y2="304.6" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="8 4 2 4" />
+<line x1="1221.4" y1="565.0" x2="1708.6" y2="565.0" stroke="#334155" stroke-width="2.0" />
+<line x1="1465.0" y1="174.4" x2="1465.0" y2="577.0" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="8 4 2 4" />
+<line x1="1221.4" y1="304.6" x2="1708.6" y2="304.6" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="8 4 2 4" />
+<line x1="183.8" y1="922.0" x2="906.2" y2="922.0" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="8 4 2 4" />
+<line x1="545.0" y1="691.0" x2="545.0" y2="1153.0" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="8 4 2 4" />
+<line x1="1115.0" y1="1082.0" x2="1435.0" y2="1082.0" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6 3" /></g>
+<g id="layer-chrome"><rect x="26.0" y="26.0" width="1828.0" height="1128.0" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="26.0" y="26.0" width="1828.0" height="48.0" fill="#0f172a" stroke="none" stroke-width="1.4"/>
+<text x="46.0" y="55.0" font-size="17" fill="#f8fafc" font-weight="700" text-anchor="start">WHEEL-LEGGED ROBOT V3  ·  16-DOF QUASI-DIRECT-DRIVE GENERAL ARRANGEMENT DRAFT</text>
+<text x="1834.0" y="55.0" font-size="12" fill="#94a3b8" font-weight="600" text-anchor="end" class="mono">12× Unitree GO-M8010-6 (Ø96.5×42.3) + 4× Waveshare DDSM115 (Ø100.7×65.5)  |  UNIT: mm  |  REV 0.1</text>
+<rect x="34.0" y="84.0" width="1020.0" height="565.0" fill="none" stroke="#cbd5e1" stroke-width="1.1"/>
+<rect x="1068.0" y="84.0" width="778.0" height="565.0" fill="none" stroke="#cbd5e1" stroke-width="1.1"/>
+<rect x="34.0" y="662.0" width="1020.0" height="484.0" fill="none" stroke="#cbd5e1" stroke-width="1.1"/>
+<rect x="1068.0" y="662.0" width="778.0" height="484.0" fill="none" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="50.0" y="108.0" font-size="14" fill="#0f172a" font-weight="700" text-anchor="start" class="view-title">A. 主侧视图  SIDE ELEVATION (XZ 平面 · O型外扩腿 &gt; &lt;)</text>
+<text x="50.0" y="125.0" font-size="11" fill="#475569" font-weight="500" text-anchor="start" class="view-sub">站立巡航态  髋高 310 mm · 前后髋距 390 mm · 大腿/小腿 210 mm · 机头朝右 (+X)</text>
+<text x="1084.0" y="108.0" font-size="14" fill="#0f172a" font-weight="700" text-anchor="start" class="view-title">B. 正视图  FRONT VIEW (YZ 平面 · 与侧视 Z 轴严格对齐)</text>
+<text x="1084.0" y="125.0" font-size="11" fill="#475569" font-weight="500" text-anchor="start" class="view-sub">外侧悬臂 DDSM115 + 10 mm CNC 法兰 + 实测 15 mm 内轴颈 · 总宽 497 mm</text>
+<text x="50.0" y="686.0" font-size="14" fill="#0f172a" font-weight="700" text-anchor="start" class="view-title">C. 俯视图  TOP PLAN VIEW (XY 平面 · 与侧视 X 轴严格对齐)</text>
+<text x="50.0" y="703.0" font-size="11" fill="#475569" font-weight="500" text-anchor="start" class="view-sub">三段分层机舱 + 4× 外侧悬臂轮毂 + 4+1 路独立 RS485 走线拓扑</text>
+<text x="1084.0" y="686.0" font-size="14" fill="#0f172a" font-weight="700" text-anchor="start" class="view-title">D. 单腿髋部双电机四连杆传动 &amp; 轮端法兰详图  DETAIL A</text>
+<text x="1084.0" y="703.0" font-size="11" fill="#475569" font-weight="500" text-anchor="start" class="view-sub">膝电机上移髋部 (Go2 构型) · 1:1.10 四连杆拉杆 + DDSM115 实测阶梯法兰接口</text>
+<rect x="1530.0" y="720.0" width="298.0" height="186.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" rx="5"/>
+<text x="1545.0" y="737.0" font-size="11.5" fill="#0f172a" font-weight="700" text-anchor="start">DDSM115 轮端安装轴向剖面 (实测 STEP)</text>
+<rect x="1530.0" y="916.0" width="298.0" height="218.0" fill="#ffffff" stroke="#334155" stroke-width="1.4" rx="4"/>
+<rect x="1530.0" y="916.0" width="298.0" height="28.0" fill="#1e293b" stroke="none" stroke-width="1.4" rx="3"/>
+<text x="1542.0" y="935.0" font-size="11.5" fill="#f8fafc" font-weight="700" text-anchor="start">V3 核心实测规格与总体参数栏 (mm / kg)</text>
+<line x1="1530.0" y1="968.0" x2="1828.0" y2="968.0" stroke="#e2e8f0" stroke-width="0.7" />
+<text x="1540.0" y="962.0" font-size="10" fill="#475569" font-weight="700" text-anchor="start">构型 / 自由度</text>
+<text x="1818.0" y="962.0" font-size="10" fill="#0f172a" font-weight="600" text-anchor="end" class="mono">16轴 Go2-W (O型外扩 &gt; &lt;)</text>
+<rect x="1531.0" y="968.5" width="296.0" height="19.5" fill="#f8fafc" stroke="none" stroke-width="1.4"/>
+<line x1="1530.0" y1="987.5" x2="1828.0" y2="987.5" stroke="#e2e8f0" stroke-width="0.7" />
+<text x="1540.0" y="981.5" font-size="10" fill="#475569" font-weight="700" text-anchor="start">关节电机 ×12</text>
+<text x="1818.0" y="981.5" font-size="10" fill="#0f172a" font-weight="600" text-anchor="end" class="mono">GO-M8010-6  Ø96.5×42.3 / 530g</text>
+<line x1="1530.0" y1="1007.0" x2="1828.0" y2="1007.0" stroke="#e2e8f0" stroke-width="0.7" />
+<text x="1540.0" y="1001.0" font-size="10" fill="#475569" font-weight="700" text-anchor="start">轮毂电机 ×4</text>
+<text x="1818.0" y="1001.0" font-size="10" fill="#0f172a" font-weight="600" text-anchor="end" class="mono">DDSM115  Ø100.7×65.5 (胎43)</text>
+<rect x="1531.0" y="1007.5" width="296.0" height="19.5" fill="#f8fafc" stroke="none" stroke-width="1.4"/>
+<line x1="1530.0" y1="1026.5" x2="1828.0" y2="1026.5" stroke="#e2e8f0" stroke-width="0.7" />
+<text x="1540.0" y="1020.5" font-size="10" fill="#475569" font-weight="700" text-anchor="start">整机包络(站立)</text>
+<text x="1818.0" y="1020.5" font-size="10" fill="#0f172a" font-weight="600" text-anchor="end" class="mono">~784(长) × 497(宽) × 436(高)</text>
+<line x1="1530.0" y1="1046.0" x2="1828.0" y2="1046.0" stroke="#e2e8f0" stroke-width="0.7" />
+<text x="1540.0" y="1040.0" font-size="10" fill="#475569" font-weight="700" text-anchor="start">核心轴距/轮距</text>
+<text x="1818.0" y="1040.0" font-size="10" fill="#0f172a" font-weight="600" text-anchor="end" class="mono">髋距390 · 轴距470 · 轮距439</text>
+<rect x="1531.0" y="1046.5" width="296.0" height="19.5" fill="#f8fafc" stroke="none" stroke-width="1.4"/>
+<line x1="1530.0" y1="1065.5" x2="1828.0" y2="1065.5" stroke="#e2e8f0" stroke-width="0.7" />
+<text x="1540.0" y="1059.5" font-size="10" fill="#475569" font-weight="700" text-anchor="start">腿长 / 离地隙</text>
+<text x="1818.0" y="1059.5" font-size="10" fill="#0f172a" font-weight="600" text-anchor="end" class="mono">大腿210 · 小腿210 · 离地246</text>
+<line x1="1530.0" y1="1085.0" x2="1828.0" y2="1085.0" stroke="#e2e8f0" stroke-width="0.7" />
+<text x="1540.0" y="1079.0" font-size="10" fill="#475569" font-weight="700" text-anchor="start">供电 / 安全</text>
+<text x="1818.0" y="1079.0" font-size="10" fill="#0f172a" font-weight="600" text-anchor="end" class="mono">5S LiPo / 6S LiFePO4 + 23V泄放</text>
+<rect x="1531.0" y="1085.5" width="296.0" height="19.5" fill="#f8fafc" stroke="none" stroke-width="1.4"/>
+<line x1="1530.0" y1="1104.5" x2="1828.0" y2="1104.5" stroke="#e2e8f0" stroke-width="0.7" />
+<text x="1540.0" y="1098.5" font-size="10" fill="#475569" font-weight="700" text-anchor="start">双芯主控</text>
+<text x="1818.0" y="1098.5" font-size="10" fill="#0f172a" font-weight="600" text-anchor="end" class="mono">Orin Nano + STM32H7 (4+1 RS485)</text>
+<line x1="1530.0" y1="1124.0" x2="1828.0" y2="1124.0" stroke="#e2e8f0" stroke-width="0.7" />
+<text x="1540.0" y="1118.0" font-size="10" fill="#475569" font-weight="700" text-anchor="start">预估整机重</text>
+<text x="1818.0" y="1118.0" font-size="10" fill="#0f172a" font-weight="600" text-anchor="end" class="mono">~15.1 – 16.8 kg (执行器 9.42 kg)</text></g>
+<g id="layer-frame"><polygon points="319.9,343.2 336.7,358.4 753.3,358.4 795.3,328.1 795.3,274.4 746.6,250.8 345.1,250.8 319.9,266.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" opacity="0.88"/>
+<rect x="336.7" y="250.8" width="416.6" height="7.6" fill="#64748b" stroke="#1e293b" stroke-width="1.1"/>
+<rect x="336.7" y="350.8" width="416.6" height="7.6" fill="#64748b" stroke="#1e293b" stroke-width="1.1"/>
+<rect x="371.7" y="302.9" width="346.6" height="3.4" fill="#94a3b8" stroke="#334155" stroke-width="0.9"/>
+<rect x="361.0" y="257.6" width="40.3" height="94.1" fill="#cbd5e1" stroke="#334155" stroke-width="1.2" rx="4"/>
+<rect x="688.6" y="257.6" width="40.3" height="94.1" fill="#cbd5e1" stroke="#334155" stroke-width="1.2" rx="4"/>
+<rect x="1411.2" y="250.8" width="107.5" height="107.5" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" rx="6"/>
+<rect x="1416.3" y="258.4" width="97.4" height="92.4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.0" rx="3"/>
+<rect x="1370.3" y="286.1" width="34.2" height="37.0" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<rect x="1311.3" y="502.5" width="8.4" height="40.3" fill="#f59e0b" stroke="#78350f" stroke-width="1.2" rx="1.5"/>
+<rect x="1525.5" y="286.1" width="34.2" height="37.0" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<rect x="1610.3" y="502.5" width="8.4" height="40.3" fill="#f59e0b" stroke="#78350f" stroke-width="1.2" rx="1.5"/>
+<polygon points="319.9,964.0 336.7,975.8 753.3,975.8 795.3,959.0 795.3,885.0 753.3,868.2 336.7,868.2 319.9,880.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" opacity="0.9"/>
+<rect x="350.1" y="873.3" width="389.8" height="97.4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.0" rx="4"/>
+<rect x="725.6" y="1067.3" width="33.6" height="8.4" fill="#f59e0b" stroke="#78350f" stroke-width="1.1"/>
+<rect x="725.6" y="768.3" width="33.6" height="8.4" fill="#f59e0b" stroke="#78350f" stroke-width="1.1"/>
+<rect x="330.8" y="1067.3" width="33.6" height="8.4" fill="#f59e0b" stroke="#78350f" stroke-width="1.1"/>
+<rect x="330.8" y="768.3" width="33.6" height="8.4" fill="#f59e0b" stroke="#78350f" stroke-width="1.1"/>
+<rect x="1594.1" y="794.0" width="19.5" height="64.0" fill="#f59e0b" stroke="#78350f" stroke-width="1.4"/></g>
+<g id="layer-electronics"><rect x="477.8" y="308.0" width="134.4" height="43.7" fill="#334155" stroke="#0f172a" stroke-width="1.3" rx="3"/>
+<text x="545.0" y="333.2" font-size="10" fill="#f8fafc" font-weight="700" text-anchor="middle">5S LiPo / 6S LiFePO4 电池</text>
+<rect x="575.2" y="259.2" width="82.3" height="37.0" fill="#15803d" stroke="#052e16" stroke-width="1.2" rx="3"/>
+<text x="616.4" y="281.1" font-size="9.5" fill="#ffffff" font-weight="700" text-anchor="middle">Orin Nano</text>
+<rect x="501.3" y="271.0" width="65.5" height="25.2" fill="#1d4ed8" stroke="#172554" stroke-width="1.2" rx="2"/>
+<text x="534.1" y="287.0" font-size="8.5" fill="#ffffff" font-weight="700" text-anchor="middle">STM32H7+IMU</text>
+<rect x="425.7" y="264.3" width="68.9" height="31.9" fill="#d97706" stroke="#78350f" stroke-width="1.2" rx="2"/>
+<text x="460.2" y="283.6" font-size="8.3" fill="#ffffff" font-weight="700" text-anchor="middle">PDB+23V泄放</text>
+<rect x="442.6" y="232.4" width="20.0" height="12.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.1" rx="4"/>
+<rect x="447.6" y="244.4" width="10.0" height="9.0" fill="#eab308" stroke="#713f12" stroke-width="1.0"/>
+<rect x="768.4" y="291.2" width="21.8" height="21.8" fill="#0891b2" stroke="#164e63" stroke-width="1.2" rx="2"/>
+<polygon points="790.3,302.1 910.4,237.4 910.4,366.8" fill="url(#fovGrad)" stroke="#06b6d4" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<rect x="605.5" y="198.8" width="54.6" height="52.1" fill="#475569" stroke="#0f172a" stroke-width="1.3" rx="6"/>
+<rect x="608.5" y="208.8" width="48.6" height="16.8" fill="#0f172a" stroke="#38bdf8" stroke-width="0.9" rx="2"/>
+<text x="632.8" y="213.0" font-size="8.5" fill="#38bdf8" font-weight="700" text-anchor="middle">3D LiDAR</text>
+<rect x="1433.9" y="308.0" width="62.2" height="43.7" fill="#334155" stroke="#0f172a" stroke-width="1.2" rx="2"/>
+<text x="1465.0" y="333.2" font-size="9.5" fill="#f8fafc" font-weight="700" text-anchor="middle">5S 电池</text>
+<rect x="1431.4" y="260.9" width="67.2" height="37.0" fill="#15803d" stroke="#052e16" stroke-width="1.1" rx="2"/>
+<text x="1465.0" y="281.1" font-size="9" fill="#ffffff" font-weight="700" text-anchor="middle">Orin Nano</text>
+<rect x="1427.2" y="292.8" width="75.6" height="20.2" fill="#0891b2" stroke="#164e63" stroke-width="1.2" rx="4" opacity="0.85"/>
+<circle cx="1444.0" cy="302.9" r="4.2" fill="#0f172a" stroke="#e0f2fe" stroke-width="1.0"/>
+<circle cx="1486.0" cy="302.9" r="4.2" fill="#0f172a" stroke="#e0f2fe" stroke-width="1.0"/>
+<rect x="1437.7" y="198.8" width="54.6" height="52.1" fill="#475569" stroke="#0f172a" stroke-width="1.3" rx="6"/>
+<rect x="1440.2" y="207.2" width="49.6" height="16.8" fill="#0f172a" stroke="#38bdf8" stroke-width="0.9" rx="2"/>
+<rect x="477.8" y="890.9" width="134.4" height="62.2" fill="#cbd5e1" stroke="#334155" stroke-width="1.1" rx="3" stroke-dasharray="4 2" opacity="0.55"/>
+<rect x="575.2" y="888.4" width="82.3" height="67.2" fill="#15803d" stroke="#052e16" stroke-width="1.2" rx="3" opacity="0.88"/>
+<text x="616.4" y="922.0" font-size="9.5" fill="#ffffff" font-weight="700" text-anchor="middle">Orin Nano</text>
+<rect x="501.3" y="894.7" width="65.5" height="54.6" fill="#1d4ed8" stroke="#172554" stroke-width="1.2" rx="3" opacity="0.9"/>
+<text x="534.1" y="922.0" font-size="9.0" fill="#ffffff" font-weight="700" text-anchor="middle">STM32H7</text>
+<rect x="425.7" y="891.8" width="68.9" height="60.5" fill="#d97706" stroke="#78350f" stroke-width="1.2" rx="3" opacity="0.9"/>
+<text x="460.2" y="922.0" font-size="8.8" fill="#ffffff" font-weight="700" text-anchor="middle">PDB/泄放</text>
+<circle cx="632.8" cy="922.0" r="27.3" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 2"/>
+<rect x="770.1" y="884.2" width="20.2" height="75.6" fill="#0891b2" stroke="#164e63" stroke-width="1.1" rx="3"/>
+<polygon points="790.3,922.0 897.8,819.5 897.8,1024.5" fill="url(#fovGrad)" stroke="#06b6d4" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<polyline points="534.1,938.8 708.8,938.8 708.8,982.5" fill="none" stroke="#ef4444" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2" opacity="0.75"/>
+<polyline points="534.1,905.2 708.8,905.2 708.8,861.5" fill="none" stroke="#ef4444" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2" opacity="0.75"/>
+<polyline points="534.1,938.8 381.2,938.8 381.2,982.5" fill="none" stroke="#ef4444" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2" opacity="0.75"/>
+<polyline points="534.1,905.2 381.2,905.2 381.2,861.5" fill="none" stroke="#ef4444" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 2" opacity="0.75"/></g>
+<g id="layer-legs"><path d="M 854.2 385.9 L 735.0 515.9 A 10.1 10.1 0 1 0 749.8 529.5 L 869.1 399.5 A 10.1 10.1 0 1 0 854.2 385.9 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 702.5 315.5 L 855.3 403.6 A 12.6 12.6 0 1 0 867.9 381.8 L 715.1 293.7 A 12.6 12.6 0 1 0 702.5 315.5 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.7"/>
+<line x1="708.8" y1="304.6" x2="861.6" y2="392.7" stroke="#64748b" stroke-width="0.8" stroke-dasharray="5 3" />
+<line x1="861.6" y1="392.7" x2="742.4" y2="522.7" stroke="#64748b" stroke-width="0.8" stroke-dasharray="5 3" />
+<line x1="708.8" y1="304.6" x2="726.4" y2="274.0" stroke="#ea580c" stroke-width="3.2" />
+<line x1="861.6" y1="392.7" x2="880.1" y2="360.7" stroke="#ea580c" stroke-width="3.2" />
+<line x1="726.4" y1="274.0" x2="880.1" y2="360.7" stroke="#c2410c" stroke-width="3.0" />
+<circle cx="726.4" cy="274.0" r="3.4" fill="#fff7ed" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="880.1" cy="360.7" r="3.4" fill="#fff7ed" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="861.6" cy="392.7" r="10.1" fill="#94a3b8" stroke="#0f172a" stroke-width="1.3"/>
+<circle cx="861.6" cy="392.7" r="4.5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.1"/>
+<path d="M 220.9 399.5 L 340.2 529.5 A 10.1 10.1 0 1 0 355.0 515.9 L 235.8 385.9 A 10.1 10.1 0 1 0 220.9 399.5 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 374.9 293.7 L 222.1 381.8 A 12.6 12.6 0 1 0 234.7 403.6 L 387.5 315.5 A 12.6 12.6 0 1 0 374.9 293.7 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.7"/>
+<line x1="381.2" y1="304.6" x2="228.4" y2="392.7" stroke="#64748b" stroke-width="0.8" stroke-dasharray="5 3" />
+<line x1="228.4" y1="392.7" x2="347.6" y2="522.7" stroke="#64748b" stroke-width="0.8" stroke-dasharray="5 3" />
+<line x1="381.2" y1="304.6" x2="363.6" y2="274.0" stroke="#ea580c" stroke-width="3.2" />
+<line x1="228.4" y1="392.7" x2="209.9" y2="360.7" stroke="#ea580c" stroke-width="3.2" />
+<line x1="363.6" y1="274.0" x2="209.9" y2="360.7" stroke="#c2410c" stroke-width="3.0" />
+<circle cx="363.6" cy="274.0" r="3.4" fill="#fff7ed" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="209.9" cy="360.7" r="3.4" fill="#fff7ed" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="228.4" cy="392.7" r="10.1" fill="#94a3b8" stroke="#0f172a" stroke-width="1.3"/>
+<circle cx="228.4" cy="392.7" r="4.5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.1"/>
+<rect x="1319.7" y="294.5" width="15.1" height="108.3" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5" rx="4"/>
+<rect x="1318.4" y="384.3" width="12.6" height="150.2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5" rx="3"/>
+<rect x="1595.2" y="294.5" width="15.1" height="108.3" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5" rx="4"/>
+<rect x="1596.5" y="384.3" width="12.6" height="150.2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5" rx="3"/>
+<rect x="702.1" y="1052.2" width="166.3" height="15.1" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4" rx="5"/>
+<rect x="702.1" y="776.7" width="166.3" height="15.1" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4" rx="5"/>
+<rect x="221.7" y="1052.2" width="166.3" height="15.1" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4" rx="5"/>
+<rect x="221.7" y="776.7" width="166.3" height="15.1" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4" rx="5"/>
+<path d="M 1346.6 915.5 L 1201.8 1073.4 A 12.2 12.2 0 1 0 1219.8 1089.9 L 1364.6 932.0 A 12.2 12.2 0 1 0 1346.6 915.5 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.7"/>
+<path d="M 1161.8 830.9 L 1347.4 937.9 A 16.3 16.3 0 1 0 1363.7 909.6 L 1178.2 802.7 A 16.3 16.3 0 1 0 1161.8 830.9 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+<line x1="1170.0" y1="816.8" x2="1191.4" y2="779.7" stroke="#ea580c" stroke-width="4.2" />
+<line x1="1355.6" y1="923.8" x2="1379.0" y2="883.1" stroke="#ea580c" stroke-width="4.2" />
+<line x1="1191.4" y1="779.7" x2="1379.0" y2="883.1" stroke="#c2410c" stroke-width="3.6" />
+<circle cx="1191.4" cy="779.7" r="4.5" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="1379.0" cy="883.1" r="4.5" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="1355.6" cy="923.8" r="13.3" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4"/>
+<circle cx="1355.6" cy="923.8" r="5.0" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+<rect x="1559.0" y="780.0" width="35.1" height="92.0" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4"/>
+<text x="1576.5" y="830.0" font-size="9.5" fill="#0f172a" font-weight="700" text-anchor="middle">小腿</text></g>
+<g id="layer-actuators"><circle cx="708.8" cy="304.6" r="40.5" fill="#334155" stroke="#0f172a" stroke-width="1.6" opacity="0.9"/>
+<circle cx="708.8" cy="304.6" r="24.4" fill="#475569" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="708.8" cy="304.6" r="38.6" fill="none" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="3 3"/>
+<circle cx="708.8" cy="304.6" r="4.0" fill="#f97316" stroke="#0f172a" stroke-width="1.0"/>
+<circle cx="742.4" cy="522.7" r="42.3" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+<circle cx="742.4" cy="522.7" r="28.1" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="742.4" cy="522.7" r="11.8" fill="#94a3b8" stroke="#1e293b" stroke-width="1.0"/>
+<circle cx="742.4" cy="522.7" r="3.2" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="381.2" cy="304.6" r="40.5" fill="#334155" stroke="#0f172a" stroke-width="1.6" opacity="0.9"/>
+<circle cx="381.2" cy="304.6" r="24.4" fill="#475569" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="381.2" cy="304.6" r="38.6" fill="none" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="3 3"/>
+<circle cx="381.2" cy="304.6" r="4.0" fill="#f97316" stroke="#0f172a" stroke-width="1.0"/>
+<circle cx="347.6" cy="522.7" r="42.3" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+<circle cx="347.6" cy="522.7" r="28.1" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="347.6" cy="522.7" r="11.8" fill="#94a3b8" stroke="#1e293b" stroke-width="1.0"/>
+<circle cx="347.6" cy="522.7" r="3.2" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="1404.5" cy="304.6" r="40.5" fill="#334155" stroke="#0f172a" stroke-width="1.5" opacity="0.92"/>
+<circle cx="1404.5" cy="304.6" r="24.4" fill="#475569" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="1404.5" cy="304.6" r="3.5" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<rect x="1334.8" y="264.1" width="35.5" height="81.1" fill="#475569" stroke="#0f172a" stroke-width="1.4" rx="3"/>
+<rect x="1298.7" y="510.9" width="12.6" height="23.5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.2"/>
+<rect x="1262.6" y="480.4" width="36.1" height="84.6" fill="#1e293b" stroke="#0f172a" stroke-width="1.7" rx="6"/>
+<line x1="1265.9" y1="546.5" x2="1295.3" y2="546.5" stroke="#475569" stroke-width="1.0" />
+<line x1="1265.9" y1="529.7" x2="1295.3" y2="529.7" stroke="#475569" stroke-width="1.0" />
+<line x1="1265.9" y1="514.6" x2="1295.3" y2="514.6" stroke="#475569" stroke-width="1.0" />
+<line x1="1265.9" y1="499.5" x2="1295.3" y2="499.5" stroke="#475569" stroke-width="1.0" />
+<rect x="1256.3" y="494.6" width="6.3" height="56.3" fill="#64748b" stroke="#0f172a" stroke-width="1.2" rx="2"/>
+<circle cx="1525.5" cy="304.6" r="40.5" fill="#334155" stroke="#0f172a" stroke-width="1.5" opacity="0.92"/>
+<circle cx="1525.5" cy="304.6" r="24.4" fill="#475569" stroke="#cbd5e1" stroke-width="1.0"/>
+<circle cx="1525.5" cy="304.6" r="3.5" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<rect x="1559.7" y="264.1" width="35.5" height="81.1" fill="#475569" stroke="#0f172a" stroke-width="1.4" rx="3"/>
+<rect x="1618.7" y="510.9" width="12.6" height="23.5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.2"/>
+<rect x="1631.3" y="480.4" width="36.1" height="84.6" fill="#1e293b" stroke="#0f172a" stroke-width="1.7" rx="6"/>
+<line x1="1634.7" y1="546.5" x2="1664.1" y2="546.5" stroke="#475569" stroke-width="1.0" />
+<line x1="1634.7" y1="529.7" x2="1664.1" y2="529.7" stroke="#475569" stroke-width="1.0" />
+<line x1="1634.7" y1="514.6" x2="1664.1" y2="514.6" stroke="#475569" stroke-width="1.0" />
+<line x1="1634.7" y1="499.5" x2="1664.1" y2="499.5" stroke="#475569" stroke-width="1.0" />
+<rect x="1667.4" y="494.6" width="6.3" height="56.3" fill="#64748b" stroke="#0f172a" stroke-width="1.2" rx="2"/>
+<rect x="691.0" y="942.0" width="35.5" height="81.1" fill="#334155" stroke="#0f172a" stroke-width="1.3" rx="3"/>
+<rect x="668.3" y="1016.7" width="81.1" height="35.5" fill="#475569" stroke="#0f172a" stroke-width="1.3" rx="3"/>
+<rect x="730.6" y="1075.7" width="23.5" height="12.6" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
+<rect x="700.1" y="1088.3" width="84.6" height="36.1" fill="#1e293b" stroke="#0f172a" stroke-width="1.6" rx="5"/>
+<rect x="714.3" y="1124.4" width="56.3" height="6.3" fill="#64748b" stroke="#0f172a" stroke-width="1.1" rx="2"/>
+<rect x="691.0" y="821.0" width="35.5" height="81.1" fill="#334155" stroke="#0f172a" stroke-width="1.3" rx="3"/>
+<rect x="668.3" y="791.8" width="81.1" height="35.5" fill="#475569" stroke="#0f172a" stroke-width="1.3" rx="3"/>
+<rect x="730.6" y="755.7" width="23.5" height="12.6" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
+<rect x="700.1" y="719.6" width="84.6" height="36.1" fill="#1e293b" stroke="#0f172a" stroke-width="1.6" rx="5"/>
+<rect x="714.3" y="713.3" width="56.3" height="6.3" fill="#64748b" stroke="#0f172a" stroke-width="1.1" rx="2"/>
+<rect x="363.4" y="942.0" width="35.5" height="81.1" fill="#334155" stroke="#0f172a" stroke-width="1.3" rx="3"/>
+<rect x="340.7" y="1016.7" width="81.1" height="35.5" fill="#475569" stroke="#0f172a" stroke-width="1.3" rx="3"/>
+<rect x="335.8" y="1075.7" width="23.5" height="12.6" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
+<rect x="305.3" y="1088.3" width="84.6" height="36.1" fill="#1e293b" stroke="#0f172a" stroke-width="1.6" rx="5"/>
+<rect x="319.5" y="1124.4" width="56.3" height="6.3" fill="#64748b" stroke="#0f172a" stroke-width="1.1" rx="2"/>
+<rect x="363.4" y="821.0" width="35.5" height="81.1" fill="#334155" stroke="#0f172a" stroke-width="1.3" rx="3"/>
+<rect x="340.7" y="791.8" width="81.1" height="35.5" fill="#475569" stroke="#0f172a" stroke-width="1.3" rx="3"/>
+<rect x="335.8" y="755.7" width="23.5" height="12.6" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
+<rect x="305.3" y="719.6" width="84.6" height="36.1" fill="#1e293b" stroke="#0f172a" stroke-width="1.6" rx="5"/>
+<rect x="319.5" y="713.3" width="56.3" height="6.3" fill="#64748b" stroke="#0f172a" stroke-width="1.1" rx="2"/>
+<circle cx="1170.0" cy="816.8" r="49.2" fill="#334155" stroke="#0f172a" stroke-width="1.7" opacity="0.9"/>
+<circle cx="1170.0" cy="816.8" r="46.9" fill="none" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3 2"/>
+<circle cx="1170.0" cy="816.8" r="29.6" fill="#475569" stroke="#e2e8f0" stroke-width="1.1"/>
+<circle cx="1216.9" cy="816.8" r="1.9" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1203.2" cy="783.6" r="1.9" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1170.0" cy="769.9" r="1.9" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1136.8" cy="783.6" r="1.9" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1123.1" cy="816.8" r="1.9" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1136.8" cy="850.0" r="1.9" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1170.0" cy="863.7" r="1.9" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1203.2" cy="850.0" r="1.9" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1184.7" cy="816.8" r="2.2" fill="#f97316" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1177.3" cy="804.1" r="2.2" fill="#f97316" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1162.7" cy="804.1" r="2.2" fill="#f97316" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1155.3" cy="816.8" r="2.2" fill="#f97316" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1162.7" cy="829.5" r="2.2" fill="#f97316" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1177.3" cy="829.5" r="2.2" fill="#f97316" stroke="#0f172a" stroke-width="0.6"/>
+<circle cx="1210.8" cy="1081.6" r="51.4" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+<circle cx="1210.8" cy="1081.6" r="34.2" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="1210.8" cy="1081.6" r="14.3" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
+<rect x="1613.6" y="798.7" width="29.2" height="54.6" fill="#94a3b8" stroke="#1e293b" stroke-width="1.3"/>
+<rect x="1642.8" y="776.0" width="83.8" height="100.0" fill="#1e293b" stroke="#0f172a" stroke-width="1.6" rx="5"/>
+<text x="1684.8" y="830.0" font-size="10" fill="#f8fafc" font-weight="700" text-anchor="middle">轮胎 43.0</text>
+<rect x="1726.7" y="793.0" width="14.6" height="66.0" fill="#64748b" stroke="#0f172a" stroke-width="1.3" rx="2"/></g>
+<g id="layer-dims"><line x1="381.2" y1="247.8" x2="381.2" y2="213.9" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="708.8" y1="247.8" x2="708.8" y2="213.9" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="381.2" y1="218.9" x2="708.8" y2="218.9" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="510.5" y="202.4" width="69.0" height="15.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="545.0" y="212.9" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">前后髋距 390</text>
+<line x1="215.8" y1="389.7" x2="215.8" y2="175.3" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="874.2" y1="389.7" x2="874.2" y2="175.3" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="215.8" y1="180.3" x2="874.2" y2="180.3" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="506.9" y="163.8" width="76.2" height="15.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="545.0" y="174.3" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">站立总长 ~784</text>
+<line x1="347.6" y1="568.0" x2="347.6" y2="606.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="742.4" y1="568.0" x2="742.4" y2="606.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="347.6" y1="601.0" x2="742.4" y2="601.0" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="506.9" y="605.5" width="76.2" height="15.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="545.0" y="616.0" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">前后轮轴距 470</text>
+<line x1="378.2" y1="304.6" x2="199.8" y2="304.6" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="344.6" y1="565.0" x2="199.8" y2="565.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="204.8" y1="304.6" x2="204.8" y2="565.0" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="148.0" y="427.1" width="52.8" height="16.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="197.8" y="438.9" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="end" class="mono">髋高 310</text>
+<line x1="663.1" y1="198.8" x2="901.1" y2="198.8" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="745.4" y1="565.0" x2="901.1" y2="565.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="896.1" y1="198.8" x2="896.1" y2="565.0" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="900.1" y="374.1" width="52.8" height="16.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="903.1" y="386.0" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="start" class="mono">总高 436</text>
+<line x1="333.7" y1="250.8" x2="292.2" y2="250.8" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="333.7" y1="358.4" x2="292.2" y2="358.4" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="297.2" y1="250.8" x2="297.2" y2="358.4" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="240.4" y="296.9" width="52.8" height="16.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="290.2" y="308.7" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="end" class="mono">机身 128</text>
+<line x1="542.0" y1="358.4" x2="540.0" y2="358.4" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="542.0" y1="565.0" x2="540.0" y2="565.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="545.0" y1="358.4" x2="545.0" y2="565.0" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="549.0" y="453.9" width="52.8" height="16.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="552.0" y="465.8" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="start" class="mono">离地 246</text>
+<line x1="710.3" y1="302.0" x2="737.3" y2="255.2" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="863.1" y1="390.1" x2="890.1" y2="343.3" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="734.8" y1="259.5" x2="887.6" y2="347.6" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="788.1" y="287.2" width="56.2" height="16.5" fill="#f8fafc" stroke="#0e7490" stroke-width="0.6" rx="3" opacity="0.95"/>
+<text x="816.2" y="299.0" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">大腿 210</text>
+<line x1="863.8" y1="394.7" x2="893.3" y2="421.8" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="744.6" y1="524.7" x2="774.1" y2="551.8" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="889.6" y1="418.4" x2="770.4" y2="548.4" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="809.3" y="482.4" width="56.2" height="16.5" fill="#f8fafc" stroke="#0e7490" stroke-width="0.6" rx="3" opacity="0.95"/>
+<text x="837.4" y="494.2" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">小腿 210</text>
+<circle cx="772.6" cy="494.1" r="2.8" fill="#b45309" stroke="#ffffff" stroke-width="0.9"/>
+<polyline points="772.6,494.1 813.8,465.9 827.8,465.9" fill="none" stroke="#b45309" stroke-width="1.05" stroke-linejoin="round"/>
+<rect x="828.8" y="457.4" width="137.2" height="17.0" fill="#ffffff" stroke="#b45309" stroke-width="0.75" rx="3" opacity="0.94"/>
+<text x="831.8" y="469.8" font-size="11" fill="#b45309" font-weight="700" text-anchor="start">DDSM115 轮胎 Ø100.7</text>
+<circle cx="354.3" cy="274.4" r="2.8" fill="#b45309" stroke="#ffffff" stroke-width="0.9"/>
+<polyline points="354.3,274.4 288.8,235.7 274.8,235.7" fill="none" stroke="#b45309" stroke-width="1.05" stroke-linejoin="round"/>
+<rect x="144.1" y="227.2" width="129.7" height="17.0" fill="#ffffff" stroke="#b45309" stroke-width="0.75" rx="3" opacity="0.94"/>
+<text x="270.8" y="239.7" font-size="11" fill="#b45309" font-weight="700" text-anchor="end">GO-M8010-6 Ø96.5</text>
+<circle cx="780.2" cy="297.9" r="2.8" fill="#0e7490" stroke="#ffffff" stroke-width="0.9"/>
+<polyline points="780.2,297.9 822.2,244.1 836.2,244.1" fill="none" stroke="#0e7490" stroke-width="1.05" stroke-linejoin="round"/>
+<rect x="837.2" y="235.6" width="99.8" height="17.0" fill="#ffffff" stroke="#0e7490" stroke-width="0.75" rx="3" opacity="0.94"/>
+<text x="840.2" y="248.1" font-size="11" fill="#0e7490" font-weight="700" text-anchor="start">前鼻深度相机 D435i</text>
+<line x1="1256.3" y1="477.4" x2="1256.3" y2="175.3" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1673.7" y1="477.4" x2="1673.7" y2="175.3" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1256.3" y1="180.3" x2="1673.7" y2="180.3" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="1430.5" y="163.8" width="69.0" height="15.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="1465.0" y="174.3" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">整机总宽 497</text>
+<line x1="1404.5" y1="261.1" x2="1404.5" y2="213.9" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1525.5" y1="261.1" x2="1525.5" y2="213.9" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1404.5" y1="218.9" x2="1525.5" y2="218.9" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="1430.5" y="202.4" width="69.0" height="15.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="1465.0" y="212.9" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">髋侧摆距 144</text>
+<line x1="1280.6" y1="568.0" x2="1280.6" y2="606.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1649.4" y1="568.0" x2="1649.4" y2="606.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1280.6" y1="601.0" x2="1649.4" y2="601.0" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="1426.9" y="605.5" width="76.2" height="15.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="1465.0" y="616.0" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">左右轮心距 439</text>
+<line x1="1525.5" y1="348.1" x2="1525.5" y2="389.4" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1602.8" y1="348.1" x2="1602.8" y2="389.4" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1525.5" y1="384.4" x2="1602.8" y2="384.4" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="1541.8" y="368.9" width="44.5" height="14.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="1564.1" y="378.4" font-size="10.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">偏距 92</text>
+<circle cx="1625.0" cy="510.9" r="2.8" fill="#b45309" stroke="#ffffff" stroke-width="0.9"/>
+<polyline points="1625.0,510.9 1662.4,423.9 1676.4,423.9" fill="none" stroke="#b45309" stroke-width="1.05" stroke-linejoin="round"/>
+<rect x="1677.4" y="415.4" width="84.8" height="17.0" fill="#ffffff" stroke="#b45309" stroke-width="0.75" rx="3" opacity="0.94"/>
+<text x="1680.4" y="427.8" font-size="11" fill="#b45309" font-weight="700" text-anchor="start">15内轴颈+10法兰</text>
+<circle cx="1280.6" cy="480.4" r="2.8" fill="#b45309" stroke="#ffffff" stroke-width="0.9"/>
+<polyline points="1280.6,480.4 1267.6,428.9 1253.6,428.9" fill="none" stroke="#b45309" stroke-width="1.05" stroke-linejoin="round"/>
+<rect x="1085.5" y="420.4" width="167.1" height="17.0" fill="#ffffff" stroke="#b45309" stroke-width="0.75" rx="3" opacity="0.94"/>
+<text x="1249.6" y="432.9" font-size="11" fill="#b45309" font-weight="700" text-anchor="end">DDSM115 胎宽43 / 总宽65.5</text>
+<line x1="319.9" y1="978.8" x2="319.9" y2="1138.7" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="795.3" y1="962.0" x2="795.3" y2="1138.7" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="319.9" y1="1133.7" x2="795.3" y2="1133.7" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="523.1" y="1138.2" width="69.0" height="15.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="557.6" y="1148.7" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">机身总长 566</text>
+<line x1="344.6" y1="713.3" x2="208.2" y2="713.3" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="344.6" y1="1130.7" x2="208.2" y2="1130.7" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="213.2" y1="713.3" x2="213.2" y2="1130.7" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="156.4" y="914.2" width="52.8" height="16.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="206.2" y="926.1" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="end" class="mono">总宽 497</text>
+<line x1="333.7" y1="873.3" x2="275.4" y2="873.3" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="333.7" y1="970.7" x2="275.4" y2="970.7" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="280.4" y1="873.3" x2="280.4" y2="970.7" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="223.6" y="914.2" width="52.8" height="16.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="273.4" y="926.1" font-size="11.5" fill="#0e7490" font-weight="700" text-anchor="end" class="mono">机舱 116</text>
+<circle cx="1191.4" cy="779.7" r="2.8" fill="#c2410c" stroke="#ffffff" stroke-width="0.9"/>
+<polyline points="1191.4,779.7 1252.0,764.0 1266.0,764.0" fill="none" stroke="#c2410c" stroke-width="1.05" stroke-linejoin="round"/>
+<rect x="1267.0" y="755.9" width="134.8" height="16.2" fill="#ffffff" stroke="#c2410c" stroke-width="0.75" rx="3" opacity="0.94"/>
+<text x="1270.0" y="767.7" font-size="10.2" fill="#c2410c" font-weight="700" text-anchor="start">主动摇臂 r1=42 (膝电机上移)</text>
+<circle cx="1285.2" cy="831.4" r="2.8" fill="#c2410c" stroke="#ffffff" stroke-width="0.9"/>
+<polyline points="1285.2,831.4 1315.0,820.0 1329.0,820.0" fill="none" stroke="#c2410c" stroke-width="1.05" stroke-linejoin="round"/>
+<rect x="1330.0" y="811.9" width="93.2" height="16.2" fill="#ffffff" stroke="#c2410c" stroke-width="0.75" rx="3" opacity="0.94"/>
+<text x="1333.0" y="823.7" font-size="10.2" fill="#c2410c" font-weight="700" text-anchor="start">高刚度拉杆 + 鱼眼轴承</text>
+<circle cx="1379.0" cy="883.1" r="2.8" fill="#c2410c" stroke="#ffffff" stroke-width="0.9"/>
+<polyline points="1379.0,883.1 1375.0,876.0 1389.0,876.0" fill="none" stroke="#c2410c" stroke-width="1.05" stroke-linejoin="round"/>
+<rect x="1390.0" y="867.9" width="148.7" height="16.2" fill="#ffffff" stroke="#c2410c" stroke-width="0.75" rx="3" opacity="0.94"/>
+<text x="1393.0" y="879.7" font-size="10.2" fill="#c2410c" font-weight="700" text-anchor="start">从动摇臂 r2=46 (增矩 1.1×)</text>
+<circle cx="1133.3" cy="843.3" r="2.8" fill="#0e7490" stroke="#ffffff" stroke-width="0.9"/>
+<polyline points="1133.3,843.3 1152.0,910.0 1166.0,910.0" fill="none" stroke="#0e7490" stroke-width="1.05" stroke-linejoin="round"/>
+<rect x="1167.0" y="902.1" width="163.3" height="15.8" fill="#ffffff" stroke="#0e7490" stroke-width="0.75" rx="3" opacity="0.94"/>
+<text x="1170.0" y="913.5" font-size="9.8" fill="#0e7490" font-weight="700" text-anchor="start">8×M3@PCD92 / 6×@PCD28.8</text>
+<line x1="1591.1" y1="811.2" x2="1624.3" y2="811.2" stroke="#dc2626" stroke-width="1.8" />
+<line x1="1591.1" y1="840.8" x2="1624.3" y2="840.8" stroke="#dc2626" stroke-width="1.8" />
+<line x1="1594.1" y1="791.0" x2="1594.1" y2="763.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1613.6" y1="791.0" x2="1613.6" y2="763.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1594.1" y1="768.0" x2="1613.6" y2="768.0" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="1581.8" y="755.8" width="44.0" height="13.2" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="1603.8" y="764.0" font-size="9.2" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">法兰 10</text>
+<line x1="1613.6" y1="857.0" x2="1613.6" y2="895.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1642.8" y1="879.0" x2="1642.8" y2="895.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1613.6" y1="890.0" x2="1642.8" y2="890.0" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="1606.2" y="893.5" width="44.0" height="13.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="1628.2" y="902.0" font-size="9.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">15.0</text>
+<line x1="1642.8" y1="879.0" x2="1642.8" y2="895.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1726.7" y1="879.0" x2="1726.7" y2="895.0" stroke="#0e7490" stroke-width="0.85" opacity="0.65" />
+<line x1="1642.8" y1="890.0" x2="1726.7" y2="890.0" stroke="#0e7490" stroke-width="1.2" marker-start="url(#arrS)" marker-end="url(#arrE)"/>
+<rect x="1662.8" y="893.5" width="44.0" height="13.5" fill="#f8fafc" stroke="none" stroke-width="1.4" rx="2" opacity="0.92"/>
+<text x="1684.8" y="902.0" font-size="9.5" fill="#0e7490" font-weight="700" text-anchor="middle" class="mono">43.0</text>
+<line x1="1617.6" y1="811.2" x2="1633.6" y2="764.0" stroke="#dc2626" stroke-width="1.0" />
+<text x="1637.6" y="766.0" font-size="9.2" fill="#dc2626" font-weight="700" text-anchor="start">M2.5@PCD15.2 (深≤5.5)</text></g>
+</svg></div>
+  <div id="hint">滚轮缩放 · 左键拖拽平移 · 双击适配窗口 · 顶部可独立开关图层</div>
+</div>
+<script>
+const stage=document.getElementById('stage'), canvas=document.getElementById('canvas')
+const svg=canvas.querySelector('svg'), W=1880, H=1180
+let scale=1, tx=0, ty=0, dragging=false, lx=0, ly=0
+function apply(){canvas.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`}
+function fit(){
+ const pad=18, sw=stage.clientWidth-pad*2, sh=stage.clientHeight-pad*2
+ scale=Math.min(sw/W,sh/H); tx=(stage.clientWidth-W*scale)/2; ty=(stage.clientHeight-H*scale)/2; apply()
+}
+stage.addEventListener('wheel',e=>{
+ e.preventDefault()
+ const rect=stage.getBoundingClientRect(), mx=e.clientX-rect.left, my=e.clientY-rect.top
+ const next=Math.max(.25,Math.min(5,scale*Math.exp(-e.deltaY*.0012)))
+ tx=mx-(mx-tx)*(next/scale); ty=my-(my-ty)*(next/scale); scale=next; apply()
+},{passive:false})
+stage.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;stage.classList.add('dragging');stage.setPointerCapture(e.pointerId)})
+stage.addEventListener('pointermove',e=>{if(!dragging)return;tx+=e.clientX-lx;ty+=e.clientY-ly;lx=e.clientX;ly=e.clientY;apply()})
+stage.addEventListener('pointerup',()=>{dragging=false;stage.classList.remove('dragging')})
+stage.addEventListener('dblclick',fit)
+document.getElementById('zoomIn').onclick=()=>{scale=Math.min(5,scale*1.2);apply()}
+document.getElementById('zoomOut').onclick=()=>{scale=Math.max(.25,scale/1.2);apply()}
+document.getElementById('reset').onclick=fit
+document.querySelectorAll('input[data-layer]').forEach(cb=>{
+ cb.onchange=()=>{const g=document.getElementById(cb.dataset.layer);if(g)g.style.display=cb.checked?'':'none'}
+})
+window.addEventListener('resize',fit); fit()
+</script>
+</body>
+</html>
