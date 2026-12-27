@@ -87,6 +87,27 @@ Hiwonder 的 `wonderduck_hardware` 仓库公开了 45 个 WonderDuck 结构件 S
 | Wheel drive (`HX-08LCM` ×4) | 复用 4 台 `HX-08LCM`（`CLOSED_LOOP_MOTOR_MODE=1`），内侧 `Y=±41.32 mm` + `Ø13` 驱动轴套穿小腿 `Ø14` 孔直驱轮毂（2026-12-27 确认，整机统一 19 台舵机） | WonderDuck-confirmed（`HX_08LCM_Def.h` + `HX-08LCM.stp`，2026-12-27） | 实机验证 `REG_MODE=33` 写 `1` 连续旋转及 5 分钟轻载温升 |
 | Wheel hub / outboard support | 内侧直连 `Ø13` CNC 轮毂轴套（4×M2×5），外侧 `Ø8` 支撑短轴配小腿 `Ø10.4` 孔（双剪承重） | Pre-production review（2026-12-27） | 单腿试装确定外侧法兰衬套/微型轴承最终型号 |
 
+### 2.1 BL3206 轮足候选（2026-12-27，资料核对，未选型、未实测）
+
+[陆吾执行器对照表](https://wiki.xgorobot.com/kb/common-resources/res_zh_actuators_overview)及[型号页](https://wiki.xgorobot.com/kb/common-resources/res_zh_motor_bl3206)均将 XGO-mini2SW 对应到 BL3206。[Kpower 规格书 v2025.10.10](https://wiki.xgorobot.com/uploads/downloads/hardware/actuators/BL3206_HubMotor_Datasheet_v2025.10.10.xlsx)的参数表写 BL3206，页眉写 BL40612。[陆吾 BL4012 页面](https://wiki.xgorobot.com/kb/common-resources/res_zh_motor_bl4012)将 BL40612 列为 BL4012 的别名。两款电机分开记录，BL3206 按参数表及 mini2SW 整机几何核对。
+
+| 核对项 | 资料读数或推算（mm） | 待确认事项 |
+|---|---|---|
+| 电机本体 | 外径 Ø38 ±0.1，外壳轴向宽度 9.7（+0.2/−0.1），板侧外径 Ø35.2 | 不含轮胎，插座及带线插头未给完整包络 |
+| 轴向总长 | 侧视图标作 `Ø16 ±0.2`，直径符号与尺寸线方向冲突。STEP 从凸台安装面至转子外端面为 16.0，板面至凸台面 1.5 | 名义长度有几何佐证，公差需厂家澄清。STEP 外圈件 #1798279 内侧端面至转子最外端跨 +6.0～+16.0，约 10.0，与图示 9.7 的基准是否相同待复核 |
+| 背面安装 | 图示 3 × M2.5。STEP 证实 PCD Ø20.5、均布 120°，相邻孔距 17.754。凸台内外边界 Ø14.2 / Ø26，图示宽 5.4 | 待复核孔位公差、有效牙深及最大旋入量。凸台突出量 1.5 不代表牙深 |
+| 插座 | STEP 插座约 8.9 × 4.1 × 4.7（切向、径向、轴向），轴向跨 −3.2 至 +1.5。含插座电机轴向占用 19.2 | 待实测带线插头、拔插方向、弯曲半径与支架避让 |
+| 轮侧 | STEP 转子外端 4 孔 PCD Ø24，90° 均布。轮盖内圆柱 Ø38.2，胎座 Ø40。轮胎约 Ø45.18 × 10.50，外盖最外点 +20.95，含插座和外盖轴向约 24.15 | 外端孔螺纹、轮胎固定方式、外侧支承能力及允许载荷未知。四孔不可直接认作承载接口 |
+| 数据边界 | [陆吾 URDF](https://github.com/LuwuDynamics/luwu_description/blob/main/mini2sw_description/urdf/mini2sw.urdf)以 Ø44 × 8、60 g 圆柱简化轮组，规格书电机为 55 g。前期外观图沿用本项目 Ø62 × 23 轮胎 | 这三组数据对应不同对象。实物完整轮组质量、带胎外径及装配偏差待测 |
+
+**STEP 核对方法**　[陆吾 XGO-mini2SW 整机 v2026.09.18](https://wiki.xgorobot.com/xgo/kb/zh-mini2sw/xgo-mini2sw-resource-d68666b21dca82a6def15eb65)，MD5 `a9249fe0ee472c86748234a64660453e` 与官网一致。对「轮足腿装配」实例 #1798276～#1798290 应用装配变换，以 #1798283 凸台端面为轴向零点，沿轮轴向外为正。用 #1798277 转子圆柱确定轴心，#1798284 为插座，#1798285 为外盖，#1798286 为轮胎。胎径按胎面网格相对轴线最大半径的两倍估算。排除腿板和线束。装配文件未直接标出 BL3206 料号，不能代替单件受控图纸。
+
+只供候选包络比较。现有 HX-08LCM 轮驱基线不变。
+
+### 2.2 与 BL4012（BL40612）比较时的尺寸边界（2026-12-27，仅资料对照）
+
+[陆吾 BL4012 规格书第 2 页](https://wiki.xgorobot.com/uploads/downloads/hardware/actuators/BL4012_HubMotor_Datasheet_v2024.07.pdf#page=2) 的 20.7 mm 从背面安装凸台量至转子外端面，未标出插座最高点和接线后所需空间。比较时应对应 BL3206 的 16.0 mm。两款背面三孔公称位置相同，支架与插座、板边和转子间的间隙尚未验证。未核对 BL4012 配套轮圈、轮胎及外盖的装配尺寸，不能据此认定可直接换装。未纳入项目硬件选型。
+
 ## 3. 使用规则
 
 1. 任何网络资料如果无法确认完整尺寸、基准或公差，必须先登记在本文档，不能直接写入精细零件几何。
